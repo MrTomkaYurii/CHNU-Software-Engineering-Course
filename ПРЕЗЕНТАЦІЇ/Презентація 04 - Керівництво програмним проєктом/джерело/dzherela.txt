@@ -1,0 +1,58 @@
+[1] Brooks F. The Mythical Man-Month: Essays on Software Engineering. Anniversary ed. Addison-Wesley, 1995.
+[2] Project Management Institute. A Guide to the Project Management Body of Knowledge (PMBOK Guide). 6th ed., 2017; 7th ed., 2021; 8th ed., 2025. https://www.pmi.org/standards/pmbok
+[3] U.S. General Accounting Office. New Denver Airport: Impact of the Delayed Baggage System. GAO/RCED-95-35BR. October 1994.
+[4] Tuckman B. Developmental Sequence in Small Groups. Psychological Bulletin. 1965. Vol. 63, No. 6. P. 384–399.
+[5] Kelley J., Walker M. Critical-Path Planning and Scheduling. Proceedings of the Eastern Joint Computer Conference. 1959. P. 160–173.
+[6] Sapolsky H. The Polaris System Development: Bureaucratic and Programmatic Success in Government. Harvard University Press, 1972.
+[7] McConnell S. Software Estimation: Demystifying the Black Art. Microsoft Press, 2006.
+[8] Boehm B. Software Engineering Economics. Prentice Hall, 1981.
+[9] Little T. Schedule Estimation and Uncertainty Surrounding the Cone of Uncertainty. IEEE Software. 2006. Vol. 23, No. 3. P. 48–54.
+[10] Jørgensen M., Moløkken-Østvold K. How Large Are Software Cost Overruns? A Review of the 1994 CHAOS Report. Information and Software Technology. 2006. Vol. 48, No. 4. P. 297–301.
+[11] Cohn M. Agile Estimating and Planning. Prentice Hall, 2005.
+[12] Hertzfeld A. −2000 Lines of Code. Folklore.org. https://www.folklore.org
+[13] ISO/IEC 20926:2009. Software and systems engineering. IFPUG functional size measurement method.
+[14] QSM. Function Point Languages Table. https://www.qsm.com/resources/function-point-languages-table
+[15] Boehm B. et al. Software Cost Estimation with COCOMO II. Prentice Hall, 2000.
+[16] Boehm B. Software Risk Management: Principles and Practices. IEEE Software. 1991. Vol. 8, No. 1. P. 32–41.
+[17] Cox L. What's Wrong with Risk Matrices? Risk Analysis. 2008. Vol. 28, No. 2. P. 497–512.
+[18] National Audit Office. The National Programme for IT in the NHS: an update on the delivery of detailed care records systems. HC 888. London, 2011.
+[19] Kano N. et al. Attractive Quality and Must-Be Quality. Journal of the Japanese Society for Quality Control. 1984. Vol. 14, No. 2. P. 39–48.
+[20] ISO 21502:2020. Project, programme and portfolio management. Guidance on project management.
+[21] U.S. General Accounting Office. Advanced Automation System: Implications of Problems and Recent Changes. GAO/T-RCED-94-188. 1994.
+[22] Herzberg F. One More Time: How Do You Motivate Employees? Harvard Business Review. 1968. Vol. 46, No. 1. P. 53–62.
+[23] Putnam L. A General Empirical Solution to the Macro Software Sizing and Estimating Problem. IEEE Transactions on Software Engineering. 1978. Vol. SE-4, No. 4. P. 345–361.
+[24] Reinertsen D. The Principles of Product Development Flow. Celeritas, 2009.
+[25] U.S. General Accounting Office. Denver International Airport: Baggage Handling, Contracting, and Other Issues. GAO/RCED-95-241FS. August 1995.
+[26] PMBOK Guide, 8th edition: огляди змін. https://www.brainbok.com/blog/pmp/pmbok-guide-7th-vs-8th-edition-what-has-changed; https://mypreppilot.com/pmp/learn/pmbok-8th-edition-performance-domains (звернення: грудень 2026).
+[27] Managing Successful Projects with PRINCE2. 7th ed. PeopleCert, 2023.
+[28] ISO/TC 258. Чинні стандарти: ISO 21500:2021, 21502:2020, 21503:2022, 21504:2022, 21506:2024, 21508:2026, 21511:2018. https://www.iso.org/committee/624837.html
+[29] Kelley J., Walker M. The Origins of CPM: A Personal History. PM Network. PMI, 1989. https://www.pmi.org/learning/library/origins-cpm-personal-history-3762
+[30] U.S. General Accounting Office. Air Traffic Control: свідчення про модернізацію, історія AAS. GAO/T-RCED/AIMD-98-85. 1998.
+[31] U.S. DOT, Office of Inspector General. Audit Report: Advance Automation System. AV-1998-113. 1998.
+[32] Flyvbjerg B., Budzier A., Lee J. S. et al. The Empirical Reality of IT Project Cost Overruns: Discovering a Power-Law Distribution. Journal of Management Information Systems. 2022. Vol. 39, No. 3. arXiv:2210.01573.
+[33] Flyvbjerg B., Budzier A. Why Your IT Project May Be Riskier than You Think. Harvard Business Review. 2011. Vol. 89, No. 9. P. 23–25. arXiv:1304.0265.
+[34] McBride S. RICE: Simple Prioritization for Product Managers. Intercom, 2018. https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers
+[35] Project Management Institute. PMP Examination Content Outline. July 2026.
+[36] MIL-STD-881F. Work Breakdown Structures for Defense Materiel Items. U.S. Department of Defense, 2022.
+[37] Kahneman D., Tversky A. Intuitive Prediction: Biases and Corrective Procedures. TIMS Studies in Management Science. 1979. Vol. 12. P. 313–327.
+[38] Grenning J. Planning Poker or How to Avoid Analysis Paralysis while Release Planning. 2002.
+[39] Lipke W. Schedule Is Different. The Measurable News. 2003.
+[40] Klein G. Performing a Project Premortem. Harvard Business Review. 2007. Vol. 85, No. 9. P. 18–19.
+[41] Thomas K., Kilmann R. Thomas-Kilmann Conflict Mode Instrument. 1974.
+[42] Goldratt E. Critical Chain. North River Press, 1997.
+[43] Doran G. There's a S.M.A.R.T. Way to Write Management's Goals and Objectives. Management Review. 1981. Vol. 70, No. 11. P. 35–36.
+[44] Agile Business Consortium. DSDM Project Framework Handbook: MoSCoW Prioritisation. https://www.agilebusiness.org
+[45] Malcolm D., Roseboom J., Clark C., Fazar W. Application of a Technique for Research and Development Program Evaluation. Operations Research. 1959. Vol. 7, No. 5. P. 646–669.
+[46] Marsh E. The Harmonogram of Karol Adamiecki. Academy of Management Journal. 1975. Vol. 18, No. 2. P. 358–364.
+[47] COCOMO II Model Definition Manual. Version 2.1. University of Southern California, 2000.
+[48] McClure D. Startup Metrics for Pirates: AARRR. 2007.
+[49] Fisher R., Ury W. Getting to Yes: Negotiating Agreement Without Giving In. Houghton Mifflin, 1981.
+[50] Christensen D., Heise S. Cost Performance Index Stability. National Contract Management Journal. 1993. Vol. 25. P. 7–15.
+[51] National Museum of Australia. Defining Moments: Sydney Opera House. https://www.nma.gov.au/defining-moments
+[52] Pollack J., Helm J., Adler D. What Is the Iron Triangle, and How Has It Changed? International Journal of Managing Projects in Business. 2018. Vol. 11, No. 2. P. 527–547.
+[53] Ishikawa K. Guide to Quality Control. Asian Productivity Organization, 1976.
+[54] Crosby P. Quality Is Free: The Art of Making Quality Certain. McGraw-Hill, 1979.
+[55] Mendelow A. Environmental Scanning: The Impact of the Stakeholder Concept. ICIS Proceedings. 1981.
+[56] McGregor D. The Human Side of Enterprise. McGraw-Hill, 1960.
+[57] Fleming Q., Koppelman J. Earned Value Project Management. 4th ed. PMI, 2010.
+[58] Juran J. Quality Control Handbook. McGraw-Hill, 1951.
