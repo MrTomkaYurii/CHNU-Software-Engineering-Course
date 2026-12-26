@@ -1,0 +1,40 @@
+@startuml
+!include _style.inc
+title Проєктні класи варіантів ВВ-2 і ВВ-3
+class OrdersController {
+  +Submit(form: CheckoutForm)
+  +BankCallback(number, payment)
+}
+class OrderService {
+  +PlaceOrder(cartId, storeId, recipient): PlaceResult
+  +ConfirmPayment(number, payment): PaymentOutcome
+  +RetryPayment(number): String
+  +CancelExpired(): Integer
+}
+class Order {
+  +State: OrderState
+  +ReservedUntil: DateTime
+  +PickupCode: String [0..1]
+  +AddItem(item)
+  +Total(): Decimal
+  +RegisterPayment(payment): PaymentOutcome
+  +AssignCode(code)
+  +Expire(now): Boolean
+}
+class OrderItem {
+  +Price: Decimal
+  +Quantity: Integer
+  +Subtotal(): Decimal
+}
+class Payment
+interface IStock
+interface IOrderRepository
+interface IPaymentGateway
+OrdersController --> OrderService
+OrderService ..> Order
+OrderService ..> IStock
+OrderService ..> IOrderRepository
+OrderService ..> IPaymentGateway
+Order *-- "1..50" OrderItem
+Order *-- "*" Payment
+@enduml

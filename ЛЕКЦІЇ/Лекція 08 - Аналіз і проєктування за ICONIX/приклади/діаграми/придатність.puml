@@ -1,0 +1,24 @@
+@startuml
+!include _style.inc
+left to right direction
+title ВВ-2 «Оформити замовлення»: придатність
+actor "Покупець" as p
+boundary "Сторінка оформлення" as s
+control "Показати кошик" as k1
+control "Перевірити контакт" as k2
+control "Зафіксувати ціни" as k3
+control "Зарезервувати товар" as k4
+entity "Кошик" as e1
+entity "Рядок замовлення" as e2
+entity "Залишок" as e3
+boundary "Повідомлення «Бракує товару»" as m #FBE6D9
+p -- s
+s -- k1
+s -- k2
+s -- k3
+k1 -- e1
+k3 -- e2
+k3 --> k4
+k4 -- e3
+k4 -[#C4622D]- m : 4а
+@enduml

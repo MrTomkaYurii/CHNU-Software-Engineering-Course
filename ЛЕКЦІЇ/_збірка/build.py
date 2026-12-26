@@ -36,7 +36,7 @@ if __name__ == '__main__':
     L = os.path.dirname(os.path.dirname(H)) if own else (glob.glob(f'{os.path.dirname(H)}/Лекція {sys.argv[1]} - */') or sys.exit('немає теки лекції'))[0].rstrip('/\\')
     n = os.path.basename(L).split()[1]; d = L + '/джерело'; img = L + '/рисунки'; os.makedirs(img, exist_ok=True); meta = json.load(open(f'{d}/meta.json', encoding='utf-8'))
     if not own and os.path.isdir(d + '/генератор'):   # оновити копію генератора в теці лекції
-        for f in ('build.py', 'docgen.py', 'figlib.py'): shutil.copyfile(f'{H}/{f}', f'{d}/генератор/{f}')
+        for f in ('build.py', 'docgen.py', 'figlib.py', 'umllib.py'): shutil.copyfile(f'{H}/{f}', f'{d}/генератор/{f}')
     if '--figs' in sys.argv:
         puml(d, img); subprocess.run([sys.executable, f'{d}/figs/figs.py'], check=True)
     from docgen import Doc
