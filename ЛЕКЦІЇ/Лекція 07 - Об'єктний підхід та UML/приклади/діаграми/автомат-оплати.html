@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><title>Автомат оплати, Mermaid</title>
+<style>body{font:18px Arial;margin:24px;color:#1b2430} pre.mermaid{background:#fff}</style></head>
+<body><h2>Стани оплати</h2>
+<!-- Змініть рядки нижче, збережіть і оновіть сторінку -->
+<pre class="mermaid">
+stateDiagram-v2
+    direction LR
+    [*] --> Очікує
+    Очікує --> Успішна : успіх
+    Очікує --> Відхилена : відмова, 10 хв
+    Відхилена --> Успішна : пізній успіх
+    Успішна --> Повернена : повернути
+    Повернена --> [*]
+</pre>
+<script src="mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true,theme:'base',themeVariables:{primaryColor:'#DCE8F4',primaryBorderColor:'#2F6DA8',fontSize:'18px'}});</script>
+</body></html>

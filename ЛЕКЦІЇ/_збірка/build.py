@@ -3,6 +3,8 @@
    python build.py 01 --figs     ще й перемалювати рисунки
    python build.py 01 --check    ще й сторінки у PNG для перегляду (тека _перегляд)
 
+Копія в «Лекція NN/джерело/генератор» збирає лише свою лекцію: зібрати.cmd [--figs] [--check]
+
 Тека лекції «Лекція NN - Назва»: готові .docx і .pdf, рисунки/ (PNG), джерело/ (text/*.md, figs/, meta.json)."""
 import sys, os, shutil, tempfile, glob, subprocess, json, re, time
 sys.stdout.reconfigure(encoding='utf-8')
@@ -30,7 +32,11 @@ def pdf(src, dst):
     finally: app.Quit()
 
 if __name__ == '__main__':
-    n = sys.argv[1]; L = (glob.glob(f'{os.path.dirname(H)}/Лекція {n} - */') or sys.exit(f'немає теки лекції {n}'))[0].rstrip('/\\'); d = L + '/джерело'; img = L + '/рисунки'; os.makedirs(img, exist_ok=True); meta = json.load(open(f'{d}/meta.json', encoding='utf-8'))
+    own = os.path.basename(H) == 'генератор'   # копія всередині теки лекції
+    L = os.path.dirname(os.path.dirname(H)) if own else (glob.glob(f'{os.path.dirname(H)}/Лекція {sys.argv[1]} - */') or sys.exit('немає теки лекції'))[0].rstrip('/\\')
+    n = os.path.basename(L).split()[1]; d = L + '/джерело'; img = L + '/рисунки'; os.makedirs(img, exist_ok=True); meta = json.load(open(f'{d}/meta.json', encoding='utf-8'))
+    if not own and os.path.isdir(d + '/генератор'):   # оновити копію генератора в теці лекції
+        for f in ('build.py', 'docgen.py', 'figlib.py'): shutil.copyfile(f'{H}/{f}', f'{d}/генератор/{f}')
     if '--figs' in sys.argv:
         puml(d, img); subprocess.run([sys.executable, f'{d}/figs/figs.py'], check=True)
     from docgen import Doc
