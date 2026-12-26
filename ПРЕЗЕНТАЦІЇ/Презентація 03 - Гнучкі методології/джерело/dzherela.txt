@@ -1,0 +1,1 @@
+[1] Beck K., Beedle M., van Bennekum A. et al. Manifesto for Agile Software Development. 2001. https://agilemanifesto.org
