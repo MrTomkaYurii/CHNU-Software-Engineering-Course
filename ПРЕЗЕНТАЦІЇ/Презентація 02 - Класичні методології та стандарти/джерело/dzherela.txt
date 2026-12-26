@@ -1,0 +1,51 @@
+[1] Cockburn A. Selecting a Project's Methodology. IEEE Software. 2000. Vol. 17, No. 4. P. 64–71.
+[2] Boehm B., Turner R. Balancing Agility and Discipline: A Guide for the Perplexed. Addison-Wesley, 2003.
+[3] Martin J. Rapid Application Development. Macmillan, 1991.
+[4] McConnell S. Rapid Development: Taming Wild Software Schedules. Microsoft Press, 1996. Розділ 39: Timebox Development.
+[5] Maner W. Rapid Application Development. 1997. https://web.cs.dal.ca/~jamie/teach/WaltManer/RAD.htm
+[6] Jacobson I., Booch G., Rumbaugh J. The Unified Software Development Process. Addison-Wesley, 1999.
+[7] Rational Unified Process: Best Practices for Software Development Teams. Rational Software White Paper TP026B. 1998.
+[8] Kruchten P. The Rational Unified Process: An Introduction. 3rd ed. Addison-Wesley, 2003.
+[9] Grahn G., Karlsson B. Implementing RUP in an Organization: The Volvo IT Approach. Rational White Paper TP-152. 2002.
+[10] Larman C., Kruchten P., Bittner K. How to Fail with the Rational Unified Process: Seven Steps to Pain and Suffering. Valtech, Rational Software, 2001.
+[11] Kruchten P. The 4+1 View Model of Architecture. IEEE Software. 1995. Vol. 12, No. 6. P. 42–50.
+[12] Eclipse Process Framework Project. OpenUP. https://projects.eclipse.org/projects/technology.epf
+[13] Microsoft Solutions Framework (MSF) Overview. Microsoft Docs, Visual Studio 2013. https://docs.microsoft.com/en-us/previous-versions/visualstudio/visual-studio-2013/jj161047(v=vs.120)
+[14] Turner M. Microsoft Solutions Framework Essentials: Building Successful Technology Solutions. Microsoft Press, 2006.
+[15] Cusumano M., Selby R. How Microsoft Builds Software. Communications of the ACM. 1997. Vol. 40, No. 6. P. 53–61.
+[16] Humphrey W. PSP: A Self-Improvement Process for Software Engineers. Addison-Wesley, 2005.
+[17] Davis N., Mullaney J. The Team Software Process (TSP) in Practice: A Summary of Recent Results. CMU/SEI-2003-TR-014. 2003.
+[18] Mills H., Dyer M., Linger R. Cleanroom Software Engineering. IEEE Software. 1987. Vol. 4, No. 5. P. 19–25.
+[19] Linger R. Cleanroom Software Engineering for Zero-Defect Software. Proceedings of the 15th International Conference on Software Engineering. 1993.
+[20] Object Management Group. MDA Guide. Revision 2.0. 2014.
+[21] Baker P., Loh S., Weil F. Model-Driven Engineering in a Large Industrial Context: Motorola Case Study. MoDELS 2005. LNCS 3713.
+[22] Mohagheghi P., Dehlen V. Where Is the Proof? A Review of Experiences from Applying MDE in Industry. ECMDA-FA 2008. LNCS 5095.
+[23] Behm P., Benoit P., Faivre A., Meynadier J.-M. Météor: A Successful Application of B in a Large Project. FM'99. LNCS 1708.
+[24] Humphrey W. Characterizing the Software Process: A Maturity Framework. IEEE Software. 1988. Vol. 5, No. 2. P. 73–79.
+[25] Paulk M., Curtis B., Chrissis M., Weber C. Capability Maturity Model for Software, Version 1.1. CMU/SEI-93-TR-024. 1993.
+[26] Haley T., Ireland B., Wojtaszek E., Nash D., Dion R. Raytheon Electronic Systems Experience in Software Process Improvement. CMU/SEI-95-TR-017. 1995.
+[27] Fishman C. They Write the Right Stuff. Fast Company. 1996. No. 6.
+[28] CMMI Model V3.0. ISACA, 2023.
+[29] ISO/IEC 33001:2015; ISO/IEC 33020:2019. Information technology: Process assessment.
+[30] ISO/IEC/IEEE 12207:2026. Systems and software engineering: Software life cycle processes. 2nd ed. 2026.
+[31] ISO/IEC/IEEE 29148:2018. Systems and software engineering: Life cycle processes: Requirements engineering. 2018.
+[32] ISO 9001:2026. Quality management systems: Requirements; ISO/IEC/IEEE 90003:2018. Software engineering: Guidelines for the application of ISO 9001:2015 to computer software.
+[33] IEEE 1016-2009. Software Design Descriptions (Inactive-Reserved, 2020); IEEE 1012-2024. System, Software, and Hardware Verification and Validation.
+[34] Washizaki H. (ed.). Guide to the Software Engineering Body of Knowledge (SWEBOK Guide), Version 4.0. IEEE Computer Society, 2024.
+[35] Про стандартизацію: Закон України від 05.06.2014 № 1315-VII.
+[36] ДСТУ ISO/IEC/IEEE 29148:2025. Інженерія систем і програмних засобів. Процеси життєвого циклу. Інженерія вимог (ISO/IEC/IEEE 29148:2018, IDT).
+[37] The DSDM Agile Project Framework. Agile Business Consortium, 2014. https://www.agilebusiness.org
+[38] OMG. Software & Systems Process Engineering Meta-Model Specification (SPEM), version 2.0. formal/2008-04-01. 2008. https://www.omg.org/spec/SPEM
+[39] OMG. Essence: Kernel and Language for Software Engineering Methods, version 1.2. 2018. https://www.omg.org/spec/Essence/1.2
+[40] Microsoft Solutions Framework. MSF Process Model v. 3.1. White paper. Microsoft, 2002.
+[41] Microsoft Solutions Framework. MSF Version 3.0 Overview. White paper. Microsoft, 2003.
+[42] IEEE 828-2012. Configuration Management in Systems and Software Engineering. Inactive-Reserved, 30.03.2023. https://standards.ieee.org/standard/828-2012.html
+[43] ISO/IEC 25010:2023. Systems and software engineering: SQuaRE: Product quality model. 2023.
+[44] IEEE Spectrum. IEEE 1012 Standard's Map of Integrity Levels. https://spectrum.ieee.org/regulating-ai-programs-roadmap
+[45] CMMI Technical Report: Performance Results. ISACA, CMMI Institute, 2026.
+[46] VDA QMC. Automotive SPICE Process Assessment Model, version 4.0. 2023; UL Solutions. Automotive SPICE Pocket Guide. 2024.
+[47] ISO/TC 176. ISO 9001:2026 has been released. 2026. https://committee.iso.org/sites/tc176
+[48] ISO. ISO/IEC/IEEE DIS 29148: стадія 40.60, 08.12.2026. https://www.iso.org/standard/94091.html
+[49] OMG. Unified Modeling Language (UML), version 2.5.1. 2017. https://www.omg.org/spec/UML/2.5.1
+[50] Klünder J. et al. Catching up with Method and Process Practice: An Industry-Informed Baseline for Researchers. ICSE-SEIP. 2019. https://arxiv.org/abs/2101.12383
+[51] Introduction to OpenUP. Eclipse Process Framework, OpenUP 1.5.1.5. 2012. https://archive.eclipse.org/epf
