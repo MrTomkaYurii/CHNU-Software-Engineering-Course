@@ -1,0 +1,27 @@
+@startuml uml_zmina
+!include _style.inc
+participant "Замовник" as Z
+participant "Аналітик" as A
+participant "Розробник" as D
+participant "Тестувальник" as T
+Z -> A : запит на зміну
+activate A
+A -> D : оцінити вплив
+activate D
+D --> A : обсяг, ризики
+deactivate D
+A --> Z : ціна і строк
+deactivate A
+alt зміну схвалено
+  Z -> D : доручення
+  activate D
+  D -> T : нова версія
+  activate T
+  T --> D : результат перевірки
+  deactivate T
+  D --> Z : оновлений продукт
+  deactivate D
+else відхилено
+  A -> A : записати рішення
+end
+@enduml
