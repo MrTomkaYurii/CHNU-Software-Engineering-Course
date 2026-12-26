@@ -1,0 +1,668 @@
+# -*- coding: utf-8 -*-
+"""Спільний код презентацій курсу ТСПП.
+
+Тут лише оформлення: тема, макети, блоки тексту, таблиці, фігури, діаграми.
+Зміст слайдів лежить окремо, у теці кожної презентації: джерело/slides.py.
+Усі елементи створюються як рідні об'єкти PowerPoint, тож їх можна правити вручну.
+Одиниці координат: дюйми. Розмір слайда: 13,333 x 7,5.
+"""
+import copy, math, os, re, sys
+from lxml import etree
+from PIL import ImageFont, Image
+from pptx import Presentation
+from pptx.chart.data import CategoryChartData, XyChartData
+from pptx.dml.color import RGBColor
+from pptx.enum.chart import XL_CHART_TYPE, XL_LEGEND_POSITION, XL_LABEL_POSITION, XL_TICK_LABEL_POSITION, XL_MARKER_STYLE
+from pptx.enum.dml import MSO_THEME_COLOR as TC, MSO_LINE
+from pptx.enum.shapes import MSO_SHAPE as SH, MSO_CONNECTOR as CN
+from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
+from pptx.oxml.ns import qn
+from pptx.util import Inches, Pt, Emu
+
+# ---------------------------------------------------------------- тема
+# Палітра всіх презентацій курсу задана тут: білий фон, сіро-сині тони, один приглушений
+# колір-акцент для головного. Щоб змінити вигляд усіх лекцій, правте лише ці рядки.
+THEME = dict(name='TSPP', head='Calibri', body='Calibri', colors=dict(
+    dk1='222B35', lt1='FFFFFF', dk2='2C3E50', lt2='F4F6F8',
+    accent1='46627F', accent2='9A5B45', accent3='566F68',
+    accent4='6B7280', accent5='66707C', accent6='5A6F80',
+    hlink='46627F', folHlink='6B7280'))
+# ім'я -> (колір теми, яскравість). Назви відтінків умовні: blue сіро-синій, orange акцент,
+# green сіро-зелений, purple і gray сірі, teal сіро-блакитний.
+COL = {
+    'ink': (TC.TEXT_1, 0), 'white': (TC.BACKGROUND_1, 0), 'navy': (TC.TEXT_2, 0), 'bg': (TC.BACKGROUND_2, 0),
+    'blue': (TC.ACCENT_1, 0), 'orange': (TC.ACCENT_2, 0), 'green': (TC.ACCENT_3, 0),
+    'purple': (TC.ACCENT_4, 0), 'gray': (TC.ACCENT_5, 0), 'teal': (TC.ACCENT_6, 0),
+}
+for _k in ('blue', 'orange', 'green', 'purple', 'gray', 'teal', 'navy'):
+    COL[_k + 'L'] = (COL[_k][0], 0.93 if _k == 'navy' else 0.9)   # ледь помітна заливка
+    COL[_k + 'M'] = (COL[_k][0], 0.6)    # середній: межі, лінії
+COL['line'] = (TC.ACCENT_5, 0.6)
+DARK = ('navy', 'blue', 'green', 'orange', 'teal', 'gray')   # заливки, на яких текст білий
+
+X0, Y0, W, H = 0.55, 1.42, 12.23, 5.36      # робоче поле слайда
+MINPT = 14                                  # найменший кегль основного тексту
+WARN = []                                   # зауваження збірки
+
+# ---------------------------------------------------------------- вимірювання тексту
+_FONTS = {}
+def _find(names):
+    dirs = ['/usr/share/fonts/truetype/crosextra', '/usr/share/fonts/truetype/liberation',
+            os.path.join(os.environ.get('WINDIR', r'C:\Windows'), 'Fonts'),
+            '/Library/Fonts/Microsoft', '/Applications/Microsoft PowerPoint.app/Contents/Resources/DFonts']
+    for d in dirs:
+        for n in names:
+            p = os.path.join(d, n)
+            if os.path.exists(p): return p
+    raise SystemExit('Не знайдено шрифт для вимірювання тексту: ' + ', '.join(names))
+def font(bold=False, mono=False):
+    k = (bold, mono)
+    if k not in _FONTS:
+        n = {(False, False): ['Carlito-Regular.ttf', 'calibri.ttf', 'Calibri.ttf'],
+             (True, False): ['Carlito-Bold.ttf', 'calibrib.ttf', 'Calibrib.ttf'],
+             (False, True): ['LiberationMono-Regular.ttf', 'cour.ttf'],
+             (True, True): ['LiberationMono-Bold.ttf', 'courbd.ttf']}[k]
+        _FONTS[k] = ImageFont.truetype(_find(n), 200)
+    return _FONTS[k]
+def tw(s, pt, bold=False, mono=False):
+    """Ширина рядка в дюймах."""
+    return font(bold, mono).getlength(s) / 200 * pt / 72
+
+RUN = re.compile(r'(\*\*.+?\*\*|__.+?__|`.+?`)')
+def runs(s):
+    """**жирний**, __курсив__, `код` -> [(текст, стиль)]"""
+    out = []; s = re.sub(r'(\d) (%|млн|тис|грн|год|м\b|км|с\b|днів|дні|хв)', '\\1\u00a0\\2', s); s = re.sub(r'(№|рис\.|табл\.) (\d)', '\\1\u00a0\\2', s)
+    s = re.sub(r'(?<=\d) (?=\d{3}(?!\d))', '\u00a0', s)   # тисячі не розриваємо
+    for p in RUN.split(s):
+        if not p: continue
+        if p.startswith('**'): out.append((p[2:-2], 'b'))
+        elif p.startswith('__'): out.append((p[2:-2], 'i'))
+        elif p.startswith('`'): out.append((p[1:-1], 'c'))
+        else: out.append((p, ''))
+    return out
+def nlines(s, w, pt, bold=False, mono=False):
+    """Скільки рядків займе абзац завширшки w дюймів."""
+    total = 0
+    for part in s.split('\n'):
+        toks = []
+        for t, st in runs(part):
+            for m in re.finditer(r'[^ ]+ *', t):
+                toks.append((m.group(), bold or st == 'b', mono or st == 'c'))
+        x, n = 0, 1
+        for t, b, m in toks:
+            full, core = tw(t, pt, b, m), tw(t.rstrip(), pt, b, m)
+            if x + core > w * 0.985 and x > 0: n += 1; x = 0
+            if core > w * 1.0: WARN.append(f'слово не вміщується: «{t.strip()}» ({w:.2f} д., {pt} пт)')
+            x += full
+        total += n
+    return total
+LH = 1.2  # висота рядка Calibri відносно кегля
+def lh(pt): return pt * LH / 72
+
+# ---------------------------------------------------------------- дрібні помічники XML
+def _color(c, spec):
+    th, br = COL[spec]
+    c.theme_color = th
+    if br: c.brightness = br
+def fill(sh, spec):
+    if spec is None: sh.fill.background()
+    else:
+        sh.fill.solid(); _color(sh.fill.fore_color, spec)
+def line(sh, spec, w=1.0, dash=None):
+    if spec is None: sh.line.fill.background()
+    else:
+        sh.line.fill.solid(); _color(sh.line.color, spec); sh.line.width = Pt(w)
+        if dash: sh.line.dash_style = {'dash': MSO_LINE.DASH, 'dot': MSO_LINE.ROUND_DOT}[dash]
+def _noshadow(sh):
+    st = sh._element.find(qn('p:style'))
+    if st is not None: sh._element.remove(st)
+def _arrow(conn, head='triangle', tail=None):
+    ln = conn.line._get_or_add_ln()
+    for tag, v in (('a:headEnd', tail), ('a:tailEnd', head)):
+        if v:
+            e = etree.SubElement(ln, qn(tag)); e.set('type', v); e.set('w', 'med'); e.set('len', 'med')
+
+def _par(p, s, pt, color='ink', bold=False, align=None, mono=False, after=0, bullet=None, ital=False, spacing=None):
+    for t, st in runs(s):
+        r = p.add_run(); r.text = t; f = r.font
+        f.size = Pt(pt); f.bold = bool(bold or st == 'b'); f.italic = bool(ital or st == 'i') or None
+        _color(f.color, color)
+        if mono or st == 'c': f.name = 'Courier New'
+    if align: p.alignment = {'c': PP_ALIGN.CENTER, 'r': PP_ALIGN.RIGHT, 'l': PP_ALIGN.LEFT}[align]
+    p.space_after = Pt(after); p.space_before = Pt(0)
+    pPr = p._p.get_or_add_pPr()
+    if bullet:
+        ind = 0.2 if bullet == '•' else 0.3
+        pPr.set('marL', str(int(ind * 914400))); pPr.set('indent', str(int(-ind * 914400)))
+        cl = etree.SubElement(pPr, qn('a:buClr')); sc = etree.SubElement(cl, qn('a:schemeClr')); sc.set('val', 'accent1')
+        if bullet == '•':
+            fo = etree.SubElement(pPr, qn('a:buFont')); fo.set('typeface', 'Arial')
+            b = etree.SubElement(pPr, qn('a:buChar')); b.set('char', '•')
+        else:
+            fo = etree.SubElement(pPr, qn('a:buFont')); fo.set('typeface', '+mj-lt')
+            b = etree.SubElement(pPr, qn('a:buAutoNum')); b.set('type', 'arabicPeriod')
+            if bullet > 1 and False: b.set('startAt', str(bullet))
+def _frame(sh, m=(0, 0, 0, 0), anchor='t', wrap=True):
+    tf = sh.text_frame; tf.word_wrap = wrap
+    tf.margin_left, tf.margin_top, tf.margin_right, tf.margin_bottom = [Inches(v) for v in m]
+    tf.vertical_anchor = {'t': MSO_ANCHOR.TOP, 'm': MSO_ANCHOR.MIDDLE, 'b': MSO_ANCHOR.BOTTOM}[anchor]
+    return tf
+
+# ---------------------------------------------------------------- блоки для stack()
+class P:      # абзаци
+    def __init__(s, text, color='ink', bold=False, scale=1.0, align=None): s.t, s.color, s.bold, s.k, s.align = text, color, bold, scale, align
+class B:      # маркований список
+    def __init__(s, *items, head=None): s.items, s.head, s.num = items, head, False
+class N(B):   # нумерований список
+    def __init__(s, *items, head=None): s.items, s.head, s.num = items, head, True
+KIND = {'def': ('Означення', 'blue'), 'rule': ('Правило', 'navy'), 'ex': ('Приклад', 'gray'), 'case': ('Кейс «Система замовлень»', 'gray'),
+        'warn': ('Увага', 'orange'), 'hist': ('Історія', 'gray'), 'proj': ('Реальний проєкт', 'gray'), 'q': ('Питання до аудиторії', 'blue'), 'sum': ('Висновок', 'navy')}
+class C:      # виноска: означення, правило, приклад, кейс...
+    def __init__(s, kind, title, *body, num=False): s.kind, s.title, s.body, s.num = kind, title, body, num
+class CODE:   # зразок документа моноширинним шрифтом
+    def __init__(s, text, title=None): s.t, s.title = text.strip('\n'), title
+class GAP:
+    def __init__(s, h=0.1): s.h = h
+
+class Slide:
+    SAME = False   # True: cols() бере один кегль для всіх стовпців (вмикає slides.py презентації)
+    def __init__(s, deck, sl, info): s.d, s.s, s.info = deck, sl, info
+    # ---- текст і фігури
+    def text(s, x, y, w, h, t, pt=14, color='ink', bold=False, align=None, anchor='t', ital=False, name=None):
+        tb = s.s.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h)); tf = _frame(tb, anchor=anchor)
+        ps = t.split('\n'); need = sum(nlines(q, w, pt, bold) for q in ps) * lh(pt)
+        if need > h + 0.06: s.warn(f'текст «{t[:40]}» {need:.2f} > {h:.2f}')
+        for i, q in enumerate(ps): _par(tf.paragraphs[0] if i == 0 else tf.add_paragraph(), q, pt, color, bold, align, ital=ital)
+        if name: tb.name = name
+        return tb
+    def box(s, x, y, w, h, t='', pt=14, f='white', ln='line', color='ink', bold=False, shape='round', align='c', anchor='m', lw=1.0, dash=None, m=0.08, minpt=11, r=0.09, ital=False):
+        kinds = {'round': SH.ROUNDED_RECTANGLE, 'rect': SH.RECTANGLE, 'oval': SH.OVAL, 'dia': SH.DIAMOND, 'chev': SH.CHEVRON, 'pent': SH.PENTAGON,
+                 'para': SH.PARALLELOGRAM, 'doc': SH.FLOWCHART_DOCUMENT, 'cyl': SH.CAN, 'tri': SH.ISOSCELES_TRIANGLE, 'note': SH.FOLDED_CORNER, 'arrow': SH.RIGHT_ARROW, 'darrow': SH.DOWN_ARROW, 'hex': SH.HEXAGON, 'cloud': SH.CLOUD}
+        sh = s.s.shapes.add_shape(kinds[shape], Inches(x), Inches(y), Inches(w), Inches(h)); _noshadow(sh)
+        if shape == 'round': sh.adjustments[0] = min(0.5, r / min(w, h))
+        if shape in ('chev', 'pent'): sh.adjustments[0] = min(0.5, 0.18 / h)
+        fill(sh, f); line(sh, ln, lw, dash)
+        tf = _frame(sh, (m, 0.03, m, 0.03), anchor)
+        if t:
+            iw = {'dia': w * 0.62, 'oval': w * 0.76, 'chev': w - 0.5, 'pent': w - 0.35, 'hex': w * .75, 'cloud': w * .7}.get(shape, w - 2 * m)
+            ih = {'dia': h * 0.62, 'oval': h * 0.8}.get(shape, h - 0.06)
+            if shape in ('dia', 'oval', 'hex', 'cloud'): tf.margin_left = tf.margin_right = 0
+            p = pt
+            def bad(p):
+                ws = [q for q in re.split(r'[ \n]+', re.sub(r'\*\*|__|`', '', t))]
+                return sum(nlines2(q, iw, p, bold) for q in t.split('\n')) * lh(p) > ih + .02 or any(tw(q, p, bold or '**' in t) > iw for q in ws)
+            while p > minpt and bad(p): p -= 0.5
+            if bad(p): s.warn(f'фігура «{t[:30]}» не вміщує текст ({w:.2f}x{h:.2f}, {p} пт)')
+            for i, q in enumerate(t.split('\n')): _par(tf.paragraphs[0] if i == 0 else tf.add_paragraph(), q, p, color, bold, align, ital=ital)
+        return sh
+    def warn(s, m): WARN.append(f'слайд {s.info["n"]}: {m}')
+    def line(s, x1, y1, x2, y2, color='navy', w=1.5, head='triangle', tail=None, dash=None):
+        c = s.s.shapes.add_connector(CN.STRAIGHT, Inches(x1), Inches(y1), Inches(x2), Inches(y2)); _noshadow(c)
+        line(c, color, w, dash); _arrow(c, head, tail); return c
+    def path(s, pts, color='navy', w=1.5, head='triangle', dash=None, closed=False, f=None):
+        """Ламана (лікті, спіраль) однією фігурою."""
+        fb = s.s.shapes.build_freeform(int(pts[0][0] * 914400), int(pts[0][1] * 914400), scale=1.0)
+        fb.add_line_segments([(int(a * 914400), int(b * 914400)) for a, b in pts[1:]], close=closed)
+        sh = fb.convert_to_shape(); _noshadow(sh); fill(sh, f); line(sh, color, w, dash)
+        if head: _arrow(sh, head)
+        return sh
+    def link(s, a, b, ia, ib, color='navy', w=1.5, head='triangle', dash=None, kind='s', tail=None):
+        """З'єднувач, приклеєний до фігур: ia, ib - номери точок (0 верх, 1 ліво, 2 низ, 3 право)."""
+        c = s.s.shapes.add_connector(CN.STRAIGHT if kind == 's' else CN.ELBOW, 0, 0, 0, 0); _noshadow(c)
+        c.begin_connect(a, ia); c.end_connect(b, ib); line(c, color, w, dash); _arrow(c, head, tail); return c
+    # ---- елементи UML
+    def init(s, x, y, r=.13): return s.box(x - r, y - r, 2 * r, 2 * r, '', f='ink', ln=None, shape='oval')
+    def final(s, x, y, r=.17):
+        a = s.box(x - r, y - r, 2 * r, 2 * r, '', f='white', ln='ink', lw=1.5, shape='oval'); s.box(x - r * .55, y - r * .55, 1.1 * r, 1.1 * r, '', f='ink', ln=None, shape='oval'); return a
+    def bar(s, x, y, w): return s.box(x, y, w, .07, '', f='ink', ln=None, shape='rect')
+    def lifelines(s, names, xs, y, h, w=1.7, pt=15):
+        for n, x in zip(names, xs): s.box(x - w / 2, y, w, .5, n, pt, 'blueL', 'blue', shape='rect'); s.line(x, y + .5, x, y + h, 'gray', 1, None, dash='dash')
+    def msg(s, x1, x2, y, t, ret=False, pt=14, w=None):
+        s.line(x1, y, x2, y, 'navy', 1.5, 'arrow' if ret else 'triangle', dash='dash' if ret else None); a = min(x1, x2); ww = abs(x2 - x1); s.text(a + .05, y - .29, ww - .1, .27, t, pt, 'ink', align='c')
+    # ---- вертикальний стос блоків
+    def stack(s, x, y, w, h, blocks, maxpt=18, minpt=MINPT, spread=True, gap=0.14, anchor='t'):
+        pt = maxpt
+        nw = len(WARN)
+        while True:
+            del WARN[nw:]; hs = [s._bh(b, w, pt) for b in blocks]; tot = sum(hs) + gap * (len(blocks) - 1)
+            if tot <= h or pt <= minpt: break
+            pt -= 0.5
+        if tot > h + 0.05: s.warn(f'стос не вміщується: {tot:.2f} > {h:.2f} при {pt} пт (x={x:.1f})')
+        g = gap
+        if spread and len(blocks) > 1: g = min(gap + 0.16, gap + (h - tot) / (len(blocks) - 1)) if tot < h else gap
+        yy = y + (max(0, (h - sum(hs) - g * (len(blocks) - 1))) / 2 if anchor == 'm' else 0)
+        for b, bh in zip(blocks, hs): s._draw(b, x, yy, w, bh, pt); yy += bh + g
+        return pt, yy - g
+    def _bh(s, b, w, pt):
+        gapp = 5 / 72
+        if isinstance(b, GAP): return b.h
+        if isinstance(b, P):
+            q = pt * b.k; ps = b.t.split('\n'); return sum(nlines(t, w, q, b.bold) for t in ps) * lh(q) + gapp * (len(ps) - 1) + .02
+        if isinstance(b, B):
+            ind = 0.3 if b.num else 0.2
+            h = sum(nlines(t, w - ind, pt) for t in b.items) * lh(pt) + gapp * (len(b.items) - 1) + .02
+            if b.head: h += nlines(b.head, w, pt, True) * lh(pt) + gapp
+            return h
+        if isinstance(b, C):
+            iw = w - 0.36; h = 0.2 + nlines(s._ctitle(b), iw, pt, True) * lh(pt)
+            for i, t in enumerate(b.body):
+                li = t.startswith('- ') or b.num; h += nlines(t[2:] if t.startswith('- ') else t, iw - ((0.3 if b.num else 0.2) if li else 0), pt) * lh(pt) + 3 / 72
+            return h
+        if isinstance(b, CODE):
+            c = s._cpt(b, w, pt); return 0.28 + len(b.t.split('\n')) * c * 1.19 / 72 + (lh(pt) if b.title else 0)
+        raise TypeError(b)
+    def _ctitle(s, b):
+        k = KIND[b.kind][0]; return f'{k}. {b.title}' if b.title else k
+    def _cpt(s, b, w, pt):
+        m = max(len(l) for l in b.t.split('\n')); c = min(pt - 1, 14)
+        while c > 11.5 and tw('0' * m, c, mono=True) > w - 0.3: c -= 0.25
+        if tw('0' * m, c, mono=True) > w - 0.25: s.warn(f'код задовгий: {m} знаків')
+        return c
+    def _draw(s, b, x, y, w, h, pt):
+        if isinstance(b, GAP): return
+        if isinstance(b, (P, B)):
+            tb = s.s.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h)); tf = _frame(tb); first = True
+            def nxt():
+                nonlocal first
+                p = tf.paragraphs[0] if first else tf.add_paragraph(); first = False; return p
+            if isinstance(b, P):
+                ps = b.t.split('\n')
+                for i, t in enumerate(ps): _par(nxt(), t, pt * b.k, b.color, b.bold, b.align, after=5 if i < len(ps) - 1 else 0)
+            else:
+                if b.head: _par(nxt(), b.head, pt, 'navy', True, after=5)
+                for i, t in enumerate(b.items): _par(nxt(), t, pt, bullet=(i + 1 if b.num else '•'), after=5 if i < len(b.items) - 1 else 0)
+        elif isinstance(b, C):
+            col = KIND[b.kind][1]
+            sh = s.s.shapes.add_shape(SH.ROUNDED_RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(h)); _noshadow(sh)
+            sh.adjustments[0] = min(.5, 0.08 / min(w, h)); fill(sh, col + 'L'); line(sh, col + 'M', 1)
+            tf = _frame(sh, (0.18, 0.09, 0.18, 0.07), 't')
+            p = tf.paragraphs[0]; _par(p, s._ctitle(b), pt, col, True, 'l', after=3)
+            for i, t in enumerate(b.body):
+                li = t.startswith('- ')
+                _par(tf.add_paragraph(), t[2:] if li else t, pt, 'ink', align='l', after=3 if i < len(b.body) - 1 else 0, bullet=(i + 1 if b.num else '•' if li else None))
+        elif isinstance(b, CODE):
+            c = s._cpt(b, w, pt); yy = y
+            if b.title: s.text(x, y, w, lh(pt) + .02, b.title, pt, 'navy', True); yy += lh(pt); h -= lh(pt)
+            sh = s.s.shapes.add_shape(SH.RECTANGLE, Inches(x), Inches(yy), Inches(w), Inches(h)); _noshadow(sh)
+            fill(sh, 'white'); line(sh, 'line', 1); tf = _frame(sh, (0.15, 0.1, 0.08, 0.08), 't', wrap=False)
+            for i, t in enumerate(b.t.split('\n')): _par(tf.paragraphs[0] if i == 0 else tf.add_paragraph(), t or ' ', c, 'ink', mono=True, align='l')
+    def cols(s, *parts, y=Y0, h=H, gap=0.35, ws=None, maxpt=18, spread=True):
+        """Кілька стосів поруч."""
+        ws = ws or [1] * len(parts); tot = W - gap * (len(parts) - 1); x = X0
+        if s.SAME and len(parts) > 1:   # спільний кегль для сусідніх стовпців
+            nw = len(WARN)
+            while maxpt > MINPT and any(p and sum(s._bh(b, tot * k / sum(ws), maxpt) for b in p) + .14 * (len(p) - 1) > h for p, k in zip(parts, ws)): maxpt -= .5
+            del WARN[nw:]
+        for p, k in zip(parts, ws):
+            w = tot * k / sum(ws)
+            if p: s.stack(x, y, w, h, p, maxpt=maxpt, spread=spread)
+            x += w + gap
+    # ---- таблиця
+    def table(s, rows, ws, x=X0, y=Y0, w=W, h=H, pt=16, minpt=12, align=None, bold1=True, hl=None, head='navy', grow=True):
+        """rows[0] - заголовок. ws - частки ширини. hl: {(рядок, стовпець): колір заливки}."""
+        k = w / sum(ws); ws = [v * k for v in ws]; mx, my = 0.09, 0.05
+        def heights(p):
+            return [max(nlines(c, ws[j] - 2 * mx, p, bold=(i == 0 or (bold1 and j == 0))) for j, c in enumerate(r)) * lh(p) + 2 * my + 0.01 for i, r in enumerate(rows)]
+        nw = len(WARN)
+        while True:
+            del WARN[nw:]; hs = heights(pt)
+            wide = any(tw(q, pt, i == 0 or (bold1 and j == 0)) > ws[j] - 2 * mx for i, r in enumerate(rows) for j, c in enumerate(r) for q in re.sub(r'\*\*|__|`', '', c).split())
+            if (sum(hs) <= h and not wide) or pt <= minpt: break
+            pt -= 0.5
+        if sum(hs) > h + .05 or wide: s.warn(f'таблиця: {sum(hs):.2f} > {h:.2f} при {pt} пт, широке слово: {wide}')
+        if grow:
+            e = min(0.16, max(0, h - sum(hs)) / len(hs)); hs = [v + e for v in hs]
+        gf = s.s.shapes.add_table(len(rows), len(ws), Inches(x), Inches(y), Inches(w), Inches(sum(hs))); t = gf.table
+        tp = t._tbl.tblPr; tp.set('firstRow', '1'); tp.set('bandRow', '0')
+        sid = tp.find(qn('a:tableStyleId')); sid.text = '{2D5ABB26-0587-4C30-8999-92F81FD0307C}'
+        for j, v in enumerate(ws): t.columns[j].width = Inches(v)
+        for i, r in enumerate(rows):
+            t.rows[i].height = Inches(hs[i])
+            for j, c in enumerate(r):
+                cell = t.cell(i, j); cell.margin_left = cell.margin_right = Inches(mx); cell.margin_top = cell.margin_bottom = Inches(my)
+                cell.vertical_anchor = MSO_ANCHOR.MIDDLE
+                spec = head if i == 0 else (hl or {}).get((i, j)) or ('white' if i % 2 else 'navyL')
+                cell.fill.solid(); _color(cell.fill.fore_color, spec)
+                al = (align[j] if align else 'l')
+                for n, q in enumerate(c.split('\n')):
+                    _par(cell.text_frame.paragraphs[0] if n == 0 else cell.text_frame.add_paragraph(), q, pt, 'white' if i == 0 else 'navy' if (bold1 and j == 0) else 'ink', i == 0 or (bold1 and j == 0), al)
+                tc = cell._tc.get_or_add_tcPr()
+                lnb = etree.Element(qn('a:lnB')); lnb.set('w', '9525'); sf = etree.SubElement(lnb, qn('a:solidFill')); sc = etree.SubElement(sf, qn('a:schemeClr')); sc.set('val', 'accent5'); lm = etree.SubElement(sc, qn('a:lumMod')); lm.set('val', '40000'); lo = etree.SubElement(sc, qn('a:lumOff')); lo.set('val', '60000')
+                tc.insert(0, lnb)
+        s.tab_bottom = y + sum(hs)
+        return t
+    # ---- готові композиції
+    def fit(s, x, y, w, h, t, pt=17, minpt=14, **k):
+        """Текст, кегль якого зменшується до minpt, доки не вміститься."""
+        while pt > minpt and sum(nlines2(q, w, pt, k.get('bold', False)) for q in t.split('\n')) * lh(pt) > h: pt -= .5
+        return s.text(x, y, w, h, t, pt, **k)
+    def cards(s, items, n=None, x=X0, y=Y0, w=W, h=H, gap=.22, pt=20, hpt=20, num=False, fills=None):
+        """Картки сіткою: items - [(назва, текст)], n - карток у рядку. Кегль спільний для всіх. num: True або номер першої."""
+        n = n or len(items); rows = -(-len(items) // n); cw = (w - gap * (n - 1)) / n; ch = (h - gap * (rows - 1)) / rows; iw = cw - .3; o = .5 if num else 0
+        ht = max(nlines2(a, iw - o, hpt, True) for a, b in items) * lh(hpt)
+        if num: ht = max(ht, .4)
+        while pt > 14 and any(sum(nlines2(q, iw, pt, False) for q in b.split('\n')) * lh(pt) + ht + .3 > ch for a, b in items): pt -= .5
+        for i, (a, b) in enumerate(items):
+            cx, cy = x + (i % n) * (cw + gap), y + (i // n) * (ch + gap); s.box(cx, cy, cw, ch, '', f=(fills[i] if fills else 'white'))
+            if num: s.box(cx + .12, cy + .12, .4, .4, str(i + int(num)), 15, 'blue', None, 'white', True, 'oval', m=0)
+            s.text(cx + .15 + o, cy + .12, iw - o, ht, a, hpt, 'navy', True, anchor='m' if num else 't'); s.text(cx + .15, cy + .18 + ht, iw, ch - ht - .26, b, pt)
+    def flow(s, items, x=X0, y=Y0, w=W, h=.9, pt=16, gap=.32, f='blueL', ln='blueM', color='navy', bold=True, hl=None):
+        """Ланцюжок фігур зі стрілками. hl: {номер: заливка}, темна заливка дає білий текст."""
+        n = len(items); bw = (w - gap * (n - 1)) / n; r = []
+        for i, t in enumerate(items):
+            q = (hl or {}).get(i, f); dark = q in DARK
+            r.append(s.box(x + i * (bw + gap), y, bw, h, t, pt, q, None if dark else ln, 'white' if dark else color, bold))
+            if i: s.link(r[i - 1], r[i], 3, 1)
+        return r
+    def timeline(s, items, y=4.0, x=X0, w=W, pt=15, h=1.5, hl=()):
+        """Шкала часу: items - [(рік, текст)], підписи по черзі згори та знизу."""
+        n = len(items); st = w / n; bw = min(st * 1.6, 3.2); s.line(x, y, x + w, y, 'navy', 2.5)
+        for i, (a, t) in enumerate(items):
+            c = x + st * (i + .5); up = i % 2 == 0; bx = min(max(c - bw / 2, x), x + w - bw); by = y - .55 - h if up else y + .55
+            s.line(c, y, c, by + h if up else by, 'gray', 1, None); s.box(c - .08, y - .08, .16, .16, '', f='orange' if i in hl else 'navy', ln=None, shape='oval')
+            s.text(c - .7 if up else c - .7, y + .1 if up else y - .4, 1.4, .3, a, 16, 'orange' if i in hl else 'navy', True, 'c'); s.box(bx, by, bw, h, t, pt, 'orangeL' if i in hl else 'blueL', 'orangeM' if i in hl else 'blueM', minpt=13)
+    def gantt(s, rows, n, x=X0, y=Y0, w=W, h=4.4, lab=2.6, unit='Тиждень', phases=None, ms=None, pt=15, step=1):
+        """Стрічкова діаграма: rows - [(назва, початок, кінець, заливка, підпис)], n - кількість поділок,
+        phases - [(назва, початок, кінець, колір)], ms - [(поділка, підпис)] для віх."""
+        gx = x + lab; k = (w - lab) / n; top = y + .32
+        if phases:
+            for a, b, c, q in phases: s.box(gx + b * k + .02, top, (c - b) * k - .04, .42, a, 15, q, None, 'white', True, shape='rect', m=.03)
+            top += .5
+        bot = y + h - (.55 if ms else .05); rh = (bot - top) / len(rows)
+        s.text(x, y, lab - .1, .3, unit, 13, 'gray')
+        for i in range(0, n + 1): s.line(gx + i * k, top, gx + i * k, bot, 'line', .5, None)
+        for i in range(0, n, step) if unit else (): s.text(gx + i * k, y, k * step, .28, str(i + 1), 13, 'gray', align='c' if step == 1 else 'l')
+        for i, (a, b, c, q, t) in enumerate(rows):
+            yy = top + i * rh; s.text(x, yy, lab - .12, rh, a, pt, 'navy', True, anchor='m'); s.box(gx + b * k + .02, yy + rh * .16, (c - b) * k - .04, rh * .68, t, pt - 1, q, None if q in DARK else 'blueM', 'white' if q in DARK else 'ink', shape='rect', m=.05, minpt=12)
+        for a, t in ms or []: s.box(gx + a * k - .11, bot + .02, .22, .22, '', f='orange', ln=None, shape='dia'); e = a * k > w - lab - .4; s.text(x + w - 1.7 if e else gx + a * k - .9, bot + .24, 1.8, .28, t, 14, 'orange', True, 'r' if e else 'c')
+    # ---- дошки, цикли, події (додано з презентацією 03)
+    def arc(s, cx, cy, rx, ry, a0, a1, color='navy', w=2, head='triangle', dash=None, n=40, skip=()):
+        """Дуга еліпса від кута a0 до a1 (градуси, за годинниковою стрілкою, 0 вгорі). skip - прямокутники, які дуга обходить."""
+        pts = []
+        for i in range(n * 4 + 1):
+            a = math.radians(a0 + (a1 - a0) * i / (n * 4)); q = (cx + rx * math.sin(a), cy - ry * math.cos(a))
+            if not any(x - .07 < q[0] < x + ww + .07 and y - .07 < q[1] < y + hh + .07 for x, y, ww, hh in skip): pts.append(q)
+        return s.path(pts, color, w, head, dash)
+    def cycle(s, items, cx, cy, rx, ry, bw=2.6, bh=.9, pt=16, f='blueL', hl=None, color='navy', start=0, labels=None, lpt=14):
+        """Цикл: фігури на еліпсі, з'єднані дугами за годинниковою стрілкою. hl: {номер: заливка}; labels - підписи дуг."""
+        n = len(items); r = []; bs = []
+        for i in range(n):
+            a = math.radians(start + 360 * i / n); bs.append((cx + rx * math.sin(a) - bw / 2, cy - ry * math.cos(a) - bh / 2, bw, bh))
+        for i in range(n):
+            s.arc(cx, cy, rx, ry, start + 360 * i / n, start + 360 * (i + 1) / n, 'gray', skip=(bs[i], bs[(i + 1) % n]))
+            if labels and labels[i]:
+                a = math.radians(start + 360 * (i + .5) / n); lx, ly = cx + (rx + .1) * math.sin(a), cy - (ry + .1) * math.cos(a); al = 'l' if math.sin(a) > .25 else 'r' if math.sin(a) < -.25 else 'c'
+                s.text(lx + .08 if al == 'l' else lx - 1.98 if al == 'r' else lx - .95, ly - .16, 1.9, .32, labels[i], lpt, 'gray', align=al)
+        for i, t in enumerate(items):
+            q = (hl or {}).get(i, f); dark = q in DARK; r.append(s.box(*bs[i], t, pt, q, None if dark else 'line', 'white' if dark else color))
+        return r
+    def board(s, cols, x=X0, y=Y0, w=W, h=4.0, pt=14, hpt=15, ch=.46, ws=None, group=None, rules=None, cgap=.09):
+        """Дошка: cols - [(назва, межа або None, [картки])], картка - текст або (текст, заливка).
+        group - [(перша, остання, підпис)] для спільної межі, rules - правила переходу під колонками."""
+        n = len(cols); ws = ws or [1] * n; k = w / sum(ws); ws = [v * k for v in ws]; rh = .72 if rules else 0; gh = .36 if group else 0; ht = .66; bh = h - rh - gh; cx = x; xs = []
+        for j, (a, lim, cards) in enumerate(cols):
+            cw = ws[j]; xs.append(cx); s.box(cx, y + gh, cw, bh, '', f='white', ln='gray', shape='rect')
+            s.box(cx, y + gh, cw, ht, f"**{a}**" + (f"\n{lim}" if lim else ''), hpt, 'navy', None, 'white', shape='rect', m=.04, minpt=12)
+            for i, c in enumerate(cards):
+                t, q = c if isinstance(c, tuple) else (c, 'blueL'); yy = y + gh + ht + .1 + i * (ch + cgap)
+                if yy + ch > y + gh + bh + .02: s.warn(f'дошка: картка «{t}» нижче за колонку «{a}»')
+                s.box(cx + .08, yy, cw - .16, ch, t, pt, q, {'orangeL': 'orange', 'white': 'line'}.get(q, None if q in DARK else 'blueM'), 'white' if q in DARK else 'ink', shape='rect', m=.04, minpt=11.5, dash='dash' if q == 'white' else None)
+            if rules and rules[j]: s.box(cx + .04, y + gh + bh + .06, cw - .08, rh - .06, rules[j], 13, 'grayL', None, 'ink', shape='rect', m=.04, minpt=11)
+            cx += cw
+        for a, b, t in group or []: s.box(xs[a] + .03, y, xs[b] + ws[b] - xs[a] - .06, gh - .05, t, 14, 'grayL', 'line', 'navy', True, shape='rect', minpt=12)
+        return xs, ws
+    def event(s, inp, course, out, y=Y0, h=3.6, heads=("Вхід", "Перебіг", "Результат"), ws=(3.2, 5.2, 3.2), pt=17, num=True):
+        """Картка події: що на вході, що відбувається, що на виході."""
+        gap = (W - sum(ws)) / 2; x = X0
+        for i, (hd, it, cw) in enumerate(zip(heads, (inp, course, out), ws)):
+            s.box(x, y, cw, .46, hd, 17, 'navy' if i == 1 else 'blue', None, 'white', True, shape='rect'); s.box(x, y + .46, cw, h - .46, '', f='white', shape='rect')
+            s.stack(x + .14, y + .58, cw - .28, h - .68, [(N if num and i == 1 else B)(*it)], maxpt=pt)
+            if i < 2: s.box(x + cw + .06, y + h / 2 - .16, gap - .12, .32, '', f='gray', ln=None, shape='arrow')
+            x += cw + gap
+    def person(s, x, y, name, sub='', pt=15, w=1.7, f='blue'):
+        """Людина: x - центр, y - верх. Заповнена фігурка на відміну від actor."""
+        s.box(x - .15, y, .3, .3, '', f=f, ln=None, shape='oval'); s.box(x - .27, y + .33, .54, .42, '', f=f, ln=None, r=.2); s.text(x - w / 2, y + .8, w, .3, name, pt, 'navy', True, 'c')
+        if sub: s.text(x - w / 2, y + 1.1, w, .5, sub, 13, 'gray', align='c')
+    # ---- осі, мережевий графік, дерево робіт (додано з презентацією 04)
+    def axes(s, x, y, w, h, xs, ys, xt='', yt='', pt=14, fx=None, fy=None, grid=True, xlab=None, ylab=None):
+        """Осі довільного графіка: xs, ys - (від, до, крок). Повертає перерахунок даних у дюйми px, py.
+        xlab, ylab - власні позначки [(значення, підпис)] замість чисел; fx, fy - функції підпису."""
+        fmt = lambda v: f'{v:g}'.replace('.', ',')
+        px = lambda v: x + (v - xs[0]) * w / (xs[1] - xs[0]); py = lambda v: y + h - (v - ys[0]) * h / (ys[1] - ys[0])
+        rng = lambda t: [t[0] + i * t[2] for i in range(int((t[1] - t[0]) / t[2] + 1.001))]
+        for v, t in ylab if ylab is not None else [(v, (fy or fmt)(v)) for v in rng(ys)]:
+            if grid: s.line(x, py(v), x + w, py(v), 'line', .75, None)
+            if t: s.text(x - .95, py(v) - .15, .88, .3, t, pt, 'gray', align='r')
+        for v, t in xlab if xlab is not None else [(v, (fx or fmt)(v)) for v in rng(xs)]:
+            if t: s.text(px(v) - .8, y + h + .05, 1.6, .3 * (1 + t.count('\n')), t, pt, 'gray', align='c')
+        s.line(x, y + h, x + w, y + h, 'gray', 1.25, None); s.line(x, y, x, y + h, 'gray', 1.25, None)
+        if xt: s.text(x, y + h + .34, w, .3, xt, pt, 'gray', align='c')
+        if yt: s.text(x - .1, y - .4, w, .3, yt, pt, 'gray')
+        return px, py
+    def node(s, x, y, name, dur='', es='', ef='', ls='', lf='', tf='', crit=False, w=1.72, h=1.2, pt=15, sub='', hl=()):
+        """Робота мережевого графіка: згори ранній початок, тривалість, раннє закінчення; знизу пізній початок, резерв, пізнє закінчення.
+        hl - які клітинки виділити: 'es', 'ef', 'ls', 'lf', 'tf'. Порожнє значення лишає клітинку для заповнення."""
+        c = 'orange' if crit else 'navy'; k = w / 3; r = h * .3
+        for i, (t, key) in enumerate(((es, 'es'), (dur, 'dur'), (ef, 'ef'))): s.box(x + i * k, y, k, r, str(t), pt, 'orangeL' if key in hl else 'white', c, 'ink' if key != 'dur' else c, key == 'dur' or key in hl, 'rect', m=0, minpt=12)
+        s.box(x, y + r, w, h - 2 * r, f'**{name}**' + (f' {sub}' if sub else ''), pt + 1, c, c, 'white', shape='rect', m=.04, minpt=12)
+        for i, (t, key) in enumerate(((ls, 'ls'), (tf, 'tf'), (lf, 'lf'))): s.box(x + i * k, y + h - r, k, r, str(t), pt, 'orangeL' if key in hl else 'white', c, 'ink' if key != 'tf' else c, key == 'tf' or key in hl, 'rect', m=0, minpt=12)
+    def net(s, pos, edges, data, crit=(), w=1.72, h=1.2, pt=15, subs=None, hl=None):
+        """Мережевий графік: pos - {код: (x, y)}, edges - [(звідки, куди)], data - {код: dict(dur, es, ef, ls, lf, tf)}, crit - критичні роботи."""
+        for a, b in edges:
+            q = a in crit and b in crit; s.line(pos[a][0] + w, pos[a][1] + h / 2, pos[b][0], pos[b][1] + h / 2, 'orange' if q else 'gray', 3 if q else 1.5)
+        for k, (x, y) in pos.items(): s.node(x, y, k, crit=k in crit, w=w, h=h, pt=pt, sub=(subs or {}).get(k, ''), hl=(hl or {}).get(k, ()), **data.get(k, {}))
+    def tree(s, root, groups, x=X0, y=Y0, w=W, h=H, pt=15, gap=.16, rh=.6, gh=.8, lh_=.55, lgap=.14, rw=3.6, hl=()):
+        """Дерево розбиття: root - назва, groups - [(назва, [листки])]. hl - назви, які виділити."""
+        n = len(groups); gw = (w - gap * (n - 1)) / n; cx = x + w / 2; y2 = y + rh + .5
+        s.box(cx - rw / 2, y, rw, rh, root, pt + 2, 'navy', None, 'white', True, 'rect'); s.line(cx, y + rh, cx, y + rh + .25, 'gray', 1.5, None)
+        s.line(x + gw / 2, y + rh + .25, x + w - gw / 2, y + rh + .25, 'gray', 1.5, None)
+        for i, (g, leaves) in enumerate(groups):
+            gx = x + i * (gw + gap); s.line(gx + gw / 2, y + rh + .25, gx + gw / 2, y2, 'gray', 1.5, None); q = g in hl
+            s.box(gx, y2, gw, gh, g, pt, 'orange' if q else 'blue', None, 'white', True, 'rect', m=.05, minpt=12.5)
+            if leaves: s.line(gx + .1, y2 + gh, gx + .1, y2 + gh + .18 + (len(leaves) - 1) * (lh_ + lgap) + lh_ / 2, 'gray', 1.25, None)
+            for j, t in enumerate(leaves):
+                ly = y2 + gh + .18 + j * (lh_ + lgap); s.line(gx + .1, ly + lh_ / 2, gx + .24, ly + lh_ / 2, 'gray', 1.25, None)
+                q = t in hl; s.box(gx + .24, ly, gw - .24, lh_, t, pt - .5, 'orangeL' if q else 'blueL', 'orangeM' if q else 'blueM', shape='rect', m=.04, minpt=12)
+                if ly + lh_ > y + h + .05: s.warn(f'дерево: «{t}» нижче за поле')
+    # ---- варіанти використання
+    def actor(s, x, y, name, pt=15, w=1.5):
+        """Дійова особа: x - центр, y - верх. Висота фігурки 0,85."""
+        s.box(x - .13, y, .26, .26, '', f='white', ln='navy', lw=1.75, shape='oval'); s.line(x, y + .26, x, y + .56, w=1.75, head=None); s.line(x - .2, y + .36, x + .2, y + .36, w=1.75, head=None)
+        s.line(x, y + .56, x - .17, y + .85, w=1.75, head=None); s.line(x, y + .56, x + .17, y + .85, w=1.75, head=None); s.text(x - w / 2, y + .88, w, .5, name, pt, 'navy', True, 'c')
+    def usecase(s, x, y, w, h, t, pt=15, f='blueL'): return s.box(x, y, w, h, t, pt, f, 'blue', shape='oval')
+    # ---- картинки
+    def pic(s, file, x, y, w, h, cap=None, alt=None, fit='in', frame=True):
+        p = s.d.img(file); iw, ih = Image.open(p).size
+        ch = 0
+        if cap: ch = nlines(cap, w, 11) * lh(11) + 0.06
+        hh = h - ch; k = min(w / iw, hh / ih); pw, phh = iw * k, ih * k
+        px = x + (w - pw) / 2
+        sh = s.s.shapes.add_picture(p, Inches(px), Inches(y), Inches(pw), Inches(phh))
+        sh._element.nvPicPr.cNvPr.set('descr', alt or cap or '')
+        if frame: line(sh, 'line', 1)
+        if cap: s.text(x, y + phh + 0.05, w, ch, cap, 11, 'gray', align='c')
+        s.info['pics'].append(file)
+        return sh
+    # ---- рідні діаграми
+    def chart(s, kind, cats, series, x, y, w, h, title=None, colors=None, labels=True, fmt='General', ymax=None, ymin=None, xt=None, yt=None, legend=None, log=False, gap=60, points=None, pt=12, overlap=None, smooth=False, dash=(), below=()):
+        types = {'bar': XL_CHART_TYPE.BAR_CLUSTERED, 'col': XL_CHART_TYPE.COLUMN_CLUSTERED, 'line': XL_CHART_TYPE.LINE_MARKERS, 'radar': XL_CHART_TYPE.RADAR_MARKERS, 'stack': XL_CHART_TYPE.COLUMN_STACKED, 'bstack': XL_CHART_TYPE.BAR_STACKED, 'plain': XL_CHART_TYPE.LINE, 'area': XL_CHART_TYPE.AREA_STACKED, 'xy': XL_CHART_TYPE.XY_SCATTER_LINES_NO_MARKERS}
+        if kind == 'xy':
+            cd = XyChartData()
+            for n, pts in series:
+                q = cd.add_series(n)
+                for a, b in pts: q.add_data_point(a, b)
+        else:
+            cd = CategoryChartData(number_format=fmt); cd.categories = cats
+            for n, v in series: cd.add_series(n, v)
+        gf = s.s.shapes.add_chart(types[kind], Inches(x), Inches(y), Inches(w), Inches(h), cd); ch = gf.chart
+        ch.font.size = Pt(pt); _color(ch.font.color, 'ink')
+        ch.has_title = bool(title)
+        if title:
+            tf = ch.chart_title.text_frame; _par(tf.paragraphs[0], title, pt + 1, 'navy', True); ch.chart_title.include_in_layout = False
+        ch.has_legend = legend if legend is not None else len(series) > 1
+        if ch.has_legend: ch.legend.position = XL_LEGEND_POSITION.BOTTOM; ch.legend.include_in_layout = False; ch.legend.font.size = Pt(pt)
+        colors = colors or ['blue', 'orange', 'green', 'purple']
+        pl = ch.plots[0]
+        if kind in ('bar', 'col', 'stack', 'bstack'):
+            pl.gap_width = gap
+            if overlap is not None: pl.overlap = overlap
+        for i, se in enumerate(pl.series):
+            if kind in ('line', 'plain', 'radar', 'xy'):
+                se.format.line.fill.solid(); _color(se.format.line.color, colors[i]); se.format.line.width = Pt(2.5)
+                if i in dash: se.format.line.dash_style = MSO_LINE.DASH
+                if kind != 'radar': se.smooth = smooth
+                if kind in ('line', 'radar'):
+                    se.marker.style = XL_MARKER_STYLE.CIRCLE; se.marker.size = 8; se.marker.format.fill.solid(); _color(se.marker.format.fill.fore_color, colors[i]); se.marker.format.line.fill.background()
+            else: se.format.fill.solid(); _color(se.format.fill.fore_color, colors[i])
+            if points and i == 0:
+                for j, c in points.items(): q = se.points[j]; q.format.fill.solid(); _color(q.format.fill.fore_color, c)
+        if labels and kind not in ('radar', 'xy', 'plain', 'area'):
+            pl.has_data_labels = True; dl = pl.data_labels; dl.font.size = Pt(pt); dl.number_format = fmt; dl.number_format_is_linked = False; dl.show_value = True
+            if kind in ('bar', 'col'): dl.position = XL_LABEL_POSITION.OUTSIDE_END
+            elif kind == 'line':
+                dl.position = XL_LABEL_POSITION.ABOVE
+                for i in below:
+                    q = pl.series[i].data_labels; q.show_value = True; q.position = XL_LABEL_POSITION.BELOW; q.font.size = Pt(pt); q.number_format = fmt; q.number_format_is_linked = False
+            else: dl.position = XL_LABEL_POSITION.CENTER; _color(dl.font.color, 'white')
+        if kind != 'radar':
+            va, ca = ch.value_axis, ch.category_axis
+            va.major_gridlines.format.line.fill.solid(); _color(va.major_gridlines.format.line.color, 'line'); va.major_gridlines.format.line.width = Pt(.5)
+            va.format.line.fill.background(); ca.format.line.fill.solid(); _color(ca.format.line.color, 'gray')
+            if hasattr(ca, 'has_major_gridlines'): ca.has_major_gridlines = False
+            if kind in ('bar', 'bstack'): ca.reverse_order = True; va.visible = False; va.has_major_gridlines = False
+            if ymax is not None: va.maximum_scale = ymax
+            if ymin is None and kind in ('bar', 'col', 'stack', 'bstack') and not log: ymin = 0   # стовпці завжди від нуля
+            if ymin is not None: va.minimum_scale = ymin
+            ca.tick_label_position = XL_TICK_LABEL_POSITION.LOW
+            if log:
+                sc = va._element.find(qn('c:scaling')); lb = etree.Element(qn('c:logBase')); lb.set('val', '10'); sc.insert(0, lb)
+            for ax, t in ((ca, xt), (va, yt)):
+                if t: ax.has_title = True; _par(ax.axis_title.text_frame.paragraphs[0], t, pt, 'gray')
+        else:
+            va = ch.value_axis
+            if ymax: va.maximum_scale = ymax
+            va.minimum_scale = 0; va.tick_labels.font.size = Pt(10); va.major_gridlines.format.line.fill.solid(); _color(va.major_gridlines.format.line.color, 'line')
+        lg = etree.Element(qn('c:lang')); lg.set('val', 'uk-UA'); d0 = ch._chartSpace.find(qn('c:date1904')); (d0.addnext(lg) if d0 is not None else ch._chartSpace.insert(0, lg))
+        gf._element.nvGraphicFramePr.cNvPr.set('descr', title or 'діаграма')
+        return ch
+
+def nlines2(q, w, p, bold): 
+    n = len(WARN); r = nlines(q, w, p, bold); del WARN[n:]; return r
+
+# ---------------------------------------------------------------- презентація
+class Deck:
+    def __init__(s, meta, root):
+        s.meta, s.root, s.slides, s.section_, s.sections = meta, root, [], '', []
+        s.prs = Presentation(); s._theme(); s._layouts()
+    def img(s, f): return os.path.join(s.root, 'рисунки', f)
+    def _theme(s):
+        prs = s.prs; prs.slide_width, prs.slide_height = Inches(13.333), Inches(7.5)
+        m = prs.slide_master
+        part = [r.target_part for r in m.part.rels.values() if r.reltype.endswith('/theme')][0]
+        x = etree.fromstring(part.blob); A = '{http://schemas.openxmlformats.org/drawingml/2006/main}'
+        x.set('name', THEME['name']); cs = x.find(f'.//{A}clrScheme'); cs.set('name', THEME['name'])
+        for k, v in THEME['colors'].items():
+            e = cs.find(A + k)
+            for c in list(e): e.remove(c)
+            etree.SubElement(e, A + 'srgbClr').set('val', v)
+        fs = x.find(f'.//{A}fontScheme')
+        for tag, f in (('majorFont', THEME['head']), ('minorFont', THEME['body'])): fs.find(A + tag).find(A + 'latin').set('typeface', f)
+        part._blob = etree.tostring(x, xml_declaration=True, encoding='UTF-8', standalone=True)
+        bg = m.background.fill; bg.solid(); bg.fore_color.theme_color = TC.BACKGROUND_1
+    def _layouts(s):
+        prs = s.prs; L = prs.slide_layouts
+        keep = {'Title Slide': 'Титул', 'Section Header': 'Розділ', 'Title Only': 'Зміст'}
+        for l in list(L):
+            if l.name not in keep: L.remove(l)
+        m = prs.slide_master
+        for ph in list(m.placeholders):
+            if ph.placeholder_format.type in (15, 16, 13): ph._element.getparent().remove(ph._element)
+        def place(ph, x, y, w, h, pt, col, anchor, bold=True):
+            ph.left, ph.top, ph.width, ph.height = [Inches(v) for v in (x, y, w, h)]
+            tf = ph.text_frame; tf.word_wrap = True; tf.vertical_anchor = anchor; tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
+            bp = tf._txBody.find(qn('a:bodyPr'))
+            for c in list(bp): bp.remove(c)
+            etree.SubElement(bp, qn('a:normAutofit'))
+            ls = tf._txBody.find(qn('a:lstStyle'))
+            for c in list(ls): ls.remove(c)
+            l1 = etree.SubElement(ls, qn('a:lvl1pPr')); l1.set('algn', 'l'); l1.set('marL', '0'); l1.set('indent', '0'); etree.SubElement(l1, qn('a:buNone'))
+            d = etree.SubElement(l1, qn('a:defRPr')); d.set('sz', str(int(pt * 100))); d.set('b', '1' if bold else '0'); d.set('cap', 'none')
+            sf = etree.SubElement(d, qn('a:solidFill')); etree.SubElement(sf, qn('a:schemeClr')).set('val', col)
+        place(m.placeholders[0], X0, .56, W, .62, 28, 'tx2', MSO_ANCHOR.MIDDLE)
+        for b in m.placeholders:
+            if b.placeholder_format.type == 2: b.left, b.top, b.width, b.height = [Inches(v) for v in (X0, Y0, W, H)]
+        s.L = {}
+        for l in L:
+            nm = keep[l.name]; l.name = nm; s.L[nm] = l
+            for ph in list(l.placeholders):
+                if ph.placeholder_format.type in (15, 16, 13): ph._element.getparent().remove(ph._element)
+            if nm == 'Зміст':
+                place(l.placeholders[0], X0, .56, W, .62, 28, 'tx2', MSO_ANCHOR.MIDDLE)
+                s._foot(l, 'gray')
+            else:
+                bg = l.background.fill; bg.solid(); bg.fore_color.theme_color = TC.BACKGROUND_1
+                ph = list(l.placeholders)
+                if nm == 'Титул':
+                    place(ph[0], .8, 2.1, 6.9, 1.9, 40, 'tx2', MSO_ANCHOR.BOTTOM); place(ph[1], .8, 4.2, 6.9, 1.3, 20, 'accent5', MSO_ANCHOR.TOP, False)
+                else:
+                    place(ph[0], .8, 2.2, 6.6, 1.7, 40, 'tx2', MSO_ANCHOR.BOTTOM); place(ph[1], .8, 4.1, 6.6, 1.9, 20, 'accent5', MSO_ANCHOR.TOP, False)
+                    s._foot(l, 'gray')
+    def _foot(s, l, col):
+        def tb(x, w, al):
+            sp = copy.deepcopy(s._proto()); l.shapes._spTree.append(sp); return sp
+        from pptx.shapes.autoshape import Shape
+        for x, w, al, txt in ((X0 + 4.5, W - 5.1, 'r', s.meta['footer']), (12.23, .55, 'r', None)):
+            sp = tb(x, w, al); sh = Shape(sp, l.shapes); sh.left, sh.top, sh.width, sh.height = Inches(x), Inches(7.02), Inches(w), Inches(.26)
+            tf = _frame(sh, anchor='m'); p = tf.paragraphs[0]
+            if txt: _par(p, txt, 11, col, align=al); sh.name = 'Назва курсу'
+            else:
+                p.alignment = PP_ALIGN.RIGHT; sh.name = 'Номер слайда'
+                f = etree.SubElement(p._p, qn('a:fld')); f.set('id', '{B6F15528-21DE-4FAA-801E-634DDDAF4B2B}'); f.set('type', 'slidenum')
+                rp = etree.SubElement(f, qn('a:rPr')); rp.set('lang', 'uk-UA'); rp.set('sz', '1100'); rp.set('b', '1'); sf = etree.SubElement(rp, qn('a:solidFill')); sc = etree.SubElement(sf, qn('a:schemeClr')); sc.set('val', 'accent5' if col == 'gray' else 'bg2')
+                etree.SubElement(f, qn('a:t')).text = '‹№›'
+        for i, e in enumerate(l.shapes._spTree.iter(qn('p:cNvPr'))): e.set('id', str(i + 2))
+    def _proto(s):
+        if not hasattr(s, '_pr'):
+            sl = s.prs.slides.add_slide(s.L.get('Зміст') or s.prs.slide_layouts[0]); s._pr = copy.deepcopy(sl.shapes.add_textbox(0, 0, 100, 100)._element)
+            ids = s.prs.slides._sldIdLst; s.prs.part.drop_rel(ids[-1].rId); ids.remove(ids[-1])
+        return s._pr
+    # ---- слайди
+    def _add(s, layout, title, notes, idea, src, vis):
+        sl = s.prs.slides.add_slide(s.L[layout]); n = len(s.slides) + 1
+        sl.shapes.title.text_frame.text = title
+        info = dict(n=n, title=title, notes=notes.strip(), idea=idea, src=src, vis=vis, section=s.section_, pics=[], id=sl.slide_id)
+        s.slides.append(info)
+        if notes: sl.notes_slide.notes_text_frame.text = re.sub(r'[ \t]*\n[ \t]*', '\n', notes.strip())
+        else: WARN.append(f'слайд {n}: немає нотаток')
+        return Slide(s, sl, info)
+    def slide(s, title, notes='', idea='', src='', vis='', tag=None):
+        sl = s._add('Зміст', title, notes, idea, src, vis)
+        if tw(title, 28, True) > W: WARN.append(f'слайд {sl.info["n"]}: заголовок задовгий ({tw(title, 28, True):.1f} д.)')
+        sl.text(X0, .3, 9, .26, tag or s.section_, 12, 'blue', True, name='Розділ')
+        if src: sl.text(X0, 7.02, 4.4, .26, 'Джерела: ' + src, 11, 'gray', anchor='m', name='Джерела')
+        return sl
+    def begin(s, num, name, sub, notes, idea=''):
+        s.section_ = f'{num}. {name}' if num else name; s.sections.append((s.section_, len(s.slides)))
+        sl = s._add('Розділ', name, notes, idea or 'Перехід до нового розділу', '', 'Титул розділу')
+        sl.s.placeholders[1].text_frame.text = sub
+        if num: sl.text(.8, 1.2, 3, .9, f'Розділ {num}', 24, 'gray', True)
+        return sl
+    def title(s, title, sub, notes):
+        s.section_ = 'Вступ'; s.sections.append(('Вступ', 0))
+        sl = s._add('Титул', title, notes, 'Тема і місце лекції в курсі', '', 'Титул'); sl.s.placeholders[1].text_frame.text = sub; return sl
+    def save(s, path):
+        ids = [i['id'] for i in s.slides]; P14 = 'http://schemas.microsoft.com/office/powerpoint/2010/main'
+        pr = s.prs.part._element; ext = pr.find(qn('p:extLst'))
+        if ext is None: ext = etree.SubElement(pr, qn('p:extLst'))
+        e = etree.SubElement(ext, qn('p:ext')); e.set('uri', '{521415D9-36F7-43E2-AB2F-B90AF26B5E84}')
+        sl = etree.SubElement(e, f'{{{P14}}}sectionLst', nsmap={'p14': P14})
+        import uuid
+        for k, (n, a) in enumerate(s.sections):
+            b = s.sections[k + 1][1] if k + 1 < len(s.sections) else len(ids)
+            q = etree.SubElement(sl, f'{{{P14}}}section'); q.set('name', n); q.set('id', '{' + str(uuid.uuid5(uuid.NAMESPACE_DNS, n)).upper() + '}')
+            l = etree.SubElement(q, f'{{{P14}}}sldIdLst')
+            for i in ids[a:b]: etree.SubElement(l, f'{{{P14}}}sldId').set('id', str(i))
+        cp = s.prs.core_properties; cp.title, cp.author, cp.subject, cp.language = s.meta['title'], s.meta['author'], s.meta['course'], 'uk-UA'; cp.keywords = ''; cp.comments = ''; cp.last_modified_by = s.meta['author']
+        for sd in s.prs.slides:
+            for r in sd._element.iter(qn('a:rPr')): r.set('lang', 'uk-UA')
+        s.prs.save(path)
