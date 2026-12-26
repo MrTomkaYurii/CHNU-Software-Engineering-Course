@@ -160,7 +160,7 @@ KIND = {'def': ('Означення', 'blue'), 'rule': ('Правило', 'navy'
 class C:      # виноска: означення, правило, приклад, кейс...
     def __init__(s, kind, title, *body, num=False): s.kind, s.title, s.body, s.num = kind, title, body, num
 class CODE:   # зразок документа моноширинним шрифтом
-    def __init__(s, text, title=None): s.t, s.title = text.strip('\n'), title
+    def __init__(s, text, title=None, top=14): s.t, s.title, s.top = text.strip('\n'), title, top   # top - найбільший кегль
 class GAP:
     def __init__(s, h=0.1): s.h = h
 
@@ -254,7 +254,7 @@ class Slide:
     def _ctitle(s, b):
         k = KIND[b.kind][0]; return f'{k}. {b.title}' if b.title else k
     def _cpt(s, b, w, pt):
-        m = max(len(l) for l in b.t.split('\n')); c = min(pt - 1, 14)
+        m = max(len(l) for l in b.t.split('\n')); c = min(pt - 1, b.top)
         while c > 11.5 and tw('0' * m, c, mono=True) > w - 0.3: c -= 0.25
         if tw('0' * m, c, mono=True) > w - 0.25: s.warn(f'код задовгий: {m} знаків')
         return c
