@@ -54,8 +54,7 @@ if __name__ == '__main__':
     pages = None
     for _ in range(3):
         x.fill_toc(pages); x.save(out); res = pdf(out, tempfile.gettempdir()); d = pymupdf.open(res)
-        body = [norm(p.get_text()) for p in d]; new = {}; at = 1 if len(d) > 1 else 0
-        at = next((i for i, p in enumerate(d) if x.heads and '\n' in p.get_text() and i > 0), 0)
+        body = [norm(p.get_text()) for p in d]; new = {}; at = 1
         for i, (lv, t) in enumerate(x.heads):
             k = norm(t)
             for j in range(at, len(d)):
