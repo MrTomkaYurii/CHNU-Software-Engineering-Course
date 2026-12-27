@@ -23,7 +23,7 @@ class Lab(G.Doc):
         super().build(src); P = list(s.d.paragraphs); code = lambda p: p.style.name == 'Код'; i = 0
         while i < len(P):
             if not code(P[i]): i += 1; continue
-            if i and P[i - 1].text.endswith(':'): P[i - 1].paragraph_format.keep_with_next = True
+            if i and P[i - 1].text.endswith((':', '?')): P[i - 1].paragraph_format.keep_with_next = True
             j = i
             while j < len(P) and code(P[j]): j += 1
             for k in range(i + 4, j - 3):

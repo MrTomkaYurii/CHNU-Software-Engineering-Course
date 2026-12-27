@@ -14,15 +14,15 @@ A  .gitignore
 M  README.md
 A  docs/glossary.md
 $ git commit -m "chore: add project skeleton"
-[main aaf55ca] chore: add project skeleton
- 5 files changed, 77 insertions(+), 1 deletion(-)
+[main 3b14a9a] chore: add project skeleton
+ 5 files changed, 82 insertions(+), 1 deletion(-)
  create mode 100644 .gitattributes
  create mode 100644 .github/pull_request_template.md
  create mode 100644 .gitignore
  create mode 100644 docs/glossary.md
 $ git push
 To /srv/git/shop-team.git
-   b7dcdfd..aaf55ca  main -> main
+   b7dcdfd..3b14a9a  main -> main
 $ git status
 On branch main
 Your branch is up to date with 'origin/main'.

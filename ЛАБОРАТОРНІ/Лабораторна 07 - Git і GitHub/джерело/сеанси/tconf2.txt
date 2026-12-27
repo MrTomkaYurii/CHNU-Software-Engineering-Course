@@ -1,19 +1,19 @@
 # у редакторі об'єднано обидва уточнення, маркери прибрано
 $ git add docs/glossary.md
 $ git rebase --continue
-[detached HEAD 2b44e51] docs: system cancels unpaid orders (SZ-13)
+[detached HEAD ec98a6b] docs: system cancels unpaid orders (SZ-17)
  1 file changed, 1 insertion(+), 1 deletion(-)
-Successfully rebased and updated refs/heads/feat/SZ-13-expired-orders.
+Successfully rebased and updated refs/heads/feat/SZ-17-expired-orders.
 $ git lg
-* 2b44e51 docs: system cancels unpaid orders (SZ-13)
-* cf8e977 feat: describe order cancellation (SZ-12) (#1)
-| * 362d5cc docs: system cancels unpaid orders (SZ-13)
+* ec98a6b docs: system cancels unpaid orders (SZ-17)
+* 716f8ff feat: describe order cancellation (SZ-11) (#1)
+| * 4657519 docs: system cancels unpaid orders (SZ-17)
 |/  
-* aaf55ca chore: add project skeleton
+* 3b14a9a chore: add project skeleton
 * b7dcdfd Initial commit
 $ git push
 To /srv/git/shop-team.git
- ! [rejected]        feat/SZ-13-expired-orders -> feat/SZ-13-expired-orders (non-fast-forward)
+ ! [rejected]        feat/SZ-17-expired-orders -> feat/SZ-17-expired-orders (non-fast-forward)
 error: failed to push some refs to '/srv/git/shop-team.git'
 hint: Updates were rejected because the tip of your current branch is behind
 hint: its remote counterpart. If you want to integrate the remote changes,
@@ -21,4 +21,4 @@ hint: use 'git pull' before pushing again.
 hint: See the 'Note about fast-forwards' in 'git push --help' for details.
 $ git push --force-with-lease
 To /srv/git/shop-team.git
- + 362d5cc...2b44e51 feat/SZ-13-expired-orders -> feat/SZ-13-expired-orders (forced update)
+ + 4657519...ec98a6b feat/SZ-17-expired-orders -> feat/SZ-17-expired-orders (forced update)

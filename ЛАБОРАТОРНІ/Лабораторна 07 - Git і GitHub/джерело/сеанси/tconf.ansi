@@ -1,27 +1,27 @@
 [1;34m$[0m git fetch
 From /srv/git/shop-team
-   aaf55ca..cf8e977  main       -> origin/main
+   3b14a9a..716f8ff  main       -> origin/main
 [1;34m$[0m git lg
-* [33mcf8e977[m feat: describe order cancellation (SZ-12) (#1)
-[31m|[m * [33m362d5cc[m docs: system cancels unpaid orders (SZ-13)
+* [33m716f8ff[m feat: describe order cancellation (SZ-11) (#1)
+[31m|[m * [33m4657519[m docs: system cancels unpaid orders (SZ-17)
 [31m|[m[31m/[m  
-* [33maaf55ca[m chore: add project skeleton
+* [33m3b14a9a[m chore: add project skeleton
 * [33mb7dcdfd[m Initial commit
 [1;34m$[0m git rebase origin/main
 Auto-merging docs/glossary.md
 CONFLICT (content): Merge conflict in docs/glossary.md
-error: could not apply 362d5cc... docs: system cancels unpaid orders (SZ-13)
+error: could not apply 4657519... docs: system cancels unpaid orders (SZ-17)
 hint: Resolve all conflicts manually, mark them as resolved with
 hint: "git add/rm <conflicted_files>", then run "git rebase --continue".
 hint: You can instead skip this commit: run "git rebase --skip".
 hint: To abort and get back to the state before "git rebase", run "git rebase --abort".
-Could not apply 362d5cc... docs: system cancels unpaid orders (SZ-13)
+Could not apply 4657519... docs: system cancels unpaid orders (SZ-17)
 [1;34m$[0m git status
-[31minteractive rebase in progress; onto [mcf8e977
+[31minteractive rebase in progress; onto [m716f8ff
 Last command done (1 command done):
-   pick 362d5cc docs: system cancels unpaid orders (SZ-13)
+   pick 4657519 docs: system cancels unpaid orders (SZ-17)
 No commands remaining.
-You are currently rebasing branch 'feat/SZ-13-expired-orders' on 'cf8e977'.
+You are currently rebasing branch 'feat/SZ-17-expired-orders' on '716f8ff'.
   (fix conflicts and then run "git rebase --continue")
   (use "git rebase --skip" to skip this patch)
   (use "git rebase --abort" to check out the original branch)
@@ -38,9 +38,9 @@ no changes added to commit (use "git add" and/or "git commit -a")
 - **Оформлене**: замовлення, на яке система тримає товар і чекає оплати.
 <<<<<<< HEAD
 - **Скасоване**: замовлення, яке покупець припинив до видачі; сплачене повертають.
-||||||| parent of 362d5cc (docs: system cancels unpaid orders (SZ-13))
+||||||| parent of 4657519 (docs: system cancels unpaid orders (SZ-17))
 - **Скасоване**: замовлення, яке припинили до видачі.
 =======
 - **Скасоване**: замовлення, яке припинив покупець або система через 30 хвилин без оплати.
->>>>>>> 362d5cc (docs: system cancels unpaid orders (SZ-13))
+>>>>>>> 4657519 (docs: system cancels unpaid orders (SZ-17))
 - **Видане**: замовлення, яке покупець забрав за кодом.

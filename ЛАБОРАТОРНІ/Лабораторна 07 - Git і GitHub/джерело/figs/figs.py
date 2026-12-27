@@ -97,7 +97,7 @@ for oy, k in ((6.6, 0), (3.7, 1), (.95, 2)):
 f.save('resetrevert')
 
 # 7 життя запиту
-f = F(17, 7.6); S = [('Jira', 'Завдання SZ-12\nу стані To Do', 'n'), ('Комп\'ютер автора', 'switch -c\nкоміти з ключем\npush -u', 'b'), ('GitHub, автор', 'pull request:\nщо, навіщо,\nяк перевірити', 'b'), ('GitHub, рецензент', 'коментарі,\nпропозиції,\nрішення', 'o'), ('GitHub, автор', 'Squash and\nmerge', 'g')]
+f = F(17, 7.6); S = [('Jira', 'Завдання SZ-11\nу стані To Do', 'n'), ('Комп\'ютер автора', 'switch -c\nкоміти з ключем\npush -u', 'b'), ('GitHub, автор', 'pull request:\nщо, навіщо,\nяк перевірити', 'b'), ('GitHub, рецензент', 'коментарі,\nпропозиції,\nрішення', 'o'), ('GitHub, автор', 'Squash and\nmerge', 'g')]
 for i, (a, b, c) in enumerate(S):
     x = .1 + i * 3.42; f.box(x, 4.0, 3.1, 2.6, '', c); f.text(x + 1.55, 6.2, a, 9.3, True); f.text(x + 1.55, 5.0, b, 9.8)
     if i < 4: f.arrow((x + 3.1, 5.3), (x + 3.42, 5.3), NAVY, 1.5, ms=9)
@@ -108,17 +108,17 @@ f.box(.1, .2, 16.8, 1.15, 'Захист main стоїть між останні�
 
 # 8 squash
 f = F(17, 5.6); g = Graph(f)
-g.c('a', 1.2, 3.6, 'A'); g.c('1', 3.2, 2.0, '1', 'O'); g.c('2', 5.0, 2.0, '2', 'O'); g.c('3', 6.8, 2.0, '3', 'O'); g.e('1', 'a'); g.e('2', '1'); g.e('3', '2'); g.tag('3', 'feat/SZ-12-cancel-rules', -.8, 'o')
+g.c('a', 1.2, 3.6, 'A'); g.c('1', 3.2, 2.0, '1', 'O'); g.c('2', 5.0, 2.0, '2', 'O'); g.c('3', 6.8, 2.0, '3', 'O'); g.e('1', 'a'); g.e('2', '1'); g.e('3', '2'); g.tag('3', 'feat/SZ-11-cancel-rules', -.8, 'o')
 g.c('S', 9.6, 3.6, 'S', 'G', .42); g.e('S', 'a'); g.tag('S', 'main', .85, 'b', head=True); f.arrow((7.2, 2.2), (9.25, 3.35), GREEN, 1.4, True, t='сума змін', off=(-.2, .35))
 f.text(13.8, 3.6, 'S містить усе з 1, 2, 3,\nале серед його предків\nїх немає', 10); f.text(12.6, 1.6, 'Тому після fetch --prune команда\ngit branch -d відмовляє: для графа\nгілку не влито. Допомагає -D.', 9.8, color=OR); f.save('squash')
 
 # 9 rebase у власній гілці
 f = F(17, 6.4); f.box(.1, .1, 8.2, 6.2, '', 'w', r=.1); f.box(8.7, .1, 8.2, 6.2, '', 'w', r=.1); title(f, 4.2, 5.85, 'До: обидві зміни від одного main'); title(f, 12.8, 5.85, 'Після git rebase origin/main')
-g = Graph(f); g.c('a', 1.2, 3.2, 'A'); g.c('S', 4.4, 4.0, 'S', 'G'); g.c('T', 4.4, 2.2, 'T', 'O'); g.e('S', 'a'); g.e('T', 'a'); g.tag('S', 'origin/main', .8, 'b'); g.tag('T', 'feat/SZ-13-expired-orders', -.8, 'o')
-g = Graph(f); g.c('a', 9.5, 3.2, 'A'); g.c('S', 11.7, 3.2, 'S', 'G'); g.c('N', 14.0, 3.2, "T'", 'O'); g.c('T', 11.7, 1.7, 'T', 'O', dash=True); g.e('S', 'a'); g.e('N', 'S'); g.e('T', 'a', dash=True); g.tag('S', 'origin/main', .8, 'b'); g.tag('N', 'feat/SZ-13-expired-orders', -.75, 'o'); f.text(14.5, 1.3, 'T лишився на сервері:\nпотрібен push\n--force-with-lease', 9.2, color=OR); f.save('rebase')
+g = Graph(f); g.c('a', 1.2, 3.2, 'A'); g.c('S', 4.4, 4.0, 'S', 'G'); g.c('T', 4.4, 2.2, 'T', 'O'); g.e('S', 'a'); g.e('T', 'a'); g.tag('S', 'origin/main', .8, 'b'); g.tag('T', 'feat/SZ-17-expired-orders', -.8, 'o')
+g = Graph(f); g.c('a', 9.5, 3.2, 'A'); g.c('S', 11.7, 3.2, 'S', 'G'); g.c('N', 14.0, 3.2, "T'", 'O'); g.c('T', 11.7, 1.7, 'T', 'O', dash=True); g.e('S', 'a'); g.e('N', 'S'); g.e('T', 'a', dash=True); g.tag('S', 'origin/main', .8, 'b'); g.tag('N', 'feat/SZ-17-expired-orders', -.75, 'o'); f.text(14.5, 1.3, 'T лишився на сервері:\nпотрібен push\n--force-with-lease', 9.2, color=OR); f.save('rebase')
 
 # 10 простежуваність
-f = F(17, 4.4); S = [('Вимога', 'ФВ-7:\nскасування', 'n'), ('Jira', 'SZ-12', 'n'), ('Гілка', 'feat/SZ-12-\ncancel-rules', 'b'), ('Коміт', '… (SZ-12)', 'b'), ('Запит', '#1 … (SZ-12)', 'o'), ('main', 'cf8e977 …\n(SZ-12) (#1)', 'g')]
+f = F(17, 4.4); S = [('Вимога', 'ФВ-7:\nскасування', 'n'), ('Jira', 'SZ-11', 'n'), ('Гілка', 'feat/SZ-11-\ncancel-rules', 'b'), ('Коміт', '… (SZ-11)', 'b'), ('Запит', '#1 … (SZ-11)', 'o'), ('main', '716f8ff …\n(SZ-11) (#1)', 'g')]
 for i, (a, b, c) in enumerate(S):
     x = .1 + i * 2.84; f.box(x, 1.5, 2.55, 1.7, '', c); f.text(x + 1.27, 2.85, a, 10, True); f.text(x + 1.27, 2.1, b, 9)
     if i < 5: f.arrow((x + 2.55, 2.35), (x + 2.84, 2.35), NAVY, 1.4, ms=8)

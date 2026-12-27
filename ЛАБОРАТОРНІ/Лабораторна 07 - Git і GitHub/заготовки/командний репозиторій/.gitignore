@@ -2,6 +2,8 @@
 bin/
 obj/
 TestResults/
+coverage/
+StrykerOutput/
 
 # Особисті налаштування середовищ
 .vs/
@@ -10,9 +12,12 @@ TestResults/
 
 # Місцеві дані та секрети: у сховище не потрапляють ніколи
 *.db
+*.db-shm
+*.db-wal
 *.log
 .env
 *.local.json
+*.local.conf
 
 # Тимчасові файли Office та системи
 ~$*

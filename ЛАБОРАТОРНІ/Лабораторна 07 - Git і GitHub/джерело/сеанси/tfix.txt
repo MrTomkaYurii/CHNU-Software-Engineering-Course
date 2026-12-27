@@ -1,7 +1,7 @@
 # дописано відхилення 2а, про яке спитав рецензент
-$ git commit -am "docs: add refusal for issued orders (SZ-12)"
-[feat/SZ-12-cancel-rules 9acc028] docs: add refusal for issued orders (SZ-12)
+$ git commit -am "docs: add refusal for issued orders (SZ-11)"
+[feat/SZ-11-cancel-rules 300ca77] docs: add refusal for issued orders (SZ-11)
  1 file changed, 2 insertions(+)
 $ git push
 To /srv/git/shop-team.git
-   fe0c537..9acc028  feat/SZ-12-cancel-rules -> feat/SZ-12-cancel-rules
+   51be55c..300ca77  feat/SZ-11-cancel-rules -> feat/SZ-11-cancel-rules

@@ -48,38 +48,38 @@ $ git push
 $ git status -sb
 $ git reset --hard origin/main
 ''')
-t.run('git switch -q -c feat/SZ-13-expired-orders')   # Тарас почав від того самого main
+t.run('git switch -q -c feat/SZ-17-expired-orders')   # Тарас почав від того самого main
 o.session('tbranch', '''
 $ git switch main && git pull
-$ git switch -c feat/SZ-12-cancel-rules
+$ git switch -c feat/SZ-11-cancel-rules
 ! mkdir docs/use-cases; printf '%s\\n' '# ВВ-7. Скасувати замовлення' '' 'Актор: покупець. Передумова: замовлення не видано.' '' '1. Покупець відкриває замовлення й вибирає «Скасувати».' '2. Система просить підтвердити.' '3. Покупець підтверджує.' '4. Система знімає резерв і переводить замовлення у стан «скасоване».' > docs/use-cases/cancel.md
 # створено docs/use-cases/cancel.md: опис ВВ-7
 $ git add docs/use-cases/cancel.md
-$ git commit -m "feat: describe order cancellation (SZ-12)"
+$ git commit -m "feat: describe order cancellation (SZ-11)"
 ! sed -i 's/^- \\*\\*Скасоване.*/- **Скасоване**: замовлення, яке покупець припинив до видачі; сплачене повертають./' docs/glossary.md
 # у docs/glossary.md уточнено рядок «Скасоване»
-$ git commit -am "docs: refund is part of cancellation (SZ-12)"
+$ git commit -am "docs: refund is part of cancellation (SZ-11)"
 $ git log --oneline origin/main..HEAD
 $ git diff --stat origin/main...HEAD
-$ git push -u origin feat/SZ-12-cancel-rules
+$ git push -u origin feat/SZ-11-cancel-rules
 ''')
 o.session('tfix', '''
 ! printf '%s\\n' '' '**2а. Замовлення вже видане.** Система відмовляє й пояснює, як оформити повернення. Кінець без успіху.' >> docs/use-cases/cancel.md
 # дописано відхилення 2а, про яке спитав рецензент
-$ git commit -am "docs: add refusal for issued orders (SZ-12)"
+$ git commit -am "docs: add refusal for issued orders (SZ-11)"
 $ git push
 ''')
 # Тарас тим часом
-t.run(r"sed -i 's/^- \*\*Скасоване.*/- **Скасоване**: замовлення, яке припинив покупець або система через 30 хвилин без оплати./' docs/glossary.md; git commit -qam 'docs: system cancels unpaid orders (SZ-13)'; git push -q -u origin feat/SZ-13-expired-orders")
-merge('feat/SZ-12-cancel-rules', 'feat: describe order cancellation (SZ-12) (#1)')
+t.run(r"sed -i 's/^- \*\*Скасоване.*/- **Скасоване**: замовлення, яке припинив покупець або система через 30 хвилин без оплати./' docs/glossary.md; git commit -qam 'docs: system cancels unpaid orders (SZ-17)'; git push -q -u origin feat/SZ-17-expired-orders")
+merge('feat/SZ-11-cancel-rules', 'feat: describe order cancellation (SZ-11) (#1)')
 o.session('tclean', '''
 $ git switch main
 $ git pull
 $ git log --oneline -3
 $ git fetch --prune
 $ git branch -vv
-$ git branch -d feat/SZ-12-cancel-rules
-$ git branch -D feat/SZ-12-cancel-rules
+$ git branch -d feat/SZ-11-cancel-rules
+$ git branch -D feat/SZ-11-cancel-rules
 ''')
 t.session('tconf', '''
 $ git fetch
@@ -97,11 +97,11 @@ $ git lg
 $ git push
 $ git push --force-with-lease
 ''')
-merge('feat/SZ-13-expired-orders', 'docs: system cancels unpaid orders (SZ-13) (#2)')
+merge('feat/SZ-17-expired-orders', 'docs: system cancels unpaid orders (SZ-17) (#2)')
 o.session('tfinal', '''
 $ git pull
 $ git log --oneline
-$ git log --oneline --grep=SZ-12
+$ git log --oneline --grep=SZ-11
 $ git blame -s -L "/Скасоване/,+1" docs/glossary.md
 ''')
 # чи приймає сервер SHA-1 репозиторій SHA-256 (Git 3.0)
