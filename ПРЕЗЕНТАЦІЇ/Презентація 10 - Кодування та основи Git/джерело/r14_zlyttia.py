@@ -16,7 +16,7 @@ def build(d):
         "Поточна гілка є предком: досить пересунути ярлик", '[17; 42]', "Граф до і після; справжній вивід; картка")
     for i, (t, x) in enumerate((("До", X0), ("Після: git merge hotfix", 6.75))):
         s.panel(x, Y0, 6.03, 2.35, t); g = s.git(x + .8, 2.75, {'C1': (0, 0, 'b'), 'C2': (1, 0, 'b'), 'C3': (2, 0, 'g')}, 'C2>C1 C3>C2', dx=1.35, r=.29); s.ref(g, 'C3', 'hotfix', 'feat', 'b', d=.18); s.ref(g, 'C3' if i else 'C2', 'main', side='t', d=.18) if i else s.ref(g, 'C2', 'main', side='t', d=.18)
-        cx = g['C3' if i else 'C2'][0]; s.box(cx + .42, 2.0 if True else 0, .62, .3, 'HEAD', 13, 'navy', None, 'white', True, 'rect', m=.02, minpt=11); s.line(cx + .42, 2.13, cx + .31, 2.13, 'navy', 1.5)
+        cx = g['C3' if i else 'C2'][0]; s.box(cx + .42, 2.0, .62, .3, 'HEAD', 13, 'navy', None, 'white', True, 'rect', m=.02, minpt=11); s.line(cx + .42, 2.13, cx + .31, 2.13, 'navy', 1.5)
     s.term(X0, 3.95, 6.6, 1.45, """$ git switch main && git merge hotfix
 !Updating 710bd52..3438fa1
 !Fast-forward""", pt=17)
@@ -80,7 +80,7 @@ $ git log -1 --format='батьки: %p'
         Вихід: спершу скасувати скасування, тобто зробити revert для коміту revert, а потім влити виправлене.
         Це справжній вивід нашого досліду.""",
         "revert змінює вміст, а граф пам'ятає: гілку влито", '[18; 42]', "Граф із revert; пастка повторного злиття")
-    s.panel(X0, Y0, 7.3, 2.75); g = s.git(1.2, 2.55, {'C2': (0, 0, 'b'), 'C3': (1, 0, 'b'), 'C4': (1, .95, 'g'), 'M': (2, 0, 'm'), 'W': (3, 0, 'o'), "W'": (4, 0, 'g')}, "C3>C2 C4>C2 M>C3,C4 W>M W'>W", dx=1.25, dy=.95, r=.29); s.ref(g, "W'", 'main', d=.2); s.ref(g, 'C4', 'payment', 'feat', 'b', d=.12); s.text(4.0, 3.0, 1.9, .6, "revert -m 1:\nвміст без оплати", 14.5, 'orange', align='c'); s.text(5.75, 3.0, 1.9, .6, "revert для W:\nоплата знову є", 14.5, 'green', align='c')
+    s.panel(X0, Y0, 7.3, 2.75); g = s.git(1.2, 2.55, {'C2': (0, 0, 'b'), 'C3': (1, 0, 'b'), 'C4': (1, .95, 'g'), 'M': (2, 0, 'm'), 'W': (3, 0, 'o'), "W'": (4, 0, 'g')}, "C3>C2 C4>C2 M>C3,C4 W>M W'>W", dx=1.25, dy=.82, r=.29); s.ref(g, "W'", 'main', d=.2); s.ref(g, 'C4', 'payment', 'feat', 'b', d=.12); s.text(4.0, 3.0, 1.9, .6, "revert -m 1:\nвміст без оплати", 14.5, 'orange', align='c'); s.text(5.75, 3.0, 1.9, .6, "revert для W:\nоплата знову є", 14.5, 'green', align='c')
     s.stack(8.05, Y0, 4.73, 2.75, [C('rule', "Ще не надіслано", "`git reset --hard ORIG_HEAD`"), C('rule', "Уже надіслано", "`git revert -m 1 хеш`", "Число 1: лишити бік **першого** батька, тобто main.")], maxpt=17.5)
     s.term(X0, 4.35, 6.9, 2.43, """$ git revert -m 1 HEAD
 [main 6d859ae] Revert "Merge branch 'payment'"

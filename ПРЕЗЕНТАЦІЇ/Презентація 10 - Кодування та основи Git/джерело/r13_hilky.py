@@ -16,7 +16,7 @@ def build(d):
     s.term(X0, Y0, 6.6, 2.55, """$ cat .git/HEAD
 !ref: refs/heads/payment
 $ cat .git/refs/heads/payment
-!7935e2b0c1…                    # хеш, 40 знаків
+!7935e2b…                       # хеш, 40 знаків
 $ wc -c .git/refs/heads/payment
 !41 .git/refs/heads/payment""", "Дві прості стрілки", pt=16)
     s.panel(7.35, Y0, 5.43, 2.55); s.box(7.65, 2.4, 1.1, .6, "HEAD", 17, 'navy', None, 'white', True, 'rect'); s.arr([(8.75, 2.7), (9.35, 2.7)]); s.box(9.35, 2.4, 1.4, .6, "payment", 17, 'greenL', 'green', 'navy', True, 'rect'); s.arr([(10.75, 2.7), (11.4, 2.7)]); s.box(11.4, 2.2, 1.05, 1.0, "7935e2b", 14.5, 'orangeL', 'orange', 'navy', True, 'oval', m=0, minpt=12)
@@ -78,7 +78,7 @@ $ git switch -                 # на попередню гілку""", pt=16)
         if i: s.ref(g, 'Y', 'hotfix', 'feat', 'r', head=True)
         else: s.box(4.75, 3.75, .8, .32, 'HEAD', 14, 'navy', None, 'white', True, 'rect'); s.line(4.75, 3.91, 4.25, 3.91, 'navy', 1.75)
     s.term(X0, 4.7, 7.2, 2.08, """$ git switch --detach v1.0.0
-HEAD is now at 9a9a55e feat: order
+HEAD is now at 9a9a55e feat: add order
 $ git commit -am "fix: total"     # коміт без гілки
 $ git switch main
 !Warning: you are leaving 1 commit behind, not connected to

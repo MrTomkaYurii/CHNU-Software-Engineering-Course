@@ -41,7 +41,7 @@ $ git remote -v""", ".git/config", pt=16)
         if i < 2: n['X'] = (2, .55, 'g'); e += ' X>B'
         if i == 1: n['Y'] = (2, -.55, 'o'); e += ' Y>B'
         if i == 2: n.update({'Y': (2, 0, 'o'), "X'": (3, 0, 'g')}); e += " Y>B X'>Y"
-        g = s.git(x + .42, 3.05, n, e, dx=.74 if i < 2 else .88, dy=1.0, r=.25, pt=14)
+        g = s.git(x + .42, 3.12, n, e, dx=.74 if i < 2 else .88, dy=.86, r=.25, pt=14)
         s.ref(g, "X'" if i == 2 else 'X', 'main', 'feat', 't' if i == 2 else 'r', d=.16, pt=13.5, head=i < 2); s.ref(g, 'Y' if i else 'B', 'origin/main', 'remote', 't' if i != 1 else 't', d=.16, pt=13.5) if i != 2 else s.ref(g, 'Y', 'origin/main', 'remote', 'b', d=.16, pt=13.5)
     s.table([["", "`git fetch`", "`git pull`"], ["Об'єкти з сервера", "Приносить", "Приносить"], ["`origin/main`", "Пересуває", "Пересуває"], ["Ваша гілка", "**Не чіпає**", "Змінює"], ["Файли на диску", "**Не чіпає**", "Змінює"], ["Конфлікт можливий", "Ні", "Так"]], [2.5, 2.2, 2.2], y=4.42, w=6.3, h=2.35, pt=16, minpt=13, hl={(3, 1): 'greenL', (4, 1): 'greenL'})
     s.term(7.05, 4.42, 5.73, 2.35, """$ git fetch
@@ -107,7 +107,7 @@ $ git log --oneline --graph --all
         if w == 's': s.line(b, y, a, y, 'navy', 1.75); s.lab(4.55, y, t, 16)
         elif w == 'c': s.line(a, y, b, y, 'navy', 1.75); s.lab(4.55, y, t, 16)
         elif w == 'c0': s.box(a - .75, y - .24, 3.9, .48, t, 15.5, 'greenL', 'green', shape='rect')
-        else: s.box(b - 1.2, y - .24, 2.4 if False else 2.35, .48, t, 15.5, 'blueL', 'blue', shape='rect')
+        else: s.box(b - 1.2, y - .24, 2.35, .48, t, 15.5, 'blueL', 'blue', shape='rect')
     s.table([["Крок", "Що видно на екрані"], ["2–3", "`Counting`, `Compressing`, `Writing objects`"], ["5: main уже не там", "`fetch first`"], ["5: не нащадок", "`non-fast-forward`"], ["5: правила", "`protected branch`, `pre-receive hook declined`"]], [1.6, 2.6], x=8.95, w=3.83, h=3.1, pt=15.5, minpt=13, bold1=False)
     s.stack(8.95, 4.75, 3.83, 2.03, [C('sum', "Оптимістична стратегія", "Старе значення названо явно: «зміни, **якщо** відтоді ніхто не змінив». `--force` цієї умови не ставить.")], maxpt=16.5)
 

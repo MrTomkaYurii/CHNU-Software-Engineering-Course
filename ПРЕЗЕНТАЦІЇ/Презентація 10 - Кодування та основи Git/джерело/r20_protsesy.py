@@ -22,7 +22,7 @@ def build(d):
     s.line(X(0), ys['main'], X(10), ys['main'], 'blueM', 2, None); s.line(X(.4), ys['develop'], X(10), ys['develop'], 'greenM', 2, None)
     L(0, 'main', .4, 'develop'); L(1, 'develop', 1.5, 'feature'); s.line(X(1.5), ys['feature'], X(3), ys['feature'], 'gray', 2, None); L(3, 'feature', 3.5, 'develop')
     L(4, 'develop', 4.5, 'release'); s.line(X(4.5), ys['release'], X(5.5), ys['release'], 'gray', 2, None); L(5.5, 'release', 6, 'main'); L(5.5, 'release', 6, 'develop')
-    L(7, 'main', 7.5, 'hotfix') if False else L(6, 'main', 7.2, 'hotfix'); L(7.2, 'hotfix', 8, 'main'); L(7.2, 'hotfix', 8, 'develop')
+    L(6, 'main', 7.2, 'hotfix'); L(7.2, 'hotfix', 8, 'main'); L(7.2, 'hotfix', 8, 'develop')
     for k, vs in (('main', (0, 6, 8)), ('develop', (.4, 1, 3.5, 4, 6, 8, 9.2)), ('feature', (1.5, 2.25, 3)), ('release', (4.5, 5.5)), ('hotfix', (7.2,))):
         for v in vs: s.dot(X(v), ys[k], cl[k] if cl[k] != 'navy' else 'gray', .11)
     for v, t in ((0, 'v1.0'), (6, 'v1.1'), (8, 'v1.1.1')): s.box(X(v) + .16, ys['main'] - .3, .78, .27, t, 13, 'grayL', 'gray', bold=True, shape='rect', m=.02, minpt=11)

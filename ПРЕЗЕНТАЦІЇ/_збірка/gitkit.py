@@ -42,7 +42,7 @@ def ref(s, g, node, name, kind='branch', side='t', head=False, d=.3, off=0, pt=1
     else:
         q = -1 if side == 'l' else 1; x = cx + q * (r + d) - (w if side == 'l' else 0); y = cy + off - h / 2
         s.line(x + (w if side == 'l' else 0), cy + off, cx + q * (r + .03), cy, ln or 'navy', 1.5)
-    s.box(x, y, w, h, name, pt, f, ln, col, True, 'pent' if kind == 'tag' and False else 'rect', lw=1.25, dash=ds, m=.03, minpt=11)
+    s.box(x, y, w, h, name, pt, f, ln, col, True, 'rect', lw=1.25, dash=ds, m=.03, minpt=11)
     if head:
         z = .62
         if side == 'r': s.box(x + w + .2, y, z, h, 'HEAD', pt - 1, 'navy', None, 'white', True, 'rect', m=.02, minpt=11); s.line(x + w + .2, y + h / 2, x + w, y + h / 2, 'navy', 1.5)
