@@ -1,0 +1,55 @@
+[1] ISO/IEC/IEEE 42010:2022. Software, systems and enterprise – Architecture description. Geneva : ISO, 2022.
+[2] Bass L., Clements P., Kazman R. Software Architecture in Practice. 4th ed. Boston : Addison-Wesley, 2021.
+[3] Fowler M. Who Needs an Architect? IEEE Software. 2003. Vol. 20, no. 5. P. 11–13.
+[4] Conway M. E. How Do Committees Invent? Datamation. 1968. Vol. 14, no. 4. P. 28–31.
+[5] Parnas D. L. On the Criteria To Be Used in Decomposing Systems into Modules. Communications of the ACM. 1972. Vol. 15, no. 12. P. 1053–1058.
+[6] MacCormack A., Rusnak J., Baldwin C. Y. Exploring the Structure of Complex Software Designs: An Empirical Study of Open Source and Proprietary Code. Management Science. 2006. Vol. 52, no. 7. P. 1015–1030.
+[7] Kruchten P. The 4+1 View Model of Architecture. IEEE Software. 1995. Vol. 12, no. 6. P. 42–50.
+[8] Brown S. The C4 model for visualising software architecture. URL: https://c4model.com.
+[9] Nygard M. Documenting Architecture Decisions. 2011. URL: https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions.
+[10] Ford N., Parsons R., Kua P. Building Evolutionary Architectures. Sebastopol : O'Reilly, 2017.
+[11] Fowler M. Patterns of Enterprise Application Architecture. Boston : Addison-Wesley, 2002.
+[12] Reenskaug T. Models – Views – Controllers : technical note. Xerox PARC, 1979.
+[13] Cockburn A. Hexagonal architecture. 2005. URL: https://alistair.cockburn.us/hexagonal-architecture/.
+[14] Palermo J. The Onion Architecture. 2008. URL: https://jeffreypalermo.com/2008/07/the-onion-architecture-part-1/.
+[15] Martin R. C. Clean Architecture: A Craftsman's Guide to Software Structure and Design. Boston : Prentice Hall, 2017.
+[16] Evans E. Domain-Driven Design: Tackling Complexity in the Heart of Software. Boston : Addison-Wesley, 2003.
+[17] Garlan D., Shaw M. An Introduction to Software Architecture. Advances in Software Engineering and Knowledge Engineering. 1993. Vol. 1. P. 1–39.
+[18] Cunningham W. The WyCash Portfolio Management System. OOPSLA '92 Experience Report. 1992.
+[19] Westeinde K. Deconstructing the Monolith. Shopify Engineering, 21.02.2019. URL: https://shopify.engineering/deconstructing-monolith-designing-software-maximizes-developer-productivity.
+[20] McGibbon G. A Packwerk Retrospective. Shopify Engineering, 2024. URL: https://shopify.engineering/a-packwerk-retrospective.
+[21] Fielding R. T. Architectural Styles and the Design of Network-based Software Architectures : dissertation. University of California, Irvine, 2000.
+[22] Lewis J., Fowler M. Microservices. 2014. URL: https://martinfowler.com/articles/microservices.html.
+[23] Fowler M. MonolithFirst. 2015. URL: https://martinfowler.com/bliki/MonolithFirst.html.
+[24] Noonan A. Goodbye Microservices: From 100s of problem children to 1 superstar. Segment, 2018. URL: https://segment.com/blog/goodbye-microservices/.
+[25] Izrailevsky Y. et al. Completing the Netflix Cloud Migration. Netflix, 11.02.2016. URL: https://about.netflix.com/en/news/completing-the-netflix-cloud-migration.
+[26] Gancarz R. Prime Video Switched from Serverless to EC2 and ECS to Save Costs. InfoQ, 03.05.2023.
+[27] Gilbert S., Lynch N. Brewer's Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services. ACM SIGACT News. 2002. Vol. 33, no. 2. P. 51–59.
+[28] Brewer E. CAP Twelve Years Later: How the «Rules» Have Changed. Computer. 2012. Vol. 45, no. 2. P. 23–29.
+[29] Abadi D. Consistency Tradeoffs in Modern Distributed Database System Design. Computer. 2012. Vol. 45, no. 2. P. 37–42.
+[30] Warner J. October 21 post-incident analysis. GitHub Blog, 30.10.2018. URL: https://github.blog/2018-10-30-oct21-post-incident-analysis/.
+[31] Garcia-Molina H., Salem K. Sagas. Proceedings of ACM SIGMOD. 1987. P. 249–259.
+[32] Nygard M. Release It! Design and Deploy Production-Ready Software. 2nd ed. Raleigh : Pragmatic Bookshelf, 2018.
+[33] Martin R. C. Agile Software Development: Principles, Patterns, and Practices. Upper Saddle River : Prentice Hall, 2002.
+[34] Kazman R., Klein M., Clements P. ATAM: Method for Architecture Evaluation : CMU/SEI-2000-TR-004. Pittsburgh : SEI, 2000.
+[35] Kazman R., Bass L., Abowd G., Webb M. SAAM: A Method for Analyzing the Properties of Software Architectures. Proceedings of ICSE. 1994. P. 81–90.
+[36] SEC Charges Knight Capital With Violations of Market Access Rule : press release 2013-222. U.S. Securities and Exchange Commission, 16.10.2013.
+[37] Perry D. E., Wolf A. L. Foundations for the Study of Software Architecture. ACM SIGSOFT Software Engineering Notes. 1992. Vol. 17, no. 4. P. 40–52.
+[38] Rose S. et al. Zero Trust Architecture : NIST SP 800-207. Gaithersburg : NIST, 2020.
+[39] Richardson C. Microservices Patterns. Shelter Island : Manning, 2018.
+[40] Waldo J., Wyant G., Wollrath A., Kendall S. A Note on Distributed Computing : SMLI TR-94-29. Sun Microsystems, 1994.
+[41] gRPC Documentation. Core concepts, architecture and lifecycle. URL: https://grpc.io/docs/what-is-grpc/core-concepts/.
+[42] RabbitMQ Documentation. AMQP 0-9-1 Model Explained. URL: https://www.rabbitmq.com/tutorials/amqp-concepts.
+[43] Saltzer J. H., Schroeder M. D. The Protection of Information in Computer Systems. Proceedings of the IEEE. 1975. Vol. 63, no. 9. P. 1278–1308.
+[44] IEEE Std 1016-2009. IEEE Standard for Information Technology – Systems Design – Software Design Descriptions. New York : IEEE, 2009.
+[45] Erl T. Service-Oriented Architecture: Concepts, Technology, and Design. Upper Saddle River : Prentice Hall, 2005.
+[46] Foote B., Yoder J. Big Ball of Mud. Pattern Languages of Program Design 4. Boston : Addison-Wesley, 2000.
+[47] Lamport L. Time, Clocks, and the Ordering of Events in a Distributed System. Communications of the ACM. 1978. Vol. 21, no. 7. P. 558–565.
+[48] Fielding R., Nottingham M., Reschke J. HTTP Semantics : RFC 9110. IETF, 2022. URL: https://www.rfc-editor.org/rfc/rfc9110.
+[49] Reliable gRPC services with deadlines and cancellation. Microsoft Learn. URL: https://learn.microsoft.com/aspnet/core/grpc/deadlines-cancellation.
+[50] RabbitMQ Documentation. AMQP 1.0. URL: https://www.rabbitmq.com/docs/amqp.
+[51] Brown S. C4 model: Notation. URL: https://c4model.com/diagrams/notation.
+[52] Матеріали курсу «Технологія створення програмних продуктів»: лекції 5–9, приклади коду до лекції 9. Чернівці : ЧНУ, 2026.
+[53] Dijkstra E. W. The Structure of the "THE"-Multiprogramming System. Communications of the ACM. 1968. Vol. 11, no. 5. P. 341–346.
+[54] Brooker M. Exponential Backoff And Jitter. AWS Architecture Blog, 2015. URL: https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/.
+[55] ISO/IEC/IEEE 42010:2011. Systems and software engineering – Architecture description. Geneva : ISO, 2011.
