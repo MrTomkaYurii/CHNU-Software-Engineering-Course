@@ -1,0 +1,7 @@
+<Project>
+  <!-- проміжні файли збірки йдуть у тимчасову теку, щоб тека лекції лишалася чистою -->
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>$([System.IO.Path]::GetTempPath())tspp-lecture11/obj/</BaseIntermediateOutputPath>
+    <BaseOutputPath>$([System.IO.Path]::GetTempPath())tspp-lecture11/bin/</BaseOutputPath>
+  </PropertyGroup>
+</Project>
