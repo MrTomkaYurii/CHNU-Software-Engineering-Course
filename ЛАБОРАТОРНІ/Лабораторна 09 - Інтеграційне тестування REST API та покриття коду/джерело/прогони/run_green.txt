@@ -1,0 +1,3 @@
+PS /tspp/shop> dotnet test tests/Shop.IntegrationTests
+…
+Passed!  - Failed:     0, Passed:    33, Skipped:     0, Total:    33, Duration: 2 s - Shop.IntegrationTests.dll (net10.0)

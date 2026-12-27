@@ -1,0 +1,8 @@
+PS /tspp/shop> dotnet test tests/Shop.IntegrationTests --filter "Потребує=Docker" --logger "console;verbosity=normal"
+…
+  Passed Shop.IntegrationTests.Data.PostgresTests.FiftyBuyers_TenItems_ExactlyTenOrdersAndNothingLeft [859 ms]
+  Passed Shop.IntegrationTests.Data.PostgresTests.Order_SavedAndRead_IsWhole [217 ms]
+
+Test Run Successful.
+Total tests: 2
+     Passed: 2
