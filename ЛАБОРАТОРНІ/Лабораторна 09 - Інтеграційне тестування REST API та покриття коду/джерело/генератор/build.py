@@ -79,6 +79,6 @@ if __name__ == '__main__':
         pages = found
     for w in x.warn: print('!', w)
     print('сторінок', len(d), '| рисунків', x.cnt['рис'], '| таблиць', x.cnt['табл'], '| проходів', step + 1)
-    zv = Lab(9, 'звіт', '', os.path.join(LAB, 'рисунки')); zv.cover = lambda subject: zv.d.sections[0].header.paragraphs.__getitem__(0).__setattr__('text', 'ТСПП · Звіт до лабораторної роботи 9')
+    zv = Lab(9, 'Звіт', 'Інтеграційне тестування REST API та покриття коду', os.path.join(LAB, 'рисунки'))
     zv.build(open(os.path.join(LAB, 'джерело', 'zvit.md'), encoding='utf-8').read()); os.makedirs(os.path.join(LAB, 'заготовки'), exist_ok=True)
     zv.save(os.path.join(LAB, 'заготовки', 'Звіт ЛР 9 - заготовка.docx'))
