@@ -1,0 +1,19 @@
+[1;34m$[0m git --version
+git version 2.43.0
+[1;34m$[0m git config --global user.name "Олена Гнатюк"
+[1;34m$[0m git config --global user.email olena@example.com
+[1;34m$[0m git config --global init.defaultBranch main
+[1;34m$[0m git config --global pull.rebase true
+[1;34m$[0m git config --global merge.conflictStyle zdiff3
+[1;34m$[0m git config --global core.quotepath false
+[1;34m$[0m git config --global core.editor "code --wait"
+[1;34m$[0m git config --global alias.lg "log --oneline --graph --all"
+[1;34m$[0m git config --global --list
+user.name=Олена Гнатюк
+user.email=olena@example.com
+init.defaultbranch=main
+pull.rebase=true
+merge.conflictstyle=zdiff3
+core.quotepath=false
+core.editor=code --wait
+alias.lg=log --oneline --graph --all

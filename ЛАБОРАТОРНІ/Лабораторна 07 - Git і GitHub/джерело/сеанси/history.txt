@@ -1,0 +1,36 @@
+$ git log --oneline
+60a2379 chore: stop tracking notes
+1fc1276 docs: add notes
+8ecc39f chore: ignore logs and local settings
+81f5396 feat: extend reserve to 45 minutes
+7ad31ed feat: add shop settings and first message
+$ git log --stat -1
+commit 60a23792b83dc766d9909076f491b9a460d7f355
+Author: Олена Гнатюк <olena@example.com>
+Date:   Mon Nov 2 13:08:00 2026 +0200
+
+    chore: stop tracking notes
+
+ .gitignore | 1 +
+ notes.txt  | 1 -
+ 2 files changed, 1 insertion(+), 1 deletion(-)
+$ git log --oneline -- shop.conf
+81f5396 feat: extend reserve to 45 minutes
+7ad31ed feat: add shop settings and first message
+$ git log --oneline -S "reserve_minutes=45"
+81f5396 feat: extend reserve to 45 minutes
+$ git show HEAD~3 --format="%h %an%n%s"
+81f5396 Олена Гнатюк
+feat: extend reserve to 45 minutes
+
+diff --git a/shop.conf b/shop.conf
+index d921a5d..67ead74 100644
+--- a/shop.conf
++++ b/shop.conf
+@@ -1,5 +1,5 @@
+ # Параметри магазину
+-reserve_minutes=30
++reserve_minutes=45
+ 
+ pickup_code_digits=4
+ 

@@ -1,0 +1,27 @@
+$ mkdir -p ~/tspp07/shop && cd ~/tspp07/shop
+$ git init
+Initialized empty Git repository in /home/olena/tspp07/shop/.git/
+# у редакторі створено shop.conf і messages/placed.txt
+$ git status
+On branch main
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	messages/
+	shop.conf
+
+nothing added to commit but untracked files present (use "git add" to track)
+$ git add shop.conf
+$ git status --short
+A  shop.conf
+?? messages/
+$ git add messages/placed.txt
+$ git commit -m "feat: add shop settings and first message"
+[main (root-commit) 7ad31ed] feat: add shop settings and first message
+ 2 files changed, 7 insertions(+)
+ create mode 100644 messages/placed.txt
+ create mode 100644 shop.conf
+$ git log --oneline
+7ad31ed feat: add shop settings and first message

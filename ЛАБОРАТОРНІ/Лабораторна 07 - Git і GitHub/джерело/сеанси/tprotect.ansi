@@ -1,0 +1,11 @@
+[1;34m$[0m git commit --allow-empty -m "test: push straight to main"
+[main 4d0b9f3] test: push straight to main
+[1;34m$[0m git push
+remote: У main лише через pull request.        
+To /srv/git/shop-team.git
+ ! [remote rejected] main -> main (pre-receive hook declined)
+error: failed to push some refs to '/srv/git/shop-team.git'
+[1;34m$[0m git status -sb
+## [32mmain[m...[31morigin/main[m [ahead [32m1[m]
+[1;34m$[0m git reset --hard origin/main
+HEAD is now at aaf55ca chore: add project skeleton

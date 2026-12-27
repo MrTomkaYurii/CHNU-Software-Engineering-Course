@@ -1,0 +1,13 @@
+[1;34m$[0m git log --oneline -1
+[33md0aa7ba[m feat: add canceled mesage
+[1;34m$[0m git commit --amend -m "feat: add cancelled message"
+[main 5312415] feat: add cancelled message
+ Date: Mon Nov 2 15:24:00 2026 +0200
+ 1 file changed, 1 insertion(+)
+ create mode 100644 messages/cancelled.txt
+[1;34m$[0m git log --oneline -1
+[33m5312415[m feat: add cancelled message
+[1;34m$[0m git reflog -3
+[33m5312415[m HEAD@{0}: commit (amend): feat: add cancelled message
+[33md0aa7ba[m HEAD@{1}: commit: feat: add canceled mesage
+[33m463c661[m HEAD@{2}: merge feat/return-message: Merge made by the 'ort' strategy.

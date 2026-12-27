@@ -1,0 +1,28 @@
+[1;34m$[0m git switch main
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+[1;34m$[0m git pull
+From /srv/git/shop-team
+   aaf55ca..cf8e977  main       -> origin/main
+ * [new branch]      feat/SZ-13-expired-orders -> origin/feat/SZ-13-expired-orders
+Updating aaf55ca..cf8e977
+Fast-forward
+ docs/glossary.md         |  2 [32m+[m[31m-[m
+ docs/use-cases/cancel.md | 10 [32m++++++++++[m
+ 2 files changed, 11 insertions(+), 1 deletion(-)
+ create mode 100644 docs/use-cases/cancel.md
+[1;34m$[0m git log --oneline -3
+[33mcf8e977[m feat: describe order cancellation (SZ-12) (#1)
+[33maaf55ca[m chore: add project skeleton
+[33mb7dcdfd[m Initial commit
+[1;34m$[0m git fetch --prune
+From /srv/git/shop-team
+ - [deleted]         (none)     -> origin/feat/SZ-12-cancel-rules
+[1;34m$[0m git branch -vv
+  feat/SZ-12-cancel-rules[m 9acc028 [[34morigin/feat/SZ-12-cancel-rules[m: gone] docs: add refusal for issued orders (SZ-12)
+* [32mmain                   [m cf8e977 [[34morigin/main[m] feat: describe order cancellation (SZ-12) (#1)
+[1;34m$[0m git branch -d feat/SZ-12-cancel-rules
+error: the branch 'feat/SZ-12-cancel-rules' is not fully merged.
+If you are sure you want to delete it, run 'git branch -D feat/SZ-12-cancel-rules'
+[1;34m$[0m git branch -D feat/SZ-12-cancel-rules
+Deleted branch feat/SZ-12-cancel-rules (was 9acc028).

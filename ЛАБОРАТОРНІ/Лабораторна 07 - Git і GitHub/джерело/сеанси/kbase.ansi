@@ -1,0 +1,18 @@
+[1;34m$[0m git ls-files -u
+100644 d921a5dc24d6f1a4788acc6a9da68334204733b9 1	shop.conf
+100644 67ead742f94fe97a551917cdbd3804dd52829584 2	shop.conf
+100644 4c22fb5058c34ad8198a6d580ae185f644e1de45 3	shop.conf
+[1;34m$[0m git show :1:shop.conf | grep reserve
+reserve_minutes=30
+[1;34m$[0m git show :2:shop.conf | grep reserve
+reserve_minutes=45
+[1;34m$[0m git show :3:shop.conf | grep reserve
+reserve_minutes=60
+[1;34m$[0m git log --merge --format="%h %an: %s%n%n%b"
+1d3995d Олена Гнатюк: feat: extend reserve to 45 minutes (SZ-20)
+
+Покупці не встигають підтвердити оплату в застосунку банку.
+
+fac722b Тарас Мельник: feat: extend reserve to 60 minutes (SZ-21)
+
+Власник мережі погодив годину: банк інколи відповідає довго.

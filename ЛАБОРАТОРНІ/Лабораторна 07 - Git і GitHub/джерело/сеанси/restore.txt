@@ -1,0 +1,6 @@
+$ git restore shop.conf
+$ grep reserve shop.conf
+reserve_minutes=45
+$ git status
+On branch main
+nothing to commit, working tree clean

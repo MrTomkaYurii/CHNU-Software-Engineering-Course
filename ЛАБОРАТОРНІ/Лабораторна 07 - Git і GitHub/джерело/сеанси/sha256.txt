@@ -1,0 +1,5 @@
+$ git rev-parse --show-object-format
+sha256
+$ git push /srv/git/shop-team.git HEAD:refs/heads/x
+fatal: the receiving end does not support this repository's hash algorithm
+fatal: the remote end hung up unexpectedly

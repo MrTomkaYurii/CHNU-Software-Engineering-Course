@@ -1,0 +1,28 @@
+[1;34m$[0m git merge feat/SZ-21-longer-reserve
+Auto-merging shop.conf
+CONFLICT (content): Merge conflict in shop.conf
+Automatic merge failed; fix conflicts and then commit the result.
+[1;34m$[0m git status
+On branch main
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
+
+Unmerged paths:
+  (use "git add <file>..." to mark resolution)
+	[31mboth modified:   shop.conf[m
+
+no changes added to commit (use "git add" and/or "git commit -a")
+[1;34m$[0m cat shop.conf
+# Параметри магазину
+<<<<<<< HEAD
+reserve_minutes=45
+||||||| 6615d43
+reserve_minutes=30
+=======
+reserve_minutes=60
+>>>>>>> feat/SZ-21-longer-reserve
+
+pickup_code_digits=4
+
+return_days=14

@@ -1,0 +1,6 @@
+[1;34m$[0m git merge --abort
+[1;34m$[0m git status
+On branch main
+nothing to commit, working tree clean
+[1;34m$[0m grep reserve shop.conf
+reserve_minutes=45

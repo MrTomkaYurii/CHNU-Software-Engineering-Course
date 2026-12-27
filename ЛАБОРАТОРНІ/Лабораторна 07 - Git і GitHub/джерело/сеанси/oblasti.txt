@@ -1,0 +1,41 @@
+# у shop.conf записано reserve_minutes=45
+$ git add shop.conf
+# передумали: у shop.conf записано reserve_minutes=60
+$ git status --short
+MM shop.conf
+$ git diff
+diff --git a/shop.conf b/shop.conf
+index 67ead74..4c22fb5 100644
+--- a/shop.conf
++++ b/shop.conf
+@@ -1,5 +1,5 @@
+ # Параметри магазину
+-reserve_minutes=45
++reserve_minutes=60
+ 
+ pickup_code_digits=4
+ 
+$ git diff --staged
+diff --git a/shop.conf b/shop.conf
+index d921a5d..67ead74 100644
+--- a/shop.conf
++++ b/shop.conf
+@@ -1,5 +1,5 @@
+ # Параметри магазину
+-reserve_minutes=30
++reserve_minutes=45
+ 
+ pickup_code_digits=4
+ 
+$ git commit -m "feat: extend reserve to 45 minutes"
+[main 81f5396] feat: extend reserve to 45 minutes
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ git show HEAD:shop.conf
+# Параметри магазину
+reserve_minutes=45
+
+pickup_code_digits=4
+
+return_days=14
+$ git status --short
+ M shop.conf
