@@ -19,8 +19,6 @@ public sealed class JwtOptions
 
 public sealed class JwtTokenIssuer(IOptions<JwtOptions> options, TimeProvider clock) : ITokenIssuer
 {
-    public const string StoreClaim = "store";
-
     public string Issue(Employee employee)
     {
         var now = clock.GetUtcNow().UtcDateTime;
@@ -35,7 +33,7 @@ public sealed class JwtTokenIssuer(IOptions<JwtOptions> options, TimeProvider cl
             [
                 new Claim("sub", employee.Login),
                 new Claim("role", employee.Role.ToString()),
-                new Claim(StoreClaim, employee.StoreId.ToString())
+                new Claim(TokenClaims.Store, employee.StoreId.ToString())
             ]),
             SigningCredentials = new SigningCredentials(options.Value.SecurityKey, SecurityAlgorithms.HmacSha256)
         });

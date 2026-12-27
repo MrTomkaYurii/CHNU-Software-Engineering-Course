@@ -32,7 +32,7 @@ f.box(.3, 3.3, 3.5, 1.7, 'Тест:\nкоманда\nConfirmPayment', 'w', 10.3)
 f.box(5.4, 2.6, 5.4, 3.1, '', 'b'); f.text(8.1, 5.2, 'ConfirmPaymentHandler', 11, True); f.text(8.1, 4.75, 'те, що перевіряємо (sut)', 9.6, color=GR)
 f.box(5.75, 3.75, 4.7, .65, 'PickupCodes: справжній', 'g', 10); f.box(5.75, 2.9, 4.7, .65, 'Order: справжній', 'g', 10)
 f.arrow((3.8, 4.15), (5.4, 4.15))
-P = [('IOrderRepository', 'заглушка: дає замовлення', 7.2), ('IPickupCodeSource', 'заглушка: дає код 0427', 5.8), ('TimeProvider', 'фальшивий годинник', 4.4), ('IPaymentGateway', 'макет: чи повернули кошти', 3.0), ('INotifier', 'макет: чи надіслали лист', 1.6), ('IUnitOfWork', 'макет: чи збережено', .2)]
+P = [('IOrderRepository', 'заглушка: дає замовлення', 7.2), ('IPickupCodeSource', 'заглушка: дає код 0427', 5.8), ('TimeProvider', 'фальшивий годинник', 4.4), ('IPaymentGateway', 'мок: чи повернули кошти', 3.0), ('INotifier', 'мок: чи надіслали лист', 1.6), ('IUnitOfWork', 'мок: чи збережено', .2)]
 for i, (n, d, y) in enumerate(P):
     f.box(12.1, y, 4.7, 1.1, '', 'p' if i < 3 else 'o'); f.text(14.45, y + .74, n, 10.3, True); f.text(14.45, y + .32, d, 9.2, wrap=4.6)
     a, b = (10.8, 5.4 - i * .5), (12.1, y + .55); f.arrow(*((b, a) if i < 3 else (a, b)), col=INK, lw=1.1)

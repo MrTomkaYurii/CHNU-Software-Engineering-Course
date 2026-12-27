@@ -17,6 +17,11 @@ public sealed class CatalogController(ISender sender) : ControllerBase
 
     [HttpPut("{sku}/price")]
     [Authorize(Roles = "Manager")]
+    [ProducesResponseType(204)]
+    [ProducesResponseType(400)]
+    [ProducesResponseType(401)]
+    [ProducesResponseType(403)]
+    [ProducesResponseType(404)]
     public async Task<IActionResult> ChangePrice(string sku, ChangePriceRequest request, CancellationToken ct)
     {
         await sender.Send(new ChangePriceCommand(sku, request.Price, User.Identity?.Name ?? ""), ct);

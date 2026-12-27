@@ -1,3 +1,4 @@
+using System.Data.Common;
 using Microsoft.EntityFrameworkCore;
 using Shop.Domain.Catalog;
 using Shop.Domain.Common;
@@ -11,7 +12,32 @@ public static class SeedData
 {
     public const string DemoPassword = "Shop-2026";
 
+    /// <summary>
+    /// Кілька копій можуть стартувати одночасно на порожній базі. Хто не встиг першим, той чекає й
+    /// перевіряє ще раз: таблиці та дані вже створила інша копія.
+    /// </summary>
     public static async Task InitializeAsync(ShopDbContext db, CancellationToken ct = default)
+    {
+        for (var attempt = 1; ; attempt++)
+        {
+            try
+            {
+                await CreateAndFillAsync(db, ct);
+                return;
+            }
+            catch (Exception e) when (attempt < 10 && AnotherCopyWasFirst(e))
+            {
+                db.ChangeTracker.Clear();
+                await Task.Delay(TimeSpan.FromMilliseconds(300), ct);
+            }
+        }
+    }
+
+    // Коди PostgreSQL: 42P04 база вже є, 42P07 таблиця вже є, 23505 такий рядок уже є, 42P01 таблиці ще немає.
+    private static bool AnotherCopyWasFirst(Exception e) =>
+        (e as DbException ?? e.InnerException as DbException)?.SqlState is "42P04" or "42P07" or "23505" or "42P01";
+
+    private static async Task CreateAndFillAsync(ShopDbContext db, CancellationToken ct)
     {
         await db.Database.EnsureCreatedAsync(ct);
         if (await db.Products.AnyAsync(ct))

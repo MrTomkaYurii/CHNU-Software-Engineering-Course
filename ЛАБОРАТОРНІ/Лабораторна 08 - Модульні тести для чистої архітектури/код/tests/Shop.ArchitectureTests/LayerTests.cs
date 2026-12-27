@@ -38,7 +38,7 @@ public class LayerTests
     public void Controllers_DoNotTouchDatabase() =>
         Check(Types.InAssembly(Api).That().Inherit(typeof(ControllerBase))
             .ShouldNot().HaveDependencyOnAny(
-                "Shop.Infrastructure.Persistence", "Microsoft.EntityFrameworkCore"));
+                "Shop.Infrastructure", "Microsoft.EntityFrameworkCore"));
 
     [Fact]
     public void Handlers_AreSealedAndNamedByConvention() =>

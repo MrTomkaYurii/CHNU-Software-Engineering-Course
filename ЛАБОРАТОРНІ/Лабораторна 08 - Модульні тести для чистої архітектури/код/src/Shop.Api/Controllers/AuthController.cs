@@ -13,6 +13,7 @@ public sealed class AuthController(ISender sender) : ControllerBase
 {
     [HttpPost("login")]
     [ProducesResponseType<TokenResponse>(200)]
+    [ProducesResponseType(400)]
     [ProducesResponseType(401)]
     [ProducesResponseType(423)]
     public async Task<IActionResult> Login(SignInCommand command, CancellationToken ct)

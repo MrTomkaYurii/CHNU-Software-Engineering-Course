@@ -1,9 +1,9 @@
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Shop.Application.Abstractions;
 using Shop.Application.Orders;
 using Shop.Domain.Orders;
-using Shop.Infrastructure.Security;
 
 namespace Shop.Api.Controllers;
 
@@ -13,15 +13,21 @@ public sealed record IssueRequest(string Code);
 [ApiController]
 [Route("api/store/orders")]
 [Authorize(Roles = "Cashier")]
+[ProducesResponseType(401)]
+[ProducesResponseType(403)]
 public sealed class StoreController(ISender sender) : ControllerBase
 {
-    private int StoreId => int.Parse(User.FindFirst(JwtTokenIssuer.StoreClaim)!.Value);
+    private int StoreId => int.Parse(User.FindFirst(TokenClaims.Store)!.Value);
 
     [HttpGet]
+    [ProducesResponseType<IReadOnlyList<StoreOrderDto>>(200)]
     public async Task<ActionResult<IReadOnlyList<StoreOrderDto>>> List(CancellationToken ct) =>
         Ok(await sender.Send(new GetStoreOrdersQuery(StoreId), ct));
 
     [HttpPost("{number}/ready")]
+    [ProducesResponseType(204)]
+    [ProducesResponseType(404)]
+    [ProducesResponseType(409)]
     public async Task<IActionResult> MarkReady(string number, CancellationToken ct)
     {
         await sender.Send(new MarkReadyCommand(number, StoreId), ct);
@@ -30,6 +36,8 @@ public sealed class StoreController(ISender sender) : ControllerBase
 
     [HttpPost("{number}/issue")]
     [ProducesResponseType(204)]
+    [ProducesResponseType(400)]
+    [ProducesResponseType(404)]
     [ProducesResponseType(409)]
     public async Task<IActionResult> Issue(string number, IssueRequest request, CancellationToken ct)
     {

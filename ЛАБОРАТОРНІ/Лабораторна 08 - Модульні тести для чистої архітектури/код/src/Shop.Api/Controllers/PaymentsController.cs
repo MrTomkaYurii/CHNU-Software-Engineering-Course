@@ -12,6 +12,10 @@ namespace Shop.Api.Controllers;
 public sealed class PaymentsController(ISender sender, IConfiguration config) : ControllerBase
 {
     [HttpPost]
+    [ProducesResponseType(200)]
+    [ProducesResponseType(400)]
+    [ProducesResponseType(401)]
+    [ProducesResponseType(404)]
     public async Task<IActionResult> Confirm(
         ConfirmPaymentCommand command, [FromHeader(Name = "X-Bank-Key")] string? key, CancellationToken ct)
     {
