@@ -1,0 +1,14 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RollForward>LatestMajor</RollForward>
+    <LangVersion>14</LangVersion>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <!-- Проміжні файли йдуть у тимчасову теку: лекція лежить у хмарі, і тисячі файлів збирання там зайві -->
+    <LectureTemp>$([System.IO.Path]::GetTempPath())tspp-lecture12\$(MSBuildProjectName)\</LectureTemp>
+    <BaseIntermediateOutputPath>$(LectureTemp)obj\</BaseIntermediateOutputPath>
+    <BaseOutputPath>$(LectureTemp)bin\</BaseOutputPath>
+  </PropertyGroup>
+</Project>
