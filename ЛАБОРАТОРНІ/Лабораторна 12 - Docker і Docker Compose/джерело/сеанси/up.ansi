@@ -1,0 +1,13 @@
+[1;34mPS>[0m docker compose config --services
+[0mdb[0m
+[0mapi[0m
+[1;34mPS>[0m docker compose up -d --wait
+[0m[+] up 4/4[0m
+[0m [0m[32m✔[0m Network shop_default [0m[32mCreated[0m                                                                                                   [0m[34m0.0s[0m
+[0m [0m[32m✔[0m Volume shop_db-data  [0m[32mCreated[0m                                                                                                   [0m[34m0.0s[0m
+[0m [0m[32m✔[0m Container shop-db-1  [0m[32mHealthy[0m                                                                                                   [0m[34m3.4s[0m
+[0m [0m[32m✔[0m Container shop-api-1 [0m[32mHealthy[0m                                                                                                   [0m[34m7.4s[0m
+[1;34mPS>[0m docker compose ps
+[0mNAME         IMAGE                COMMAND                  SERVICE   CREATED         STATUS                   PORTS[0m
+[0mshop-api-1   shop-api:1.0         "dotnet Shop.Api.dll"    api       8 seconds ago   Up 5 seconds (healthy)   0.0.0.0:5080->8080/tcp[0m
+[0mshop-db-1    postgres:18-alpine   "docker-entrypoint.s…"   db        8 seconds ago   Up 7 seconds (healthy)   5432/tcp[0m

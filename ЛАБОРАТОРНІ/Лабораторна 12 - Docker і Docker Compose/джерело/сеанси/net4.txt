@@ -1,0 +1,12 @@
+PS> docker run -d --name shop --network shop-net -e Database__Provider=Postgres -e "Database__ConnectionString=Host=localhost;Database=shop;Username=shop;Password=try-only" -e Jwt__Key=try-only-try-only-try-only-try-only-2026 shop-api:1.0
+c86f77d367c673aeea335234ce21a886f3b65d9ac480f8f61027339e65447db7
+PS> docker logs shop
+ ---> Npgsql.NpgsqlException (0x80004005): Failed to connect to 127.0.0.1:5432
+ ---> System.Net.Sockets.SocketException (111): Connection refused
+PS> docker rm -f shop db
+shop
+db
+PS> docker network rm shop-net
+shop-net
+PS> docker volume rm shop-data
+shop-data

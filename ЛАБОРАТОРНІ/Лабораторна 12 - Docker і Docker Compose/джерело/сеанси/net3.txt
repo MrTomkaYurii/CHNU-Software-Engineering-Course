@@ -1,0 +1,12 @@
+PS> docker rm -f shop db
+shop
+db
+PS> docker run -d --name db --network shop-net -v shop-data:/var/lib/postgresql -e POSTGRES_PASSWORD=try-only postgres:18-alpine
+d6d774775d68b650ec5452f262a307b1f8389efb3531d2a636042b6a83f062c1
+PS> (Invoke-RestMethod "http://localhost:5080/api/orders/Z-0001?phone=%2B380501234567").state
+Issued
+PS> docker volume ls
+DRIVER    VOLUME NAME
+local     shop-data
+PS> docker rm -f shop
+shop

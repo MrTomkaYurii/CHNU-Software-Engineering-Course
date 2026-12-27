@@ -1,0 +1,13 @@
+[1;34mPS>[0m docker exec web hostname
+[0mcb7481e8c713[0m
+[1;34mPS>[0m docker exec web head -2 /etc/os-release
+[0mNAME="Alpine Linux"[0m
+[0mID=alpine[0m
+[1;34mPS>[0m docker exec web ps
+[0mPID   USER     TIME  COMMAND[0m
+[0m    1 root      0:00 nginx: master process nginx -g daemon off;[0m
+[0m   20 nginx     0:00 nginx: worker process[0m
+[0m   21 nginx     0:00 nginx: worker process[0m
+[0m   22 nginx     0:00 nginx: worker process[0m
+[0m   23 nginx     0:00 nginx: worker process[0m
+[0m   36 root      0:00 ps[0m

@@ -1,0 +1,9 @@
+[1;34mPS>[0m docker images
+[0m                                                                                                  [0m[1m[30mi[0m [0m[36mInfo → [0m  U  In Use[0m
+[0m[1mIMAGE[0m                [0m[1mID[0m             [0m[1mDISK USAGE[0m   [0m[1mCONTENT SIZE[0m   [0m[1mEXTRA[0m
+[0m[1m[34mhello-world:latest[0m   8c1bdbe92e92       25.9kB         9.49kB    U[0m
+[1;34mPS>[0m docker ps
+[0mCONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES[0m
+[1;34mPS>[0m docker ps -a
+[0mCONTAINER ID   IMAGE         COMMAND    CREATED         STATUS                    PORTS     NAMES[0m
+[0m364b84648d53   hello-world   "/hello"   2 seconds ago   Exited (0) 1 second ago             adoring_heisenberg[0m

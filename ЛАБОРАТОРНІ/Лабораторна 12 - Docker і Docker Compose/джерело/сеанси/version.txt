@@ -1,0 +1,4 @@
+PS> docker version --format 'Client {{.Client.Version}}   Server {{.Server.Version}} {{.Server.Os}}/{{.Server.Arch}}'
+Client 29.10.2   Server 29.10.2 linux/amd64
+PS> docker compose version
+Docker Compose version v5.8.1

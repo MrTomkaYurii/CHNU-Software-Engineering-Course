@@ -1,0 +1,41 @@
+[1;34mPS>[0m docker build -t shop-api:naive .
+[0m[+] Building 30.9s (10/10) FINISHED                                                  docker:default[0m
+[0m[34m => [internal] load build definition from Dockerfile                                           0.0s[0m
+[0m[34m => => transferring dockerfile: 202B                                                           0.0s[0m
+[0m[34m => [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0                             0.0s[0m
+[0m[34m => [internal] load .dockerignore                                                              0.0s[0m
+[0m[34m => => transferring context: 2B                                                                0.0s[0m
+[0m[34m => [1/5] FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:54d003cc93bee0507b4282ecd24e8ea0da833  0.0s[0m
+[0m[34m => => resolve mcr.microsoft.com/dotnet/sdk:10.0@sha256:54d003cc93bee0507b4282ecd24e8ea0da833  0.0s[0m
+[0m[34m => [internal] load build context                                                              0.0s[0m
+[0m[34m => => transferring context: 7.42kB                                                            0.0s[0m
+[0m[34m => CACHED [2/5] WORKDIR /src                                                                  0.0s[0m
+[0m[34m => [3/5] COPY . .                                                                             0.1s[0m
+[0m[34m => [4/5] RUN dotnet publish src/Shop.Api -c Release -o /app                                  17.2s[0m
+[0m[34m => [5/5] WORKDIR /app                                                                         0.0s[0m
+[0m[34m => exporting to image                                                                        13.3s[0m
+[0m[34m => => exporting layers                                                                       11.5s[0m
+[0m[34m => => exporting manifest sha256:6ca224a86a4cb119241d91e6df7098f7e9606a232fbd45712c3603215866  0.0s[0m
+[0m[34m => => exporting config sha256:c8ba6c86848d54900066a33deb17d56304beb2dc6b2146fed631ddc86edbaa  0.0s[0m
+[0m[34m => => exporting attestation manifest sha256:cf665ee1ceb38cef6e6ea0fcfaa1ac0ce6ff48333da9315d  0.0s[0m
+[0m[34m => => exporting manifest list sha256:ee0e74f08264e0601e5ed0e9caf1fb1bb1493d3d2233a80f6d506f9  0.0s[0m
+[0m[34m => => naming to docker.io/library/shop-api:naive                                              0.0s[0m
+[0m[34m => => unpacking to docker.io/library/shop-api:naive                                           1.8s[0m
+[1;34mPS>[0m docker images shop-api
+[0m                                                                                [0m[1m[30mi[0m [0m[36mInfo → [0m  U  In Use[0m
+[0m[1mIMAGE[0m            [0m[1mID[0m             [0m[1mDISK USAGE[0m   [0m[1mCONTENT SIZE[0m   [0m[1mEXTRA[0m
+[0m[1m[34mshop-api:1.0[0m     67ca4b8edefd        310MB         96.3MB[0m
+[0m[1m[34mshop-api:naive[0m   ee0e74f08264       1.74GB          523MB[0m
+[1;34mPS>[0m docker run -d --name shop -p 5080:8080 -e ASPNETCORE_ENVIRONMENT=Development shop-api:naive
+[0m76e06a74fd9248eafcfb04965688d3e9bf3db2dac28959f122b0e2123db02c9a[0m
+[1;34mPS>[0m (Invoke-RestMethod http://localhost:5080/api/catalog).Count
+[0m6[0m
+[1;34mPS>[0m docker exec shop id
+[0muid=0(root) gid=0(root) groups=0(root)[0m
+[1;34mPS>[0m docker exec shop ls /src/src
+[0mShop.Api[0m
+[0mShop.Application[0m
+[0mShop.Domain[0m
+[0mShop.Infrastructure[0m
+[1;34mPS>[0m docker rm -f shop
+[0mshop[0m

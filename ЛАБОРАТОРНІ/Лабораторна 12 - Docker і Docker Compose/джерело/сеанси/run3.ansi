@@ -1,0 +1,17 @@
+[1;34mPS>[0m docker run -d --name shop -p 5080:8080 -e Jwt__Key=try-only-try-only-try-only-try-only-2026 -e "Database__ConnectionString=Data Source=/tmp/shop.db" shop-api:1.0
+[0mc65aeb848fafc5ab74f23ccf3bbf9d89c6ee7b3f4fca89026cc444f28170d18c[0m
+[1;34mPS>[0m docker ps --format 'table {{.Names}}\t{{.Status}}\t{{.Ports}}'
+[0mNAMES     STATUS                   PORTS[0m
+[0mshop      Up 6 seconds (healthy)   0.0.0.0:5080->8080/tcp[0m
+[1;34mPS>[0m docker inspect shop --format '{{.State.Health.Status}}, {{len .State.Health.Log}} checks'
+[0mhealthy, 1 checks[0m
+[1;34mPS>[0m docker exec shop id
+[0muid=1654(app) gid=1654(app) groups=1654(app)[0m
+[1;34mPS>[0m docker exec shop ps
+[0mPID   USER     TIME  COMMAND[0m
+[0m    1 app       0:02 dotnet Shop.Api.dll[0m
+[0m   42 app       0:00 ps[0m
+[1;34mPS>[0m docker stop shop
+[0mshop[0m
+[1;34mPS>[0m docker rm shop
+[0mshop[0m

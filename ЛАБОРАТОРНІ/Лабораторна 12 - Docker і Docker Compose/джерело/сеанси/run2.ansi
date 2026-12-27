@@ -1,0 +1,13 @@
+[1;34mPS>[0m docker run -d --name shop -p 5080:8080 -e Jwt__Key=try-only-try-only-try-only-try-only-2026 shop-api:1.0
+[0m2b8068470e9a5b1c8fe5a92bfe42a30ebdafb6339d5c481e8677248623233cf1[0m
+[1;34mPS>[0m docker ps -a --format 'table {{.Names}}\t{{.Status}}\t{{.Ports}}'
+[0mNAMES                STATUS                       PORTS[0m
+[0mshop                 Exited (139) 2 seconds ago[0m
+[0madoring_heisenberg   Exited (0) 4 minutes ago[0m
+[1;34mPS>[0m docker logs shop
+[0mfail: Microsoft.EntityFrameworkCore.Database.Connection[20004][0m
+[0mUnhandled exception. Microsoft.Data.Sqlite.SqliteException (0x80004005): SQLite Error 14: 'unable to open database file'.[0m
+[0m   at Shop.Infrastructure.Persistence.SeedData.CreateAndFillAsync(ShopDbContext db, CancellationToken ct) in /src/src/Shop.Inf[0m
+[0m   at Shop.Infrastructure.Persistence.SeedData.InitializeAsync(ShopDbContext db, CancellationToken ct) in /src/src/Shop.Infras[0m
+[1;34mPS>[0m docker rm shop
+[0mshop[0m

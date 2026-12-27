@@ -1,0 +1,19 @@
+[1;34mPS>[0m docker history shop-api:1.0 --format 'table {{.Size}}\t{{.CreatedBy}}'
+[0mSIZE      CREATED BY[0m
+[0m0B        ENTRYPOINT ["dotnet" "Shop.Api.dll"][0m
+[0m0B        HEALTHCHECK {Test:[CMD-SHELL wget -q -O /dev…[0m
+[0m0B        EXPOSE 8080/tcp[0m
+[0m0B        USER 1654[0m
+[0m45.6MB    COPY /app ./ # buildkit[0m
+[0m8.19kB    WORKDIR /app[0m
+[0m0B        LABEL org.opencontainers.image.title=Система…[0m
+[0m27.5MB    COPY /dotnet /usr/share/dotnet # buildkit[0m
+[0m0B        ENV ASPNET_VERSION=10.0.16[0m
+[0m16.4kB    RUN /bin/sh -c ln -s /usr/share/dotnet/dotne…[0m
+[0m82.9MB    COPY /dotnet /usr/share/dotnet # buildkit[0m
+[0m0B        ENV DOTNET_VERSION=10.0.16[0m
+[0m41kB      RUN /bin/sh -c addgroup         --gid=$APP_U…[0m
+[0m48.9MB    RUN /bin/sh -c apk add --upgrade --no-cache …[0m
+[0m0B        ENV APP_UID=1654 ASPNETCORE_HTTP_PORTS=8080 …[0m
+[0m0B        CMD ["/bin/sh"][0m
+[0m9.09MB    ADD alpine-minirootfs-3.24.4-x86_64.tar.gz /…[0m

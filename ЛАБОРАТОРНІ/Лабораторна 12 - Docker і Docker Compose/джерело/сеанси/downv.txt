@@ -1,0 +1,16 @@
+PS> docker compose down -v
+[+] down 4/4
+ ✔ Container shop-api-1 Removed                                                                             0.2s
+ ✔ Container shop-db-1  Removed                                                                             0.1s
+ ✔ Volume shop_db-data  Removed                                                                             0.1s
+ ✔ Network shop_default Removed                                                                             0.2s
+PS> docker compose up -d --wait
+[+] up 4/4
+ ✔ Network shop_default Created                                                                             0.0s
+ ✔ Volume shop_db-data  Created                                                                             0.0s
+ ✔ Container shop-db-1  Healthy                                                                             3.4s
+ ✔ Container shop-api-1 Healthy                                                                             7.4s
+PS> (Invoke-RestMethod "http://localhost:5080/api/orders/Z-0001?phone=%2B380501234567").state
+Invoke-RestMethod: {"type":"https://tools.ietf.org/html/rfc9110#section-15.5.5","title":"Не знайдено","status":4
+04,"detail":"Замовлення «Z-0001» не знайдено","traceId":"00-14c461d5aae4b97796da84dbe0ce7730-b1777c1c1493fb3b-00
+"}

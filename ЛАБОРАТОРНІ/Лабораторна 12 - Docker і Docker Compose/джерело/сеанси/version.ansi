@@ -1,0 +1,4 @@
+[1;34mPS>[0m docker version --format 'Client {{.Client.Version}}   Server {{.Server.Version}} {{.Server.Os}}/{{.Server.Arch}}'
+[0mClient 29.10.2   Server 29.10.2 linux/amd64[0m
+[1;34mPS>[0m docker compose version
+[0mDocker Compose version v5.8.1[0m

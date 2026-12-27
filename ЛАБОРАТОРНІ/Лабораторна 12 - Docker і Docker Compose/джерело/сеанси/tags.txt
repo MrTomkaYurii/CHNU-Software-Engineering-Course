@@ -1,0 +1,12 @@
+PS> docker images alpine
+                                                                                i Info →   U  In Use
+IMAGE         ID             DISK USAGE   CONTENT SIZE   EXTRA
+alpine:3.23   469c9ea410b9         13MB         3.94MB
+alpine:3.24   f59abe656b69         13MB         3.94MB
+PS> docker tag alpine:3.24 my-alpine:test
+PS> docker images my-alpine
+                                                                                i Info →   U  In Use
+IMAGE            ID             DISK USAGE   CONTENT SIZE   EXTRA
+my-alpine:test   f59abe656b69         13MB         3.94MB
+PS> docker inspect my-alpine:test --format '{{.Os}}/{{.Architecture}}  {{.Config.Cmd}}  {{.RepoTags}}'
+linux/amd64  [/bin/sh]  [alpine:3.24 my-alpine:test]

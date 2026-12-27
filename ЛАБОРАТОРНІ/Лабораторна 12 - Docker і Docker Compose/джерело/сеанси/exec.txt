@@ -1,0 +1,13 @@
+PS> docker exec web hostname
+cb7481e8c713
+PS> docker exec web head -2 /etc/os-release
+NAME="Alpine Linux"
+ID=alpine
+PS> docker exec web ps
+PID   USER     TIME  COMMAND
+    1 root      0:00 nginx: master process nginx -g daemon off;
+   20 nginx     0:00 nginx: worker process
+   21 nginx     0:00 nginx: worker process
+   22 nginx     0:00 nginx: worker process
+   23 nginx     0:00 nginx: worker process
+   36 root      0:00 ps

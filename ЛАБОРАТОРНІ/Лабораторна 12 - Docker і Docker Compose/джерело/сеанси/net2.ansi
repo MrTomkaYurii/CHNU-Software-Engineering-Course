@@ -1,0 +1,26 @@
+[1;34mPS>[0m docker run -d --name shop --network shop-net -p 5080:8080 -e Database__Provider=Postgres -e "Database__ConnectionString=Host=db;Database=shop;Username=shop;Password=try-only" -e Jwt__Key=try-only-try-only-try-only-try-only-2026 -e Bank__CallbackKey=try-bank shop-api:1.0
+[0mb241484f02a35a08c8833d72b757ca5ca3d014db22dd0c2178bbd101ef584a0a[0m
+[1;34mPS>[0m docker ps --format 'table {{.Names}}\t{{.Status}}\t{{.Ports}}'
+[0mNAMES     STATUS                   PORTS[0m
+[0mshop      Up 6 seconds (healthy)   0.0.0.0:5080->8080/tcp[0m
+[0mdb        Up 11 seconds            5432/tcp[0m
+[1;34mPS>[0m ./smoke.ps1 -BankKey try-bank
+[0mГотовність             Healthy[0m
+[0mКаталог                6 товарів[0m
+[0mОформлено              Z-0001, 75.25 грн[0m
+[0mОплата                 Accepted[0m
+[0mЗібрано                код видачі 7768[0m
+[0mСтан                   Issued[0m
+[0mУсе гаразд.[0m
+[1;34mPS>[0m docker exec shop nslookup db
+[0mServer:         127.0.0.11[0m
+[0mAddress:        127.0.0.11:53[0m
+[0m
+[0mNon-authoritative answer:[0m
+[0m
+[0mNon-authoritative answer:[0m
+[0mName:   db[0m
+[0mAddress: 172.18.0.2[0m
+[1;34mPS>[0m docker network inspect shop-net --format '{{range .Containers}}{{.Name}} {{.IPv4Address}}{{println}}{{end}}'
+[0mshop 172.18.0.3/16[0m
+[0mdb 172.18.0.2/16[0m

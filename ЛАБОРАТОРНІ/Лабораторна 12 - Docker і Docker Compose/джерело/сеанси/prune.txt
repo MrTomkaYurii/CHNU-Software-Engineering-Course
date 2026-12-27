@@ -1,0 +1,21 @@
+PS> docker system df
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          11        3         2.731GB   669.1MB (24%)
+Containers      3         2         57.34kB   4.096kB (7%)
+Local Volumes   2         1         145.6MB   96.26MB (66%)
+Build Cache     50        0         2.563GB   1.56GB
+PS> docker rmi shop-api:naive
+Untagged: shop-api:naive
+Deleted: sha256:278ffecf605fd3940121dd71664ae32ce1c92ff844957a35d9af6b6bf379d11d
+PS> docker builder prune -f
+Total:  1.997GB
+PS> docker system df
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          10        3         2.295GB   1.535GB (66%)
+Containers      3         2         57.34kB   4.096kB (7%)
+Local Volumes   2         1         145.6MB   96.26MB (66%)
+Build Cache     21        0         566.2MB   0B
+PS> docker volume ls
+DRIVER    VOLUME NAME
+local     9624c53c6567ea4556f2b224681f285d6f846b6e8dab39d71ee845d6db826852
+local     shop_db-data

@@ -1,0 +1,9 @@
+PS> docker images
+                                                                                                  i Info →   U  In Use
+IMAGE                ID             DISK USAGE   CONTENT SIZE   EXTRA
+hello-world:latest   8c1bdbe92e92       25.9kB         9.49kB    U
+PS> docker ps
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+PS> docker ps -a
+CONTAINER ID   IMAGE         COMMAND    CREATED         STATUS                    PORTS     NAMES
+364b84648d53   hello-world   "/hello"   2 seconds ago   Exited (0) 1 second ago             adoring_heisenberg

@@ -1,0 +1,12 @@
+[1;34mPS>[0m docker images alpine
+[0m                                                                                [0m[1m[30mi[0m [0m[36mInfo → [0m  U  In Use[0m
+[0m[1mIMAGE[0m         [0m[1mID[0m             [0m[1mDISK USAGE[0m   [0m[1mCONTENT SIZE[0m   [0m[1mEXTRA[0m
+[0m[1m[34malpine:3.23[0m   469c9ea410b9         13MB         3.94MB[0m
+[0m[1m[34malpine:3.24[0m   f59abe656b69         13MB         3.94MB[0m
+[1;34mPS>[0m docker tag alpine:3.24 my-alpine:test
+[1;34mPS>[0m docker images my-alpine
+[0m                                                                                [0m[1m[30mi[0m [0m[36mInfo → [0m  U  In Use[0m
+[0m[1mIMAGE[0m            [0m[1mID[0m             [0m[1mDISK USAGE[0m   [0m[1mCONTENT SIZE[0m   [0m[1mEXTRA[0m
+[0m[1m[34mmy-alpine:test[0m   f59abe656b69         13MB         3.94MB[0m
+[1;34mPS>[0m docker inspect my-alpine:test --format '{{.Os}}/{{.Architecture}}  {{.Config.Cmd}}  {{.RepoTags}}'
+[0mlinux/amd64  [/bin/sh]  [alpine:3.24 my-alpine:test][0m

@@ -1,0 +1,48 @@
+[1;34mPS>[0m docker compose up -d --build --wait
+[0m[+] Building 0.8s (21/21) FINISHED[0m
+[0m[34m => [internal] load local bake definitions                                                                 0.0s[0m
+[0m[34m => => reading from stdin 458B                                                                             0.0s[0m
+[0m[34m => [internal] load build definition from Dockerfile                                                       0.0s[0m
+[0m[34m => => transferring dockerfile: 1.61kB                                                                     0.0s[0m
+[0m[34m => [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0-alpine-extra                         0.0s[0m
+[0m[34m => [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0                                         0.0s[0m
+[0m[34m => [internal] load .dockerignore                                                                          0.0s[0m
+[0m[34m => => transferring context: 259B                                                                          0.0s[0m
+[0m[34m => [build  1/10] FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:54d003cc93bee0507b4282ecd24e8ea0da8335996  0.0s[0m
+[0m[34m => => resolve mcr.microsoft.com/dotnet/sdk:10.0@sha256:54d003cc93bee0507b4282ecd24e8ea0da83359962d84eefb  0.0s[0m
+[0m[34m => [final 1/3] FROM mcr.microsoft.com/dotnet/aspnet:10.0-alpine-extra@sha256:84b15b63c7852525262cc51a5bd  0.0s[0m
+[0m[34m => => resolve mcr.microsoft.com/dotnet/aspnet:10.0-alpine-extra@sha256:84b15b63c7852525262cc51a5bdd03739  0.0s[0m
+[0m[34m => [internal] load build context                                                                          0.0s[0m
+[0m[34m => => transferring context: 8.31kB                                                                        0.0s[0m
+[0m[34m => CACHED [final 2/3] WORKDIR /app                                                                        0.0s[0m
+[0m[34m => CACHED [build  2/10] WORKDIR /src                                                                      0.0s[0m
+[0m[34m => CACHED [build  3/10] COPY Directory.Build.props ./                                                     0.0s[0m
+[0m[34m => CACHED [build  4/10] COPY src/Shop.Domain/Shop.Domain.csproj src/Shop.Domain/                          0.0s[0m
+[0m[34m => CACHED [build  5/10] COPY src/Shop.Application/Shop.Application.csproj src/Shop.Application/           0.0s[0m
+[0m[34m => CACHED [build  6/10] COPY src/Shop.Infrastructure/Shop.Infrastructure.csproj src/Shop.Infrastructure/  0.0s[0m
+[0m[34m => CACHED [build  7/10] COPY src/Shop.Api/Shop.Api.csproj src/Shop.Api/                                   0.0s[0m
+[0m[34m => CACHED [build  8/10] RUN dotnet restore src/Shop.Api                                                   0.0s[0m
+[0m[34m => CACHED [build  9/10] COPY src/ src/                                                                    0.0s[0m
+[0m[34m => CACHED [build 10/10] RUN dotnet publish src/Shop.Api -c Release -o /app --no-restore                   0.0s[0m
+[0m[34m => CACHED [final 3/3] COPY --from=build /app ./                                                           0.0s[0m
+[0m[34m => exporting to image                                                                                     0.4s[0m
+[0m[34m => => exporting layers                                                                                    0.0s[0m
+[0m[34m => => exporting manifest sha256:e2d90a57daa2c57b7bb1ff8ba608174983f6dcd21835bf6ded2174472410f4d9          0.0s[0m
+[0m[34m => => exporting config sha256:a8645e31750c91d3b47154b363149a323a0ffd2d7da9a78bd12293285182c434            0.0s[0m
+[0m[34m => => exporting attestation manifest sha256:ef70fd969e86b1a8ea96f5bf4684ebfd88b1227b93e80eaf47d278b12a1b  0.0s[0m
+[0m[34m => => exporting manifest list sha256:67f25a6c7d93db7d361b1aab6c1dff65af6fc8bf73c923ba47199597bc9c7412     0.0s[0m
+[0m[34m => => naming to docker.io/library/shop-api:1.1                                                            0.0s[0m
+[0m[34m => => unpacking to docker.io/library/shop-api:1.1                                                         0.3s[0m
+[0m[34m => resolving provenance for metadata file                                                                 0.0s[0m
+[0m[+] up 3/3[0m
+[0m [0m[32m✔[0m Image shop-api:1.1   [0m[32mBuilt[0m                                                                               [0m[34m0.9s[0m
+[0m [0m[32m✔[0m Container shop-db-1  [0m[32mHealthy[0m                                                                             [0m[34m1.0s[0m
+[0m [0m[32m✔[0m Container shop-api-1 [0m[32mHealthy[0m                                                                             [0m[34m3.0s[0m
+[1;34mPS>[0m docker images shop-api
+[0m                                                                                            [0m[1m[30mi[0m [0m[36mInfo → [0m  U  In Use[0m
+[0m[1mIMAGE[0m            [0m[1mID[0m             [0m[1mDISK USAGE[0m   [0m[1mCONTENT SIZE[0m   [0m[1mEXTRA[0m
+[0m[1m[34mshop-api:1.0[0m     f4d5c1ab1c20        310MB         96.3MB[0m
+[0m[1m[34mshop-api:1.1[0m     67f25a6c7d93        310MB         96.3MB    U[0m
+[0m[1m[34mshop-api:naive[0m   278ffecf605f       1.74GB          523MB[0m
+[1;34mPS>[0m (Invoke-WebRequest http://localhost:5080 -UseBasicParsing).Content -match 'замовлень 1.1'
+[0mTrue[0m

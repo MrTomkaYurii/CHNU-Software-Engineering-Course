@@ -1,0 +1,12 @@
+[1;34mPS>[0m docker compose up -d
+[0m[+] up 2/2[0m
+[0m [0m[32m✔[0m Container shop-db-1  [0m[32mHealthy[0m                                                                             [0m[34m2.1s[0m
+[0m [0m[32m✔[0m Container shop-api-1 [0m[32mStarted[0m                                                                             [0m[34m2.1s[0m
+[1;34mPS>[0m docker compose ps --format 'table {{.Name}}\t{{.Status}}\t{{.Ports}}'
+[0mNAME         STATUS                          PORTS[0m
+[0mshop-api-1   Restarting (139) 1 second ago[0m
+[0mshop-db-1    Up 11 seconds (healthy)         5432/tcp[0m
+[1;34mPS>[0m docker compose logs api --tail 40
+[0m[36mapi-1  | [0m    SqlState: 28P01[0m
+[0m[36mapi-1  | [0mUnhandled exception. Npgsql.PostgresException (0x80004005): 28P01: password authentication failed for u[0m
+[0m[36mapi-1  | [0m    SqlState: 28P01[0m
