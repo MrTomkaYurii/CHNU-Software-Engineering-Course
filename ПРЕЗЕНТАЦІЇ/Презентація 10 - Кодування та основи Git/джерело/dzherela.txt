@@ -1,0 +1,42 @@
+[1] Guide to the Software Engineering Body of Knowledge (SWEBOK Guide). Version 4.0. IEEE Computer Society, 2024.
+[2] CVE-2014-1266 : National Vulnerability Database. NIST, 2014. URL: https://nvd.nist.gov/vuln/detail/CVE-2014-1266.
+[3] IEEE Std 828-2012. IEEE Standard for Configuration Management in Systems and Software Engineering. New York : IEEE, 2012.
+[4] Git : історія створення. Wikipedia. URL: https://en.wikipedia.org/wiki/Git.
+[5] Harry B. The largest Git repo on the planet. Microsoft DevBlogs, 24.05.2017. URL: https://devblogs.microsoft.com/bharry/the-largest-git-repo-on-the-planet/.
+[6] Stevens M. et al. The First Collision for Full SHA-1. CRYPTO 2017. URL: https://shattered.io.
+[7] Conventional Commits 1.0.0. URL: https://www.conventionalcommits.org/uk/v1.0.0/.
+[8] Preston-Werner T. Semantic Versioning 2.0.0. URL: https://semver.org/lang/uk/.
+[9] Fagan M. E. Design and Code Inspections to Reduce Errors in Program Development. IBM Systems Journal. 1976. Vol. 15, no. 3. P. 182–211.
+[10] Bacchelli A., Bird C. Expectations, Outcomes, and Challenges of Modern Code Review. Proceedings of ICSE. 2013. P. 712–721.
+[11] Google Engineering Practices Documentation: Small CLs. URL: https://google.github.io/eng-practices/review/developer/small-cls.html.
+[12] Freund A. Backdoor in upstream xz/liblzma leading to ssh server compromise. oss-security, 29.03.2024. URL: https://www.openwall.com/lists/oss-security/2024/03/29/4.
+[13] Driessen V. A successful Git branching model. 2010, примітка 2020. URL: https://nvie.com/posts/a-successful-git-branching-model/.
+[14] Potvin R., Levenberg J. Why Google Stores Billions of Lines of Code in a Single Repository. Communications of the ACM. 2016. Vol. 59, no. 7. P. 78–87.
+[15] Uber Enters Non-Prosecution Agreement Related to Coverup of 2016 Data Breach. U.S. Department of Justice, 2022. URL: https://www.justice.gov/usao-ndca/pr/uber-enters-non-prosecution-agreement.
+[16] Повідомлення про можливий витік адрес користувачів T-Connect (японською). Toyota Motor Corporation, 07.10.2022. URL: https://global.toyota/jp/newsroom/corporate/38095972.html.
+[17] Chacon S., Straub B. Pro Git. 2nd ed. New York : Apress, 2014. URL: https://git-scm.com/book/uk/v2.
+[18] Git Reference Manual. URL: https://git-scm.com/docs.
+[19] McConnell S. Code Complete. 2nd ed. Redmond : Microsoft Press, 2004.
+[20] Review of the December 2021 Log4j Event. Cyber Safety Review Board, 2022. URL: https://www.cisa.gov/resources-tools/groups/cyber-safety-review-board-csrb.
+[21] Myers E. W. An O(ND) Difference Algorithm and Its Variations. Algorithmica. 1986. Vol. 1. P. 251–266.
+[22] Kik, left-pad, and npm. The npm Blog, 2016. URL: https://blog.npmjs.org/post/141577284765/kik-left-pad-and-npm.
+[23] Brun Y., Holmes R., Ernst M. D., Notkin D. Early Detection of Collaboration Conflicts and Risks. IEEE Transactions on Software Engineering. 2013. Vol. 39, no. 10. P. 1358–1375.
+[24] Best Practices for Peer Code Review. SmartBear. URL: https://smartbear.com/learn/code-review/best-practices-for-peer-code-review/.
+[25] McIntosh S., Kamei Y., Adams B., Hassan A. E. The Impact of Code Review Coverage and Code Review Participation on Software Quality. Proceedings of MSR. 2014. P. 192–201.
+[26] Trunk-based Development. DORA. URL: https://dora.dev/capabilities/trunk-based-development/.
+[27] Knuth D. E. Structured Programming with go to Statements. ACM Computing Surveys. 1974. Vol. 6, no. 4. P. 261–301.
+[28] Postmortem of database outage of January 31. GitLab, 10.02.2017. URL: https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/.
+[29] Git Glossary. Git Documentation. URL: https://git-scm.com/docs/gitglossary.
+[30] gitrevisions: Specifying revisions and ranges for Git. Git Documentation. URL: https://git-scm.com/docs/gitrevisions.
+[31] git-rebase: Reapply commits on top of another base tip. Git Documentation. URL: https://git-scm.com/docs/git-rebase.
+[32] git-push: Update remote refs along with associated objects. Git Documentation. URL: https://git-scm.com/docs/git-push.
+[33] git-pull: Fetch from and integrate with another repository or a local branch. Git Documentation. URL: https://git-scm.com/docs/git-pull.
+[34] git-gc: Cleanup unnecessary files and optimize the local repository. Git Documentation. URL: https://git-scm.com/docs/git-gc.
+[35] Upcoming breaking changes (Git 3.0). Git Documentation. URL: https://git-scm.com/docs/BreakingChanges.
+[36] GitLab installation requirements. GitLab Docs. URL: https://docs.gitlab.com/install/requirements/.
+[37] McCabe T. J. A Complexity Measure. IEEE Transactions on Software Engineering. 1976. Vol. SE-2, no. 4. P. 308–320.
+[38] Amdahl G. M. Validity of the single processor approach to achieving large scale computing capabilities. AFIPS Spring Joint Computer Conference. 1967. P. 483–485.
+[39] Merkle R. C. Secrecy, Authentication, and Public Key Systems. Ph.D. thesis. Stanford University, 1979.
+[40] Rochkind M. J. The Source Code Control System. IEEE Transactions on Software Engineering. 1975. Vol. SE-1, no. 4. P. 364–370.
+[41] Tichy W. F. Design, Implementation, and Evaluation of a Revision Control System. Proceedings of ICSE. 1982. P. 58–67.
+[42] Лекція 10 курсу «Технологія створення програмних продуктів» і демонстрації d01–d13; власні досліди з Git 2.43 для цієї презентації. ЧНУ, 2026.
