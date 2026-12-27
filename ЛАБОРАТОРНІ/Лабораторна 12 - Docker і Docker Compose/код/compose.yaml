@@ -1,0 +1,38 @@
+name: shop
+
+services:
+  api:
+    build: .
+    image: ${SHOP_IMAGE:-shop-api}:${SHOP_TAG:-1.0}
+    ports:
+      - "${SHOP_PORT:-5080}:8080"      # комп'ютер : контейнер
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${SHOP_ENVIRONMENT:-Production}
+      Database__Provider: Postgres
+      Database__ConnectionString: Host=db;Database=shop;Username=shop;Password=${DB_PASSWORD:?задайте у файлі .env}
+      Jwt__Key: ${JWT_KEY:?задайте у файлі .env, щонайменше 32 символи}
+      Bank__CallbackKey: ${BANK_CALLBACK_KEY:?задайте у файлі .env}
+    depends_on:
+      db:
+        condition: service_healthy     # чекаємо готовності бази, а не лише її запуску
+    restart: unless-stopped
+
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: shop
+      POSTGRES_USER: shop
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?задайте у файлі .env}
+    volumes:
+      - db-data:/var/lib/postgresql    # з версії 18 саме ця тека, без /data наприкінці
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "shop", "-d", "shop"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 60s
+      start_interval: 1s
+    restart: unless-stopped
+
+volumes:
+  db-data:

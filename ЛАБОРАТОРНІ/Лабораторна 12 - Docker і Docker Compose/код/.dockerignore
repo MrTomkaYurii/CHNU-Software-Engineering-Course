@@ -1,0 +1,15 @@
+# У контекст збирання йде лише те, що потрібне Dockerfile
+**/bin/
+**/obj/
+**/.vs/
+.git/
+.gitignore
+tests/
+**/*.db
+**/*.db-*
+.env
+.env.*
+Dockerfile*
+compose*.yaml
+.dockerignore
+*.md
