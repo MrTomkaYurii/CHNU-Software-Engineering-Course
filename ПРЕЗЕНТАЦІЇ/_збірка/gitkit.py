@@ -63,13 +63,23 @@ def term(s, x, y, w, h, text, title=None, pt=16, minpt=11.5, diff=False, f='bg',
     for i, (raw, l) in enumerate(zip(ls, shown)):
         p = tf.paragraphs[0] if i == 0 else tf.add_paragraph(); hot = raw.startswith('!')
         parts = []; k = l.find('  # ') if not diff else -1; a, b = (l, '') if k < 0 else (l[:k], l[k:])
-        if diff: col, bold = ('green', True) if l.startswith('+') and not l.startswith('+++') else ('orange', True) if l.startswith('-') and not l.startswith('---') else ('blue', True) if l.startswith('@@') else ('gray', False) if re.match(r'(diff|index|---|\+\+\+)', l) else ('ink', False)
+        if diff: col, bold = ('green', True) if l.startswith('+') and not l.startswith('+++') else ('orange', True) if l.startswith('-') and not l.startswith('---') else ('blue', True) if l.startswith('@@') else ('navy', True) if l.startswith('$ ') else ('gray', False) if re.match(r'(diff|index|---|\+\+\+)', l) else ('ink', False)
         else: col, bold = ('orange', True) if hot else ('navy', True) if a.startswith('$ ') else ('gray', False) if a.startswith('# ') else ('ink', False)
         for t, c, bb in ((a, col, bold), (b, 'gray', False)):
             if not t and (b or a): continue
             q = p.add_run(); q.text = t or ' '; q.font.size = Pt(pt); q.font.bold = bb or None; q.font.name = 'Courier New'; deckkit._color(q.font.color, c)
         p.alignment = PP_ALIGN.LEFT; p.space_after = p.space_before = Pt(0)
     return pt
+
+def mw(t, pt, bold=False):
+    """Ширина рядка з `кодом`: моноширинні частини виміряно окремо."""
+    return max(sum(tw(q, pt, bold or st == 'b', st == 'c') for q, st in deckkit.runs(l)) for l in t.split('\n'))
+def mlab(s, cx, cy, t, pt=15, color='navy', bold=True, f='white'):
+    """Підпис поверх лінії, у якому може бути `код`: ширина рахується за справжнім шрифтом."""
+    ls = t.split('\n'); w = mw(t, pt, bold) + .16; h = len(ls) * lh(pt) + .04
+    b = s.box(cx - w / 2, cy - h / 2, w, h, '', f=f, ln=None, shape='rect'); tf = deckkit._frame(b, anchor='m', wrap=False)
+    for i, q in enumerate(ls): deckkit._par(tf.paragraphs[0] if i == 0 else tf.add_paragraph(), q, pt, color, bold, 'c')
+    return b
 
 def four(s, task, cmd, graph, undo, x=X0, y=5.55, w=W, h=1.22, pt=16):
     """Смуга «Завдання, Команда, Граф, Скасувати»: так подано кожну важливу команду."""
@@ -97,6 +107,6 @@ def track(s, x, y, w, name, c='blue', pt=15, lab=1.35):
 
 def dot(s, x, y, c='blue', r=.1, f=None): return s.box(x - r, y - r, 2 * r, 2 * r, '', f=f or c + 'L', ln=c, lw=1.75, shape='oval')
 
-for _n, _f in dict(git=git, ref=ref, term=term, four=four, gobj=gobj, area=area, track=track, dot=dot).items():
+for _n, _f in dict(mlab=mlab, git=git, ref=ref, term=term, four=four, gobj=gobj, area=area, track=track, dot=dot).items():
     assert not hasattr(Slide, _n), _n   # нічого наявного не перекриваємо
     setattr(Slide, _n, _f)
