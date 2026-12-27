@@ -2,9 +2,7 @@
 """python build.py [--figs] [--check]   збирає Word, PDF і заготовку звіту лабораторної 2.
 
 --figs    перемалювати схеми (figs/figs.py)      --check   ще й сторінки у PNG (тека _перегляд, у сховище не йде)
-Оформлення спільне з лекціями: ЛЕКЦІЇ/_збірка/docgen.py. PDF робить LibreOffice (soffice).
-Щоб вставити справжній знімок, замініть рисунки/znimokN.png і приберіть «Місце для знімка:» з підпису.
-Після заміни не запускайте --figs або приберіть відповідний рядок shot(...) у figs.py."""
+Оформлення спільне з лекціями: ЛЕКЦІЇ/_збірка/docgen.py. PDF робить LibreOffice (soffice)."""
 import sys, os, glob, re, shutil, subprocess, tempfile
 sys.dont_write_bytecode = True
 D = os.path.dirname(os.path.realpath(__file__)); LAB = os.path.dirname(D); ROOT = os.path.dirname(os.path.dirname(LAB))

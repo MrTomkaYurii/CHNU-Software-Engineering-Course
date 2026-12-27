@@ -86,7 +86,7 @@ for i, (n, t, c, k) in enumerate(B):
     X = .2 + i * 3.38; f.box(X, 2.4, 2.9, 2.7, '', c); f.text(X + 1.45, 4.7, n, 10.5, True); f.text(X + 1.45, 3.55, t, 9.5)
     f.a.add_patch(Circle((X + 1.45, 1.95), .3, fc='white', ec=NAVY, lw=1.2, zorder=4)); f.text(X + 1.45, 1.95, k, 10, True, NAVY)
     if i < 4: f.arrow((X + 2.9, 3.75), (X + 3.38, 3.75), INK, 1.4, ms=9)
-f.text(8.5, .85, '5 кроків за один запуск. 150 кроків на місяць: 150 / 5 = 30 запусків, на які вистачить безкоштовного плану.', 10, bold=True, wrap=16.4); f.text(8.5, .3, 'Запуск, у якому жодної дії не виконано, кроків не витрачає.', 9.5, color=GR); f.save('avtomat')
+f.text(8.5, .85, '5 кроків за один запуск. За довідкою план Free дає 150 кроків на місяць: 150 / 5 = 30 запусків.', 10, bold=True, wrap=16.4); f.text(8.5, .3, 'Запуск, у якому жодної дії не виконано, кроків не витрачає.', 9.5, color=GR); f.save('avtomat')
 
 # 8 прогноз
 f = F(17, 7.2); a = f.f.add_axes([.085, .19, .56, .66])
@@ -118,11 +118,4 @@ for x, y, h, t, c in ((1.9, 3.2, 'Одразу', 'Кошик приймає −2
 f.save('serpri')
 
 # місця для знімків
-def shot(name, n, tool, lines):
-    f = F(16, 5.4); f.a.add_patch(Rectangle((.15, .15), 15.7, 5.1, fc='#FAFAFA', ec=OR, lw=1.8, ls='--', zorder=1)); f.text(8, 4.6, f'МІСЦЕ ДЛЯ ЗНІМКА {n}. {tool}', 12, True, OR); f.text(8, 2.3, lines, 10.5, wrap=14.2); f.save(name)
-shot('znimok1', 1, 'Jira, Work types → Bug', 'Список Context fields типу Bug після кроку 1.\nВидно: поля «Серйозність» і Priority у лівій частині, кнопка Save changes.')
-shot('znimok2', 2, 'Jira, Configure columns', 'Стовпець Done містить два стани: Done і «Відхилено».\nВидно: порожнього п\'ятого стовпця немає, кнопка Publish активна.')
-shot('znimok3', 3, 'Jira, редактор процесу Bug', 'Заповнене вікно правила Restrict to when a work item has been through a specific status.\nВидно: перехід Any status → Done, стан In Review і два ввімкнені прапорці.')
-shot('znimok4', 4, 'Jira, вкладка Timeline', 'Епіки з датами початку й завершення.\nВидно: лінію залежності між SZ-8 і SZ-10, смугу спринту вгорі.')
-shot('znimok5', 5, 'Jira, Automation → Audit log', 'Журнал після перевірки правила.\nВидно: запис про успішний запуск і картку, яку правило перевело в In Review.')
 for b in BAD: print('!', b)
