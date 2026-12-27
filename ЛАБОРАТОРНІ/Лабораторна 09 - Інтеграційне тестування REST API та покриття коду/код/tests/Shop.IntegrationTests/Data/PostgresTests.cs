@@ -21,7 +21,7 @@ public sealed class PostgresFixture : IAsyncLifetime
     {
         try
         {
-            container = new PostgreSqlBuilder("postgres:17-alpine").Build();
+            container = new PostgreSqlBuilder("postgres:18-alpine").Build();
             await container.StartAsync();
         }
         catch (Exception e) when (Environment.GetEnvironmentVariable("CI") is null)
