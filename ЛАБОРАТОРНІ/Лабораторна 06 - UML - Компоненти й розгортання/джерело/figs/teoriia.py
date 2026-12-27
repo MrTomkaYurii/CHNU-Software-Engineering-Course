@@ -86,8 +86,8 @@ def pohana():
 
 def kino():
     f = F(17, 6.9); E = 'executionEnvironment'
-    t = node(f, .1, 3.0, 2.5, 2.3, 'Телефон', 'device', size=9.8); b = node(f, 4.1, 3.0, 3.25, 2.3, 'Балансувальник', E, 'b', ss=8.0, size=9.6); a = node(f, 8.85, 3.0, 3.25, 2.3, 'cinema-api', E, 'b', ss=8.0, size=9.8); d = node(f, 13.5, 3.0, 3.2, 2.3, 'cinema-db', E, 'b', ss=7.9, size=9.8); p = node(f, 8.6, .2, 3.8, 1.3, 'Платіжна служба', 'device', 'o', size=9.8)
-    art(f, .25, 3.15, 2.2, .95, 'сторінки', size=9); art(f, 9.05, 3.15, 2.85, .95, 'cinema:2.1', size=9); art(f, 13.7, 3.15, 2.8, .95, 'схема cinema', size=9)
+    t = node(f, .1, 3.0, 2.5, 2.3, 'Телефон', 'device', size=9.8); b = node(f, 4.1, 3.0, 3.25, 2.3, 'Балансувальник', E, 'b', ss=8.0, size=9.6); a = node(f, 8.85, 3.0, 3.25, 2.3, 'cinema-api', E, 'b', ss=8.0, size=9.8); d = node(f, 13.4, 3.0, 3.2, 2.3, 'cinema-db', E, 'b', ss=7.9, size=9.8); p = node(f, 8.6, .2, 3.8, 1.3, 'Платіжна служба', 'device', 'o', size=9.8)
+    art(f, .25, 3.15, 2.2, .95, 'сторінки', size=9); art(f, 9.05, 3.15, 2.85, .95, 'cinema:2.1', size=9); art(f, 13.6, 3.15, 2.8, .95, 'схема cinema', size=9)
     for x, y, u, v in ((t, b, '«HTTPS»', '443'), (b, a, '«HTTP»', '8080'), (a, d, 'TCP', '5432')): wire(f, (x.X + .28, 4.3), y.l(4.3)); m = (x.X + .28 + y.x) / 2; f.text(m, 4.56, u, 8.2); f.text(m, 4.02, v, 9)
     wire(f, (10.4, 3.0), (10.4, 1.78)); f.text(10.55, 2.3, '«HTTPS» 443', 9, ha='left'); f.text(3.05, 5.0, '*', 11); f.text(8.5, 5.0, '2', 10, True)
     for x, v in ((5.7, '99,9 %'), (10.45, '99,5 % кожна'), (15.1, '99,8 %')): f.text(x, 6.2, v, 10.5, True, OR)

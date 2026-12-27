@@ -73,7 +73,7 @@ def rozh2():
     f.save('rozh2')
 
 def rozh3():
-    f = F(17, 9.0); X = (.1, 3.95, 8.75, 13.4); W = (2.3, 3.3, 3.3, 3.3); E = 'executionEnvironment'
+    f = F(17, 9.0); X = (.1, 3.95, 8.75, 13.3); W = (2.3, 3.3, 3.3, 3.3); E = 'executionEnvironment'
     t = node(f, X[0], 3.4, W[0], 2.6, 'Телефон, каса', 'device', size=8.4); art(f, .2, 3.6, 2.1, .95, 'сторінки', size=9)
     b = node(f, X[1], 3.4, W[1], 2.6, 'Балансувальник', E, 'b', size=9.6, ss=8.1); a = node(f, X[2], 3.4, W[2], 2.6, 'api', E, 'b', ss=8.1); art(f, X[2] + .25, 3.6, 2.8, .95, 'shop-api:1.0', size=9)
     q = node(f, X[3], 3.4, W[3], 2.6, 'db', E, 'b', ss=8.1); art(f, X[3] + .25, 3.6, 2.8, .95, 'схема shop', size=9)
