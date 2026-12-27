@@ -29,12 +29,13 @@ public class GetOrderHandlerTests
     }
 
     [Theory]
-    [InlineData("Z-0001", "+380509999999")]                        // чужий телефон
-    [InlineData("Z-0001", null)]                                   // без телефону
-    [InlineData("Z-9999", "+380501234567")]                        // немає замовлення
+    [InlineData("Z-0001", "+380509999999")]        // чужий телефон
+    [InlineData("Z-0001", null)]                   // без телефону
+    [InlineData("Z-9999", "+380501234567")]        // немає замовлення
     public async Task Handle_ForeignOrMissing_LooksTheSame(string number, string? phone)
     {
-        var act = () => sut.Handle(new GetOrderQuery(number, phone), CancellationToken.None);
+        var act = () => sut.Handle(
+            new GetOrderQuery(number, phone), CancellationToken.None);
 
         await act.Should().ThrowAsync<NotFoundException>();
     }

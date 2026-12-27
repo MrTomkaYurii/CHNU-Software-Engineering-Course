@@ -6,7 +6,8 @@ namespace Shop.Application.Tests;
 public class PlaceOrderValidatorTests
 {
     private static readonly PlaceOrderCommand Valid =
-        new(1, "Олена", "+380501234567", "olena@example.com", [new CartLine("TEA-01", 1)]);
+        new(1, "Олена", "+380501234567", "olena@example.com",
+            [new CartLine("TEA-01", 1)]);
 
     private readonly PlaceOrderValidator sut = new();
 

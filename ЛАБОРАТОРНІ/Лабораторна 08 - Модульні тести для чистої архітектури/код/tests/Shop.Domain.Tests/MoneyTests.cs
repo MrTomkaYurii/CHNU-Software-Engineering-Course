@@ -1,3 +1,4 @@
+using System.Globalization;
 using Shop.Domain.Common;
 
 namespace Shop.Domain.Tests;
@@ -20,7 +21,7 @@ public class MoneyTests
     [InlineData("1.50")]
     public void Constructor_UpToTwoDecimals_KeepsAmount(string text)
     {
-        var amount = decimal.Parse(text, System.Globalization.CultureInfo.InvariantCulture);
+        var amount = decimal.Parse(text, CultureInfo.InvariantCulture);
 
         new Money(amount).Amount.Should().Be(amount);
     }

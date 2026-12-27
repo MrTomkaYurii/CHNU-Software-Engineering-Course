@@ -52,7 +52,8 @@ public sealed class PlaceOrderHandler(
             items.Add(new OrderItem(product.Sku, product.Name, product.Price, line.Quantity));
         }
 
-        var recipient = new Recipient(command.Name, PhoneNumber.Parse(command.Phone), command.Email);
+        var recipient = new Recipient(
+            command.Name, PhoneNumber.Parse(command.Phone), command.Email);
         var number = await orders.NextNumberAsync(ct);
         var order = Order.Place(number, command.StoreId, recipient, items, clock.GetUtcNow());
 

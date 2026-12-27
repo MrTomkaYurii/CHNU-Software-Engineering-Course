@@ -10,7 +10,8 @@ public class StockItemTests
     [InlineData(1, Availability.Low)]
     [InlineData(2, Availability.Low)]
     [InlineData(3, Availability.Available)]
-    public void AvailabilityOf_EachBorder_FollowsRequirement(int left, Availability expected) =>
+    public void AvailabilityOf_EachBorder_FollowsRequirement(
+        int left, Availability expected) =>
         StockItem.AvailabilityOf(left).Should().Be(expected);              // ФВ-1.1
 
     [Fact]

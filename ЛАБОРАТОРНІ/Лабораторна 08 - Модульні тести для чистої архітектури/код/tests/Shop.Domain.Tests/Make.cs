@@ -3,7 +3,7 @@ using Shop.Domain.Orders;
 
 namespace Shop.Tests;
 
-/// <summary>Готові об'єкти для тестів. Тест називає лише те, що для нього важливе.</summary>
+/// <summary>Готові об'єкти: тест називає лише те, що для нього важливе.</summary>
 public static class Make
 {
     public static readonly DateTimeOffset Noon =
@@ -26,7 +26,7 @@ public static class Make
     public static Payment Declined(string operation = "op-1") =>
         new(operation, new Money(200), Approved: false);
 
-    /// <summary>Замовлення в потрібному стані, доведене туди справжніми методами.</summary>
+    /// <summary>Замовлення, доведене до потрібного стану справжніми методами.</summary>
     public static Order InState(OrderState state)
     {
         var order = Placed();

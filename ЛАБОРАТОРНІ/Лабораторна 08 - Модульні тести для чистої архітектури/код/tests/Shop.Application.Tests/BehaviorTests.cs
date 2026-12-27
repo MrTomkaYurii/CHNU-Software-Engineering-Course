@@ -47,7 +47,8 @@ public class BehaviorTests
     [Theory]
     [InlineData(500, 0)]
     [InlineData(501, 1)]
-    public async Task SlowRequest_AroundLimit_WritesWarningOnlyAbove(int milliseconds, int warnings)
+    public async Task SlowRequest_AroundLimit_WritesWarningOnlyAbove(
+        int milliseconds, int warnings)
     {
         var clock = new FakeTimeProvider();
         var logger = new FakeLogger<SlowRequestBehavior<Ping, string>>();
@@ -55,7 +56,7 @@ public class BehaviorTests
 
         await sut.Handle(new Ping("hi"), _ =>
         {
-            clock.Advance(TimeSpan.FromMilliseconds(milliseconds));    // «робота» обробника
+            clock.Advance(TimeSpan.FromMilliseconds(milliseconds));  // «робота» обробника
             return Task.FromResult("pong");
         }, CancellationToken.None);
 

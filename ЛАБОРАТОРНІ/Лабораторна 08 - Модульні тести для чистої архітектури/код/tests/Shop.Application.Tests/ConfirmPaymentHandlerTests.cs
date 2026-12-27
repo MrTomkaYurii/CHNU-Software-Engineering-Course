@@ -22,7 +22,7 @@ public class ConfirmPaymentHandlerTests
     {
         codeSource.Setup(c => c.NewCode()).Returns(new PickupCode("0427"));
         sut = new ConfirmPaymentHandler(orders.Object,
-            new PickupCodes(codeSource.Object, orders.Object),     // справжній клас, не дублер
+            new PickupCodes(codeSource.Object, orders.Object), // справжній, не дублер
             unitOfWork.Object, bank.Object, notifier.Object, clock);
     }
 
@@ -36,8 +36,10 @@ public class ConfirmPaymentHandlerTests
         outcome.Should().Be(PaymentOutcome.Accepted);
         order.PickupCode.Should().Be(new PickupCode("0427"));
         notifier.Verify(n => n.SendAsync(order.Recipient,
-            It.Is<string>(text => text.Contains("0427")), It.IsAny<CancellationToken>()), Times.Once);
-        unitOfWork.Verify(u => u.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
+            It.Is<string>(text => text.Contains("0427")),
+            It.IsAny<CancellationToken>()), Times.Once);
+        unitOfWork.Verify(
+            u => u.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
     }
 
     [Fact]
@@ -48,15 +50,15 @@ public class ConfirmPaymentHandlerTests
         var outcome = await sut.Handle(Paid(), CancellationToken.None);
 
         outcome.Should().Be(PaymentOutcome.RefundNeeded);
-        bank.Verify(b => b.RefundAsync("op-1", new Money(200), It.IsAny<CancellationToken>()),
-            Times.Once);
+        bank.Verify(b => b.RefundAsync(
+            "op-1", new Money(200), It.IsAny<CancellationToken>()), Times.Once);
         order.PickupCode.Should().BeNull();
     }
 
     [Fact]
     public async Task Handle_BankRepeatsMessage_DoesNothingTwice()
     {
-        Stored(Make.InState(OrderState.Paid));                     // op-1 уже зараховано
+        Stored(Make.InState(OrderState.Paid));  // op-1 уже зараховано
 
         var outcome = await sut.Handle(Paid(), CancellationToken.None);
 
@@ -67,8 +69,8 @@ public class ConfirmPaymentHandlerTests
     }
 
     [Theory]
-    [InlineData(29, 1)]                                            // резерв ще діє: лист є
-    [InlineData(30, 0)]                                            // строк минув: листа немає
+    [InlineData(29, 1)]        // резерв ще діє: лист є
+    [InlineData(30, 0)]        // строк минув: листа немає
     public async Task Handle_Declined_WritesOnlyWhileReserved(int minutes, int letters)
     {
         Stored(Make.Placed());
@@ -104,7 +106,8 @@ public class ConfirmPaymentHandlerTests
         await act.Should().ThrowAsync<NotFoundException>();
     }
 
-    private static ConfirmPaymentCommand Paid() => new("Z-0001", "op-1", 200, Approved: true);
+    private static ConfirmPaymentCommand Paid() =>
+        new("Z-0001", "op-1", 200, Approved: true);
 
     private Order Stored(Order order)
     {

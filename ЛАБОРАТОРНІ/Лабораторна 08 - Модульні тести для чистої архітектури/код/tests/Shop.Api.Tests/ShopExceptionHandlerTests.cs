@@ -25,7 +25,8 @@ public class ShopExceptionHandlerTests
     [Fact]
     public void ToProblem_Validation_ListsFields()
     {
-        var exception = new ValidationException([new ValidationFailure("Name", "порожнє")]);
+        var exception = new ValidationException(
+            [new ValidationFailure("Name", "порожнє")]);
 
         var problem = ShopExceptionHandler.ToProblem(exception);
 

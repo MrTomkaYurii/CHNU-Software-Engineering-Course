@@ -10,32 +10,40 @@ namespace Shop.ArchitectureTests;
 public class LayerTests
 {
     private static readonly Assembly Domain = typeof(Order).Assembly;
-    private static readonly Assembly Application = typeof(Shop.Application.DependencyInjection).Assembly;
-    private static readonly Assembly Infrastructure = typeof(Shop.Infrastructure.DependencyInjection).Assembly;
-    private static readonly Assembly Api = typeof(Shop.Api.Controllers.OrdersController).Assembly;
+    private static readonly Assembly Application =
+        typeof(Shop.Application.DependencyInjection).Assembly;
+    private static readonly Assembly Infrastructure =
+        typeof(Shop.Infrastructure.DependencyInjection).Assembly;
+    private static readonly Assembly Api =
+        typeof(Shop.Api.Controllers.OrdersController).Assembly;
 
     [Fact]
     public void Domain_DependsOnNothingButDotNet() =>
         Domain.GetReferencedAssemblies().Select(a => a.Name)
-            .Should().OnlyContain(name => name!.StartsWith("System") || name == "netstandard");
+            .Where(name => name != "netstandard")      // його додає сам Coverlet
+            .Should().OnlyContain(name => name!.StartsWith("System"));
 
     [Fact]
     public void Application_DoesNotKnowOuterLayers() =>
         Check(Types.InAssembly(Application).ShouldNot().HaveDependencyOnAny(
-            "Shop.Infrastructure", "Shop.Api", "Microsoft.EntityFrameworkCore", "Microsoft.AspNetCore"));
+            "Shop.Infrastructure", "Shop.Api",
+            "Microsoft.EntityFrameworkCore", "Microsoft.AspNetCore"));
 
     [Fact]
     public void Infrastructure_DoesNotKnowApi() =>
-        Check(Types.InAssembly(Infrastructure).ShouldNot().HaveDependencyOnAny("Shop.Api"));
+        Check(Types.InAssembly(Infrastructure)
+            .ShouldNot().HaveDependencyOnAny("Shop.Api"));
 
     [Fact]
     public void Controllers_DoNotTouchDatabase() =>
         Check(Types.InAssembly(Api).That().Inherit(typeof(ControllerBase))
-            .ShouldNot().HaveDependencyOnAny("Shop.Infrastructure.Persistence", "Microsoft.EntityFrameworkCore"));
+            .ShouldNot().HaveDependencyOnAny(
+                "Shop.Infrastructure.Persistence", "Microsoft.EntityFrameworkCore"));
 
     [Fact]
     public void Handlers_AreSealedAndNamedByConvention() =>
-        Check(Types.InAssembly(Application).That().ImplementInterface(typeof(IRequestHandler<,>))
+        Check(Types.InAssembly(Application)
+            .That().ImplementInterface(typeof(IRequestHandler<,>))
             .Or().ImplementInterface(typeof(IRequestHandler<>))
             .Should().BeSealed().And().HaveNameEndingWith("Handler"));
 

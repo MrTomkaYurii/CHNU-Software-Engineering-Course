@@ -19,7 +19,8 @@ public class CancelExpiredOrdersHandlerTests
 
     public CancelExpiredOrdersHandlerTests()
     {
-        orders.Setup(o => o.ExpiredAsync(It.IsAny<DateTimeOffset>(), It.IsAny<CancellationToken>()))
+        orders.Setup(o => o.ExpiredAsync(
+                It.IsAny<DateTimeOffset>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(["Z-0001"]);
         orders.Setup(o => o.FindAsync("Z-0001", It.IsAny<CancellationToken>()))
             .ReturnsAsync(order);
@@ -30,13 +31,15 @@ public class CancelExpiredOrdersHandlerTests
     [Fact]
     public async Task Handle_ThirtyMinutesPassed_CancelsAndReleasesStock()
     {
-        clock.Advance(TimeSpan.FromMinutes(30));                   // не чекаємо пів години
+        clock.Advance(TimeSpan.FromMinutes(30));  // не чекаємо пів години
 
-        var count = await sut.Handle(new CancelExpiredOrdersCommand(), CancellationToken.None);
+        var count = await sut.Handle(
+            new CancelExpiredOrdersCommand(), CancellationToken.None);
 
         count.Should().Be(1);
         order.State.Should().Be(OrderState.Cancelled);
-        stock.Verify(s => s.ReleaseAsync("Z-0001", It.IsAny<CancellationToken>()), Times.Once);
+        stock.Verify(
+            s => s.ReleaseAsync("Z-0001", It.IsAny<CancellationToken>()), Times.Once);
     }
 
     [Fact]
@@ -45,7 +48,8 @@ public class CancelExpiredOrdersHandlerTests
         order.RegisterPayment(Make.Approved());
         clock.Advance(TimeSpan.FromMinutes(30));
 
-        var count = await sut.Handle(new CancelExpiredOrdersCommand(), CancellationToken.None);
+        var count = await sut.Handle(
+            new CancelExpiredOrdersCommand(), CancellationToken.None);
 
         count.Should().Be(0);
         stock.VerifyNoOtherCalls();
@@ -58,7 +62,8 @@ public class CancelExpiredOrdersHandlerTests
         unitOfWork.Setup(u => u.SaveChangesAsync(It.IsAny<CancellationToken>()))
             .ThrowsAsync(new ConcurrencyException());
 
-        var count = await sut.Handle(new CancelExpiredOrdersCommand(), CancellationToken.None);
+        var count = await sut.Handle(
+            new CancelExpiredOrdersCommand(), CancellationToken.None);
 
         count.Should().Be(0);
         notifier.VerifyNoOtherCalls();

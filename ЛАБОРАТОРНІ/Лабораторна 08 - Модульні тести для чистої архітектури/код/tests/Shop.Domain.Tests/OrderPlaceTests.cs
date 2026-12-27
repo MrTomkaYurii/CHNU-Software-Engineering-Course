@@ -10,7 +10,8 @@ public class OrderPlaceTests
     public void Place_ValidItems_CreatesPlacedOrderWithReserve()
     {
         // Arrange
-        OrderItem[] items = [Make.Item("TEA-01", 120.50m, 2), Make.Item("HON-01", 245.90m, 1)];
+        OrderItem[] items =
+            [Make.Item("TEA-01", 120.50m, 2), Make.Item("HON-01", 245.90m, 1)];
 
         // Act
         var order = Make.Placed(items);
@@ -28,7 +29,8 @@ public class OrderPlaceTests
     [InlineData(51, false)]
     public void Place_ItemCountAroundLimit_FollowsRule(int count, bool allowed)
     {
-        var items = Enumerable.Range(1, count).Select(i => Make.Item($"SKU-{i}")).ToArray();
+        var items = Enumerable.Range(1, count)
+            .Select(i => Make.Item($"SKU-{i}")).ToArray();
 
         var act = () => Make.Placed(items);
 

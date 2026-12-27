@@ -27,7 +27,8 @@ public class PlaceOrderHandlerTests
         orders.Setup(o => o.NextNumberAsync(It.IsAny<CancellationToken>()))
             .ReturnsAsync("Z-0007");
         StockAnswers();
-        bank.Setup(b => b.StartAsync("Z-0007", new Money(241), It.IsAny<CancellationToken>()))
+        bank.Setup(b => b.StartAsync(
+                "Z-0007", new Money(241), It.IsAny<CancellationToken>()))
             .ReturnsAsync("/bank");
 
         sut = new PlaceOrderHandler(products.Object, orders.Object, stock.Object,
@@ -49,7 +50,8 @@ public class PlaceOrderHandlerTests
             new PlaceOrderResult("Z-0007", "/bank", []));
         saved!.Total().Should().Be(new Money(241.00m));
         saved.ReservedUntil.Should().Be(Make.Noon.AddMinutes(30));
-        unitOfWork.Verify(u => u.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
+        unitOfWork.Verify(
+            u => u.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
     }
 
     [Fact]
@@ -62,7 +64,8 @@ public class PlaceOrderHandlerTests
         result.OrderNumber.Should().BeNull();
         result.Shortages.Should().Equal(new Shortage("TEA-01", 1));
         orders.Verify(o => o.Add(It.IsAny<Order>()), Times.Never);
-        unitOfWork.Verify(u => u.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Never);
+        unitOfWork.Verify(
+            u => u.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Never);
         bank.VerifyNoOtherCalls();
     }
 
@@ -77,7 +80,8 @@ public class PlaceOrderHandlerTests
 
         result.OrderNumber.Should().Be("Z-0007");
         result.PaymentPage.Should().BeNull();
-        unitOfWork.Verify(u => u.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
+        unitOfWork.Verify(
+            u => u.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
     }
 
     [Fact]

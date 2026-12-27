@@ -11,15 +11,17 @@ public class OrdersControllerTests
 {
     private readonly Mock<ISender> sender = new();
     private readonly OrdersController sut;
+    private readonly PlaceOrderCommand command =
+        new(1, "Олена", "+380501234567", "olena@example.com", []);
 
     public OrdersControllerTests() => sut = new OrdersController(sender.Object);
 
     [Fact]
     public async Task Place_OrderCreated_Returns201WithAddress()
     {
-        var command = new PlaceOrderCommand(1, "Олена", "+380501234567", "o@example.com", []);
         var answer = new PlaceOrderResult("Z-0001", "/bank", []);
-        sender.Setup(s => s.Send(command, It.IsAny<CancellationToken>())).ReturnsAsync(answer);
+        sender.Setup(s => s.Send(command, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(answer);
 
         var result = await sut.Place(command, CancellationToken.None);
 
@@ -32,9 +34,9 @@ public class OrdersControllerTests
     [Fact]
     public async Task Place_Shortage_Returns409WithList()
     {
-        var command = new PlaceOrderCommand(1, "Олена", "+380501234567", "o@example.com", []);
         var answer = new PlaceOrderResult(null, null, [new Shortage("TEA-01", 1)]);
-        sender.Setup(s => s.Send(command, It.IsAny<CancellationToken>())).ReturnsAsync(answer);
+        sender.Setup(s => s.Send(command, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(answer);
 
         var result = await sut.Place(command, CancellationToken.None);
 
