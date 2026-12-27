@@ -1,0 +1,13 @@
+start; echo "int Total = 0;" > Order.cs; mkdir docs; echo "Shop" > docs/readme.md
+git init -q; save "feat: add order"
+say "Один коміт. Простежимо його до вмісту файлу."
+r "git log --oneline"
+r "git cat-file -t HEAD"
+r "git cat-file -p HEAD"
+say "Коміт показує на дерево, дерево на файли та вкладені дерева."
+r "git cat-file -p 'HEAD^{tree}'"
+r "git cat-file -p HEAD:Order.cs"
+say "Однаковий вміст дає той самий об'єкт, хоч би як звався файл."
+cp Order.cs Copy.cs; save "chore: copy file"
+r "git ls-tree HEAD"
+r "git count-objects"

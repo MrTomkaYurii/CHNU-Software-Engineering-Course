@@ -1,0 +1,8 @@
+start; git init -q; echo "key=SECRET-12345" > config.txt; save "feat: add config"
+rm config.txt; save "fix: remove secret"
+say "Файл видалено, у каталозі порожньо."
+r "ls"; r "git status --short"
+say "А в історії ключ лишився назавжди."
+r "git log --oneline -S SECRET-12345"
+r "git show HEAD~1:config.txt"
+say "Єдиний надійний захід: відкликати ключ. Чистка історії потрібна, але друга."

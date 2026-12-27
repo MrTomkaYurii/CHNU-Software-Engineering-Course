@@ -1,0 +1,7 @@
+start; git init -q; echo "знижка 5" > d.txt; save "feat: add discount"; echo "знижка 50" > d.txt; save "feat: change discount"; echo "звіт" > r.txt; save "feat: add report"
+say "Помилковий коміт уже опубліковано. Скасовуємо новим комітом."
+r "git log --oneline"
+tick; r "git revert --no-edit HEAD~1 | head -1"
+r "git log --oneline"
+r "cat d.txt"
+say "Історія виросла, старі хеші не змінилися: колеги отримають звичайний коміт."
