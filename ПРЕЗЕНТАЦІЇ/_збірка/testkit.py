@@ -4,9 +4,25 @@
 Окремий файл, щоб не змінювати deckkit.py, archkit.py та gitkit.py: під час імпорту методи додаються до класу Slide.
 У розділі презентації пишуть `from testkit import *`; усе з попередніх файлів теж доступне.
 """
-import math
+import copy, math, re
 import deckkit
 from gitkit import *
+
+_par0 = deckkit._par
+def _par(p, s, *a, **k):
+    """Той самий абзац, але `e^(−λt)` у звичайному тексті стає справжнім верхнім індексом."""
+    _par0(p, s, *a, **k)
+    if '^(' not in s: return
+    for r in list(p.runs):
+        if '^(' not in r.text or r.font.name == 'Courier New': continue
+        el = r._r
+        for i, q in enumerate(re.split(r'\^\(([^()]*(?:\([^()]*\))?[^()]*)\)', r.text)):
+            if not q: continue
+            n = copy.deepcopy(r._r); n.find(qn('a:t')).text = q
+            if i % 2: n.find(qn('a:rPr')).set('baseline', '30000')
+            el.addnext(n); el = n
+        r._r.getparent().remove(r._r)
+deckkit._par = _par
 
 def curve(s, px, py, f, a, b, color='blue', w=2.5, n=80, dash=None):
     """Крива y = f(x) на осях, які повернув s.axes(…)."""

@@ -40,3 +40,5 @@
 [40] Nielsen J. Why You Only Need to Test with 5 Users. Nielsen Norman Group, 18.03.2000; WCAG 2.2. W3C Recommendation, 05.10.2023.
 [41] ISO/IEC 20246:2017. Software and systems engineering. Work product reviews. Geneva : ISO, 2017.
 [42] Приклади до лекції 11: десять демонстрацій C# і «Система замовлень» (вимоги з лекції 5). Сховище курсу, гілка lecture/11-quality-testing.
+[43] CMMI Model V3.0. ISACA, 2023; ISO/IEC 33020:2019. Process measurement framework. Geneva : ISO, 2019; TMMi Framework. TMMi Foundation.
+[44] Shewhart W. A. Economic Control of Quality of Manufactured Product. New York : Van Nostrand, 1931.
