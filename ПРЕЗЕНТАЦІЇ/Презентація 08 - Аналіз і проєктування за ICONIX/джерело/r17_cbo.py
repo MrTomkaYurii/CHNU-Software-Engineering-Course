@@ -41,7 +41,7 @@ def build(d):
     s.text(5.1, Y0, 3.1, .35, "Допоміжні: 4", 17, 'gray', True, 'c')
     for i, n in enumerate(("PickupCodes", "PlaceResult")): x = 4.75 + i * 1.95; s.line(x + .92, 2.4, x + .92, 3.65, 'gray', 1.25, None); s.box(x, 1.95, 1.85, .45, n, 15.5, 'grayL', 'gray', 'navy')
     for i, n in enumerate(("CartLine", "Shortage")): x = 4.75 + i * 1.95; s.line(x + .92, 4.5, x + .92, 5.2, 'gray', 1.25, None); s.box(x, 5.2, 1.85, .45, n, 15.5, 'grayL', 'gray', 'navy')
-    s.cols([C('sum', "CBO = 15, і це не хвороба", "Жодного зв'язку з базою, мережею чи **конкретним** банком.")], [C('q', '', "Котрий із п'ятнадцяти зв'язків прибрали б ви? Що б це коштувало?")], y=5.85, h=.95, maxpt=16, ws=[1, 1.15])
+    s.cols([C('sum', "CBO = 15, і це не хвороба", "Жодного зв'язку з базою чи **конкретним банком**.")], [C('q', '', "Котрий із п'ятнадцяти зв'язків прибрали б ви? Що б це коштувало?")], y=5.85, h=.95, maxpt=16, ws=[1, 1.15])
 
     s = d.slide("Спершу роль, потім число",
         """Правило читання CBO. Спершу назвіть роль класу, а потім дивіться на число.
@@ -53,7 +53,7 @@ def build(d):
     px, py = s.axes(1.35, 1.75, 6.6, 4.25, (0, 18, 3), (0, 40, 10), "CBO: скількох знає", "WMC-CC: скільки вміє", pt=14)
     s.box(px(9), py(40), px(18) - px(9), py(20) - py(40), "**привід для розмови**", 15, 'orangeL', None, 'orange', shape='rect', anchor='t', align='r')
     s.text(px(.2), py(40) + .04, 2.8, .3, "сутність: уміє багато", 14.5, 'green'); s.text(px(11), py(0) - .35, 2.5, .3, "координатор", 14.5, 'blue', align='r')
-    for n, x, y, c, dx, dy in (("Order", 5, 19, 'green', -.95, -.42), ("OrderService", 15, 19, 'blue', -.75, .16), ("OrdersController", 7, 9, 'blue', .15, -.14), ("PickupCodes", 2, 3, 'gray', .15, -.38), ("OrderItem", 0, 1, 'gray', .15, -.2), ("OrderManager", 3, 36, 'orange', .15, -.12)): s.box(px(x) - .1, py(y) - .1, .2, .2, '', f=c, ln=None, shape='oval'); s.text(px(x) + dx, py(y) + dy, 1.9, .3, n, 14.5, c, True)
+    for n, x, y, c, dx, dy in (("Order", 5, 19, 'green', -.95, -.42), ("OrderService", 15, 19, 'blue', -.75, .16), ("OrdersController", 7, 9, 'blue', .15, -.14), ("PickupCodes", 2, 3, 'gray', .15, -.38), ("OrderItem", 0, 1, 'gray', .15, -.14), ("OrderManager", 3, 36, 'orange', .15, -.12)): s.box(px(x) - .1, py(y) - .1, .2, .2, '', f=c, ln=None, shape='oval'); s.text(px(x) + dx, py(y) + dy, 1.9, .3, n, 14.5, c, True)
     s.stack(8.4, Y0, 4.38, 5.35, [C('rule', "Читання CBO", "Спершу **назвіть роль** класу, потім дивіться на число."), B("Координатор знає багатьох, мало вміє.", "Сутність уміє багато, знає мало.", "І те, і друге: **розмова**."), C('warn', "Комбайн", "`OrderManager`: CBO лише 3. Він нікого не знає, бо **все робить сам**. Одна метрика його виправдала б."), P("`OrderService` складніший, ніж личить координаторові: 7 із 19 дає `ConfirmPayment`.", 'gray')], maxpt=16.5)
 
     s = d.slide("RFC: скільки коду може відгукнутися",

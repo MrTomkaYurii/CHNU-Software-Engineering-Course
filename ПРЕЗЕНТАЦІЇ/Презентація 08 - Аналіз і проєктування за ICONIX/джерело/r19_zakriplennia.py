@@ -94,11 +94,11 @@ def build(d):
         Типова помилка в третій: порахувати виклики замість методів. Вийде дев'ять або десять.""",
         "RFC рахує методи, а не виклики", '[34]', "Дерево з відповідями; таблиця викликів")
     s.box(X0, Y0, 6.3, 5.35, '', f='white', shape='rect'); s.text(X0 + .12, 1.46, 6.0, .36, "Задача 2. DIT і NOC? Де спадкування сумнівне?", 17, 'navy', True); k = dict(pt=14, hpt=15.5, minh=.5)
-    def nd(x, y, n, a, b, w=1.35, hl=False): z = s.cls(x, y, w, n, f='orangeL' if hl else 'blueL', ln='orange' if hl else 'blue', **k); s.text(x, y + .5, w, .3, f"{a} / {b}", 14.5, 'green', True, 'c'); return z
-    A = nd(2.85, 1.95, "Shape", 1, 3); B1 = nd(.8, 3.15, "Circle", 2, 0); B2 = nd(2.85, 3.15, "Polygon", 2, 2); B3 = nd(5.0, 3.15, "Text", 2, 0, hl=True); C1 = nd(1.7, 4.35, "Triangle", 3, 0); C2 = nd(4.0, 4.35, "Rectangle", 3, 1); D1 = nd(4.0, 5.55, "Square", 4, 0, hl=True)
-    for z in (B1, B2, B3): s.urel([z.t(), (z.t()[0], 2.95), (A.x + 1.55, 2.95), (A.x + 1.55, A.y + .25), A.r()], 'gen')
-    for z in (C1, C2): s.urel([z.t(), (z.t()[0], 4.15), (B2.x + 1.55, 4.15), (B2.x + 1.55, B2.y + .25), B2.r()], 'gen')
-    s.urel([D1.t(), (D1.t()[0], 5.4), (C2.x + 1.6, 5.4), (C2.x + 1.6, C2.y + .25), C2.r()], 'gen'); s.text(.7, 5.5, 3.1, 1.2, "Зелене: DIT / NOC.\n`Square` порушує підстановку, `Text` може не бути фігурою.", 15, 'gray')
+    def nd(x, y, n, a, b, w=1.35, hl=False): z = s.cls(x, y, w, n, f='orangeL' if hl else 'blueL', ln='orange' if hl else 'blue', **k); s.text(x + w + .02, y + .1, .62, .3, f"{a} / {b}", 14.5, 'green', True, 'c'); return z
+    A = nd(2.85, 1.95, "Shape", 1, 3); B1 = nd(.8, 3.15, "Circle", 2, 0); B2 = nd(2.85, 3.15, "Polygon", 2, 2); B3 = nd(4.85, 3.15, "Text", 2, 0, hl=True); C1 = nd(1.7, 4.35, "Triangle", 3, 0); C2 = nd(4.0, 4.35, "Rectangle", 3, 1); D1 = nd(4.0, 5.55, "Square", 4, 0, hl=True)
+    for z in (B1, B2, B3): s.urel([z.t(), (z.t()[0], 2.92), (A.b()[0], 2.92), A.b()], 'gen')
+    for z in (C1, C2): s.urel([z.t(), (z.t()[0], 4.12), (B2.b()[0], 4.12), B2.b()], 'gen')
+    s.urel([D1.t(), C2.b()], 'gen'); s.text(.7, 5.5, 3.1, 1.2, "Зелене: DIT / NOC.\n`Square` порушує підстановку, `Text` може не бути фігурою.", 15, 'gray')
     s.box(7.05, Y0, 5.73, 5.35, '', f='white', shape='rect'); s.text(7.17, 1.46, 5.5, .36, "Задача 3. CBO (вихідне) і RFC класу Report?", 17, 'navy', True)
     s.table([["Метод", "Викликає"], ["`Build`", "`Order.Total`, `Order.Items`, `Store.Address`"], ["`Print`", "`Build`, `Printer.Write`"], ["`Send`", "`Build`, `Mailer.Send`, `Order.Total`"]], [1.1, 4.3], x=7.2, w=5.43, y=1.95, h=2.0, pt=15.5)
     s.stack(7.2, 4.1, 5.43, 2.6, [B("Чужі класи: Order, Store, Printer, Mailer. **CBO = 4**.", "M = 3, R = 5: `Total` один раз, `Build` уже в M. **RFC = 8**.", head="Розв'язок"), C('warn', '', "Порахували **виклики**, а не методи? Вийде більше за 8.")], maxpt=17)
