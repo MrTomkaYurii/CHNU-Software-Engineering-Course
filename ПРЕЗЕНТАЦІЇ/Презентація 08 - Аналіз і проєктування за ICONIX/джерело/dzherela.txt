@@ -1,0 +1,37 @@
+[1] Rosenberg D., Stephens M. Use Case Driven Object Modeling with UML: Theory and Practice. Berkeley : Apress, 2007.
+[2] Rosenberg D., Scott K. Use Case Driven Object Modeling with UML: A Practical Approach. Reading : Addison-Wesley, 1999.
+[3] Rosenberg D., Scott K. Applying Use Case Driven Object Modeling with UML: An Annotated e-Commerce Example. Boston : Addison-Wesley, 2001.
+[4] Rosenberg D., Stephens M., Collins-Cope M. Agile Development with ICONIX Process: People, Process, and Pragmatism. Berkeley : Apress, 2005.
+[5] Rosenberg D. 20 Terabytes a Night : e-book. Sparx Systems. URL: https://sparxsystems.com/downloads/ebooks/terabytes_night.pdf.
+[6] Jacobson I. et al. Object-Oriented Software Engineering: A Use Case Driven Approach. Wokingham : Addison-Wesley, 1992.
+[7] Larman C. Applying UML and Patterns. 3rd ed. Upper Saddle River : Prentice Hall, 2004. 736 p.
+[8] Cockburn A. Writing Effective Use Cases. Boston : Addison-Wesley, 2001. 270 p.
+[9] OMG Unified Modeling Language (OMG UML), Version 2.5.1 : formal/2017-12-05. Object Management Group, 2017.
+[10] Kruchten P. The Rational Unified Process: An Introduction. 3rd ed. Boston : Addison-Wesley, 2003.
+[11] Beck K., Andres C. Extreme Programming Explained: Embrace Change. 2nd ed. Boston : Addison-Wesley, 2004.
+[12] Chidamber S. R., Kemerer C. F. A Metrics Suite for Object Oriented Design. IEEE Transactions on Software Engineering. 1994. Vol. 20, No. 6. P. 476–493.
+[13] Chidamber S. R., Kemerer C. F. Towards a Metrics Suite for Object Oriented Design. Proceedings of OOPSLA'91. 1991. P. 197–211.
+[14] Basili V. R., Briand L. C., Melo W. L. A Validation of Object-Oriented Design Metrics as Quality Indicators. IEEE Transactions on Software Engineering. 1996. Vol. 22, No. 10. P. 751–761.
+[15] El Emam K. et al. The Confounding Effect of Class Size on the Validity of Object-Oriented Metrics. IEEE Transactions on Software Engineering. 2001. Vol. 27, No. 7. P. 630–650.
+[16] Zhou Y. et al. An In-Depth Study of the Potentially Confounding Effect of Class Size in Fault Prediction. ACM Transactions on Software Engineering and Methodology. 2014. Vol. 23, No. 1.
+[17] Tahir A. et al. Does Class Size Matter? An In-Depth Assessment of the Effect of Class Size in Software Defect Prediction. Empirical Software Engineering. 2021. Vol. 26.
+[18] McCabe T. J. A Complexity Measure. IEEE Transactions on Software Engineering. 1976. Vol. SE-2, No. 4. P. 308–320.
+[19] Hitz M., Montazeri B. Measuring Coupling and Cohesion in Object-Oriented Systems. University of Vienna, 1995.
+[20] Henderson-Sellers B. Object-Oriented Metrics: Measures of Complexity. Upper Saddle River : Prentice Hall, 1996.
+[21] Brito e Abreu F., Carapuça R. Object-Oriented Software Engineering: Measuring and Controlling the Development Process. Proceedings of the 4th International Conference on Software Quality. 1994.
+[22] Basili V. R., Caldiera G., Rombach H. D. The Goal Question Metric Approach. Encyclopedia of Software Engineering. New York : Wiley, 1994.
+[23] Code metrics: Maintainability index range and meaning. Microsoft Learn. URL: https://learn.microsoft.com/visualstudio/code-quality/code-metrics-maintainability-index-range-and-meaning.
+[24] Strathern M. "Improving Ratings": Audit in the British University System. European Review. 1997. Vol. 5, No. 3. P. 305–321.
+[25] Gamma E., Helm R., Johnson R., Vlissides J. Design Patterns: Elements of Reusable Object-Oriented Software. Reading : Addison-Wesley, 1994. 395 p.
+[26] Stevens W. P., Myers G. J., Constantine L. L. Structured Design. IBM Systems Journal. 1974. Vol. 13, No. 2. P. 115–139.
+[27] Beck K., Cunningham W. A Laboratory for Teaching Object-Oriented Thinking. Proceedings of OOPSLA'89. 1989. P. 1–6.
+[28] Lorenz M., Kidd J. Object-Oriented Software Metrics: A Practical Guide. Englewood Cliffs : Prentice Hall, 1994.
+[29] Rosenberg D., Scott K. Driving Design with Use Cases. Software Development. 2000. URL: https://drdobbs.com/driving-design-with-use-cases/184414677.
+[30] Rosenberg D., Scott K. Successful Robustness Analysis. Software Development. 2001.
+[31] Rosenberg D., Stephens M. Robustness Analysis : book extract. The Register. 14 December 2007.
+[32] Sharble R. C., Cohen S. S. The Object-Oriented Brewery: A Comparison of Two Object-Oriented Development Methods. ACM SIGSOFT Software Engineering Notes. 1993. Vol. 18, No. 2. P. 60–73.
+[33] Code metrics values ; CA1506: Avoid excessive class coupling. Microsoft Learn. URL: https://learn.microsoft.com/visualstudio/code-quality/code-metrics-values.
+[34] Лекції 5–8 курсу «Технологія створення програмних продуктів»: вимоги й варіанти «Системи замовлень», код і демонстрації 1–7 лекції 8. ЧНУ, 2026.
+[35] Weyuker E. J. Evaluating Software Complexity Measures. IEEE Transactions on Software Engineering. 1988. Vol. 14, No. 9. P. 1357–1365.
+[36] Briand L. C., Daly J. W., Wüst J. A Unified Framework for Cohesion Measurement in Object-Oriented Systems. Empirical Software Engineering. 1998. Vol. 3, No. 1. P. 65–117.
+[37] Bieman J. M., Kang B.-K. Cohesion and Reuse in an Object-Oriented System. Proceedings of the ACM Symposium on Software Reusability (SSR'95). 1995. P. 259–262.
