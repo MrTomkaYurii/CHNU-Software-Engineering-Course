@@ -1,0 +1,5 @@
+apiVersion: v2
+name: shop
+description: Крамниця з лекції 15
+version: 0.1.0          # версія чарта
+appVersion: "1.0"       # версія програми

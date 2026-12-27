@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata: { name: shop-config }
+data:
+  Shop__Greeting: {{ .Values.greeting | quote }}
+---
+apiVersion: v1
+kind: Secret
+metadata: { name: shop-secret }
+type: Opaque
+stringData:
+  db-password: {{ .Values.passwords.db }}
+  broker-password: {{ .Values.passwords.broker }}
+  ConnectionStrings__Shop: Host=db;Database=shop;Username=shop;Password={{ .Values.passwords.db }}
+  Broker__Url: amqp://shop:{{ .Values.passwords.broker }}@broker
