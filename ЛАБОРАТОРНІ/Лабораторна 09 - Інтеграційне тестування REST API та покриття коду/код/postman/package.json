@@ -1,0 +1,9 @@
+{
+  "name": "shop-postman",
+  "private": true,
+  "description": "Newman і його HTML-звіт для колекцій лабораторної 9",
+  "dependencies": {
+    "newman": "6.2.3",
+    "newman-reporter-htmlextra": "1.23.1"
+  }
+}

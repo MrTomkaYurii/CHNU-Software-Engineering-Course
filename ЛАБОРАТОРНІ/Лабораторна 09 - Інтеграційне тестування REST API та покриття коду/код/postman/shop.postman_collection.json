@@ -1,0 +1,685 @@
+{
+  "info": {
+    "name": "Система замовлень",
+    "description": "Лабораторна робота 9. Запускайте цілком і по порядку: кожен запит бере дані з попереднього.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Шлях замовлення",
+      "item": [
+        {
+          "name": "1. Каталог",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Код 200\", () => pm.response.to.have.status(200));",
+                  "",
+                  "const chocolate = pm.response.json().find(g => g.sku === \"CHO-01\");",
+                  "pm.test(\"Шоколад є в каталозі й має ціну\", () => pm.expect(chocolate.price).to.be.above(0));",
+                  "pm.collectionVariables.set(\"price\", chocolate.price);          // знадобиться в запиті 3"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/catalog?storeId=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "catalog"
+              ],
+              "query": [
+                {
+                  "key": "storeId",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "2. Оформити",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Код 201\", () => pm.response.to.have.status(201));",
+                  "",
+                  "const body = pm.response.json();",
+                  "pm.test(\"Номер має вигляд Z-0001\", () => pm.expect(body.orderNumber).to.match(/^Z-\\d{4,}$/));",
+                  "pm.test(\"Location веде на це замовлення\", () =>",
+                  "    pm.expect(pm.response.headers.get(\"Location\")).to.include(body.orderNumber));",
+                  "pm.collectionVariables.set(\"orderNumber\", body.orderNumber);   // передаємо наступним запитам"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"storeId\": 1,\n  \"name\": \"Олена\",\n  \"phone\": \"{{phone}}\",\n  \"email\": \"olena@example.com\",\n  \"lines\": [ { \"sku\": \"CHO-01\", \"quantity\": 2 } ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "3. Прочитати",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Код 200\", () => pm.response.to.have.status(200));",
+                  "",
+                  "const body = pm.response.json();",
+                  "pm.test(\"Стан Placed\", () => pm.expect(body.state).to.eql(\"Placed\"));",
+                  "pm.test(\"Сума дорівнює двом цінам\", () =>",
+                  "    pm.expect(body.total).to.eql(2 * pm.collectionVariables.get(\"price\")));",
+                  "pm.test(\"Телефону у відповіді немає\", () => pm.expect(body).to.not.have.property(\"phone\"));",
+                  "pm.collectionVariables.set(\"total\", body.total);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderNumber}}?phone={{phoneInUrl}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderNumber}}"
+              ],
+              "query": [
+                {
+                  "key": "phone",
+                  "value": "{{phoneInUrl}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "4. Банк повідомляє про оплату",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Код 200\", () => pm.response.to.have.status(200));",
+                  "",
+                  "pm.test(\"Оплату прийнято\", () => pm.expect(pm.response.json().outcome).to.eql(\"Accepted\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Bank-Key",
+                "value": "{{bankKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/payments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "payments"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderNumber\": \"{{orderNumber}}\",\n  \"operationId\": \"op-{{$guid}}\",\n  \"amount\": {{total}},\n  \"approved\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "5. Одержати код видачі",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Код 200\", () => pm.response.to.have.status(200));",
+                  "",
+                  "const body = pm.response.json();",
+                  "pm.test(\"Код складається з чотирьох цифр\", () => pm.expect(body.pickupCode).to.match(/^\\d{4}$/));",
+                  "pm.collectionVariables.set(\"pickupCode\", body.pickupCode);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderNumber}}?phone={{phoneInUrl}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderNumber}}"
+              ],
+              "query": [
+                {
+                  "key": "phone",
+                  "value": "{{phoneInUrl}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "6. Вхід касира",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Код 200\", () => pm.response.to.have.status(200));",
+                  "",
+                  "pm.collectionVariables.set(\"token\", pm.response.json().token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"login\": \"cashier1\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "7. Зібрати",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Код 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/store/orders/{{orderNumber}}/ready",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "store",
+                "orders",
+                "{{orderNumber}}",
+                "ready"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "8. Видати за кодом",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Код 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/store/orders/{{orderNumber}}/issue",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "store",
+                "orders",
+                "{{orderNumber}}",
+                "issue"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"{{pickupCode}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "9. Перевірити стан",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Код 200\", () => pm.response.to.have.status(200));",
+                  "",
+                  "pm.test(\"Стан Issued\", () => pm.expect(pm.response.json().state).to.eql(\"Issued\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderNumber}}?phone={{phoneInUrl}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderNumber}}"
+              ],
+              "query": [
+                {
+                  "key": "phone",
+                  "value": "{{phoneInUrl}}"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Відмови",
+      "item": [
+        {
+          "name": "400. Хибний телефон",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Код 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Форма problem+json\", () =>",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"problem+json\"));",
+                  "",
+                  "pm.test(\"Названо поле Phone\", () => pm.expect(pm.response.json().errors).to.have.property(\"Phone\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"storeId\": 1,\n  \"name\": \"Олена\",\n  \"phone\": \"0501234567\",\n  \"email\": \"olena@example.com\",\n  \"lines\": [ { \"sku\": \"CHO-01\", \"quantity\": 2 } ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "401. Список без токена",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Код 401\", () => pm.response.to.have.status(401));",
+                  "",
+                  "pm.test(\"Сервер каже, чого бракує\", () =>",
+                  "    pm.expect(pm.response.headers.get(\"WWW-Authenticate\")).to.include(\"Bearer\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/store/orders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "store",
+                "orders"
+              ]
+            }
+          }
+        },
+        {
+          "name": "403. Касир змінює ціну",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Код 403\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/catalog/CHO-01/price",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "catalog",
+                "CHO-01",
+                "price"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "404. Немає такого замовлення",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Код 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"Форма problem+json\", () =>",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"problem+json\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/Z-9999?phone={{phoneInUrl}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "Z-9999"
+              ],
+              "query": [
+                {
+                  "key": "phone",
+                  "value": "{{phoneInUrl}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "409. Видати вдруге",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Код 409\", () => pm.response.to.have.status(409));",
+                  "pm.test(\"Форма problem+json\", () =>",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"problem+json\"));",
+                  "",
+                  "pm.test(\"Пояснення зрозуміле касирові\", () =>",
+                  "    pm.expect(pm.response.json().detail).to.eql(\"Замовлення вже видане\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/store/orders/{{orderNumber}}/issue",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "store",
+                "orders",
+                "{{orderNumber}}",
+                "issue"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"{{pickupCode}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "409. Товару бракує",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Код 409\", () => pm.response.to.have.status(409));",
+                  "",
+                  "pm.test(\"Названо, скільки лишилося\", () => {",
+                  "    const shortage = pm.response.json().shortages[0];",
+                  "    pm.expect(shortage.sku).to.eql(\"COF-01\");",
+                  "    pm.expect(shortage.available).to.be.below(99);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"storeId\": 1,\n  \"name\": \"Олена\",\n  \"phone\": \"{{phone}}\",\n  \"email\": \"olena@example.com\",\n  \"lines\": [ { \"sku\": \"COF-01\", \"quantity\": 99 } ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Виконується після кожного запиту колекції",
+          "pm.test(\"Відповідь швидша за 2 секунди\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+          "pm.test(\"Внутрішніх подробиць немає\", () => pm.expect(pm.response.text()).to.not.include(\"   at \"));"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "price",
+      "value": ""
+    },
+    {
+      "key": "orderNumber",
+      "value": ""
+    },
+    {
+      "key": "total",
+      "value": ""
+    },
+    {
+      "key": "pickupCode",
+      "value": ""
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ]
+}
