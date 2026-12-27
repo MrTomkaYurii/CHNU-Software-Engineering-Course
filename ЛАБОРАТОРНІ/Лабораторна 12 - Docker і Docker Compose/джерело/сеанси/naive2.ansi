@@ -1,4 +1,4 @@
 [1;34mPS>[0m docker build -t shop-api:naive .
-[0m[+] Building 30.0s (10/10) FINISHED                                                  docker:default[0m
+[0m[+] Building 29.4s (10/10) FINISHED                                                  docker:default[0m
 [0m[34m => [3/5] COPY . .                                                                             0.0s[0m
-[0m[34m => [4/5] RUN dotnet publish src/Shop.Api -c Release -o /app                                  17.1s[0m
+[0m[34m => [4/5] RUN dotnet publish src/Shop.Api -c Release -o /app                                  17.7s[0m

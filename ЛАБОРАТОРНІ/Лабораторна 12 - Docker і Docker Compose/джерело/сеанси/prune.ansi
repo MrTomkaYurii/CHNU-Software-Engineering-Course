@@ -3,12 +3,12 @@
 [0mImages          11        3         2.731GB   669.1MB (24%)[0m
 [0mContainers      3         2         57.34kB   4.096kB (7%)[0m
 [0mLocal Volumes   2         1         145.6MB   96.26MB (66%)[0m
-[0mBuild Cache     50        0         2.563GB   1.56GB[0m
+[0mBuild Cache     44        0         1.965GB   962.5MB[0m
 [1;34mPS>[0m docker rmi shop-api:naive
 [0mUntagged: shop-api:naive[0m
-[0mDeleted: sha256:278ffecf605fd3940121dd71664ae32ce1c92ff844957a35d9af6b6bf379d11d[0m
+[0mDeleted: sha256:bde564d33ebf7322fa27db9165bdcaddaa85d76183393d0489cf25621df07fe9[0m
 [1;34mPS>[0m docker builder prune -f
-[0mTotal:  1.997GB[0m
+[0mTotal:  1.399GB[0m
 [1;34mPS>[0m docker system df
 [0mTYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE[0m
 [0mImages          10        3         2.295GB   1.535GB (66%)[0m
@@ -17,5 +17,5 @@
 [0mBuild Cache     21        0         566.2MB   0B[0m
 [1;34mPS>[0m docker volume ls
 [0mDRIVER    VOLUME NAME[0m
-[0mlocal     9624c53c6567ea4556f2b224681f285d6f846b6e8dab39d71ee845d6db826852[0m
+[0mlocal     e7a2c2e81a4c5476da3e4e730c7bd8e417f4b9da10c39412f9c31ebe740a9941[0m
 [0mlocal     shop_db-data[0m

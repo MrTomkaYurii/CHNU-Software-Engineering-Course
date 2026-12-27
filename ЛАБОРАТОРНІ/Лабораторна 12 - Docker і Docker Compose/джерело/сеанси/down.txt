@@ -1,15 +1,15 @@
 PS> docker compose down
 [+] down 3/3
- ✔ Container shop-api-1 Removed                                                                             0.2s
- ✔ Container shop-db-1  Removed                                                                             0.2s
- ✔ Network shop_default Removed                                                                             0.2s
+ ✔ Container shop-api-1 Removed                                                                                                                                                                                                             0.2s
+ ✔ Container shop-db-1  Removed                                                                                                                                                                                                             0.1s
+ ✔ Network shop_default Removed                                                                                                                                                                                                             0.1s
 PS> docker volume ls
 DRIVER    VOLUME NAME
 local     shop_db-data
 PS> docker compose up -d --wait
 [+] up 3/3
- ✔ Network shop_default Created                                                                             0.0s
- ✔ Container shop-db-1  Healthy                                                                             2.4s
- ✔ Container shop-api-1 Healthy                                                                             4.4s
+ ✔ Network shop_default Created                                                                                                                                                                                                             0.0s
+ ✔ Container shop-db-1  Healthy                                                                                                                                                                                                             2.4s
+ ✔ Container shop-api-1 Healthy                                                                                                                                                                                                             4.3s
 PS> (Invoke-RestMethod "http://localhost:5080/api/orders/Z-0001?phone=%2B380501234567").state
 Issued

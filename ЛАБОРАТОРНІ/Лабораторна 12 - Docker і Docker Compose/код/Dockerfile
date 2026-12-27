@@ -21,7 +21,7 @@ LABEL org.opencontainers.image.title="Система замовлень" \
 WORKDIR /app
 COPY --from=build /app ./
 
-# Користувача app створено в базовому образі; $APP_UID — його номер.
+# Користувача app створено в базовому образі; $APP_UID містить його номер.
 USER $APP_UID
 EXPOSE 8080
 HEALTHCHECK --interval=10s --timeout=3s --start-period=30s --start-interval=2s --retries=3 \

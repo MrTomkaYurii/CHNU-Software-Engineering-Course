@@ -1,5 +1,4 @@
 [1;34mPS>[0m docker run --rm shop-api:1.0
-[0mUnhandled exception. System.InvalidOperationException: Задайте Jwt:Key, щонайменше 32 символи (змінна середовища[0m
-[0m Jwt__Key)[0m
+[0mUnhandled exception. System.InvalidOperationException: Задайте Jwt:Key, щонайменше 32 символи (змінна середовища Jwt__Key)[0m
 [0m   at Program.<Main>$(String[] args) in /src/src/Shop.Api/Program.cs:line 25[0m
 [0m   at Program.<Main>(String[] args)[0m

@@ -1,5 +1,5 @@
 [1;34mPS>[0m docker run -d --name shop -p 5080:8080 -e Jwt__Key=try-only-try-only-try-only-try-only-2026 -e "Database__ConnectionString=Data Source=/tmp/shop.db" shop-api:1.0
-[0mc65aeb848fafc5ab74f23ccf3bbf9d89c6ee7b3f4fca89026cc444f28170d18c[0m
+[0m59d2d29ae5c80d00c38e272c2869df2b320e99aa2ca47a3bba480066805bee91[0m
 [1;34mPS>[0m docker ps --format 'table {{.Names}}\t{{.Status}}\t{{.Ports}}'
 [0mNAMES     STATUS                   PORTS[0m
 [0mshop      Up 6 seconds (healthy)   0.0.0.0:5080->8080/tcp[0m

@@ -10,7 +10,7 @@ session('hello', '''
 > docker run hello-world
 ''', D)
 session('hello2', '''
-> docker images
+> docker images hello-world
 > docker ps
 > docker ps -a
 ''', D, 118)
@@ -24,10 +24,10 @@ session('tags', '''
 session('web', '''
 ! docker pull -q nginx:alpine
 > docker run -d --name web -p 8088:80 nginx:alpine
-> docker ps
+> docker ps --format 'table {{.Names}}\\t{{.Image}}\\t{{.Status}}\\t{{.Ports}}'
 > (Invoke-WebRequest http://localhost:8088 -UseBasicParsing).StatusCode
 > docker logs web --tail 1
-''', D, 118)
+''', D, 240)
 session('exec', '''
 > docker exec web hostname
 > docker exec web head -2 /etc/os-release
@@ -48,4 +48,4 @@ session('port', '''
 > docker run -d --name web2 -p 8088:80 nginx:alpine
 > docker ps -a --format 'table {{.Names}}\\t{{.Status}}\\t{{.Ports}}'
 > docker rm -f web web2
-''', D, 118)
+''', D, 320)

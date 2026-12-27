@@ -2,7 +2,7 @@
 [0mshop[0m
 [0mdb[0m
 [1;34mPS>[0m docker run -d --name db --network shop-net -v shop-data:/var/lib/postgresql -e POSTGRES_PASSWORD=try-only postgres:18-alpine
-[0md6d774775d68b650ec5452f262a307b1f8389efb3531d2a636042b6a83f062c1[0m
+[0madb5c1c9d360b2dd18238220dbbed31a4e1f5a8cc49ef5eb78d3fe41411c8184[0m
 [1;34mPS>[0m (Invoke-RestMethod "http://localhost:5080/api/orders/Z-0001?phone=%2B380501234567").state
 [0mIssued[0m
 [1;34mPS>[0m docker volume ls

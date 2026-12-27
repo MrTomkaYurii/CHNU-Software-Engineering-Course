@@ -1,7 +1,7 @@
 [1;34mPS>[0m docker compose up -d --wait
 [0m[+] up 2/2[0m
-[0m [0m[32m✔[0m Container shop-db-1  [0m[32mHealthy[0m                                                                             [0m[34m0.9s[0m
-[0m [0m[32m✔[0m Container shop-api-1 [0m[32mHealthy[0m                                                                             [0m[34m2.9s[0m
+[0m [0m[32m✔[0m Container shop-db-1  [0m[32mHealthy[0m                                                                                                                                                                                                             [0m[34m0.9s[0m
+[0m [0m[32m✔[0m Container shop-api-1 [0m[32mHealthy[0m                                                                                                                                                                                                             [0m[34m2.9s[0m
 [1;34mPS>[0m (Invoke-WebRequest http://localhost:5080 -UseBasicParsing).Content -match 'замовлень 1.1'
 [0mFalse[0m
 [1;34mPS>[0m ./smoke.ps1
@@ -9,6 +9,6 @@
 [0mКаталог                6 товарів[0m
 [0mОформлено              Z-0002, 75.25 грн[0m
 [0mОплата                 Accepted[0m
-[0mЗібрано                код видачі 4069[0m
+[0mЗібрано                код видачі 9590[0m
 [0mСтан                   Issued[0m
 [0mУсе гаразд.[0m

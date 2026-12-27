@@ -32,8 +32,10 @@ class Lab(G.Doc):
         for p in P:
             if p.style.name.startswith('Блок '): p.alignment = G.AL.LEFT
         while i < len(P):
-            if not code(P[i]): i += 1; continue
-            if i and P[i - 1].text.endswith((':', '?')): P[i - 1].paragraph_format.keep_with_next = True
+            if not code(P[i]):
+                if P[i].style.name == 'Рисунок' and i and P[i - 1].style.name == 'List Number': P[i - 1].paragraph_format.keep_with_next = True
+                i += 1; continue
+            if i and not P[i - 1].style.name.startswith('Блок'): P[i - 1].paragraph_format.keep_with_next = True
             j = i
             while j < len(P) and code(P[j]): j += 1
             ses = any(P[k].text.startswith('PS>') for k in range(i, j))
@@ -57,7 +59,7 @@ class Lab(G.Doc):
 
 def tidy(l):
     """у сеансі стискаємо проміжок перед часом справа й скорочуємо 64-значні ідентифікатори; решту не чіпаємо"""
-    l = re.sub(r' {6,}(\d+\.\d+s)$', r'  \1', l); l = re.sub(r'^ {40,}i Info.*$', '', l)
+    l = re.sub(r' {4,}(\d+\.\d+s)$', r'  \1', l); l = re.sub(r'^ {40,}i Info.*$', '', l)
     return re.sub(r'\b([0-9a-f]{12})[0-9a-f]{52}\b', r'\1…', l)
 
 def expand(src):

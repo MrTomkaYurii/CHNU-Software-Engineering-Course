@@ -1,5 +1,5 @@
 [1;34mPS>[0m docker exec web hostname
-[0mcb7481e8c713[0m
+[0ma738cda83cc1[0m
 [1;34mPS>[0m docker exec web head -2 /etc/os-release
 [0mNAME="Alpine Linux"[0m
 [0mID=alpine[0m

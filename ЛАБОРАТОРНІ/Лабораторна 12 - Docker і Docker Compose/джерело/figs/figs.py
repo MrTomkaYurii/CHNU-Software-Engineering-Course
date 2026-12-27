@@ -51,9 +51,9 @@ mono(f.text(5.0, 2.2, 'docker push', 8.5, True, PU)); mono(f.text(8.85, 2.2, 'do
 
 # 4 шари й кеш
 f = F(17, 8.2)
-A = [('RUN dotnet publish', '17 с', 'o'), ('COPY . .', 'код змінився', 'o'), ('WORKDIR /src', 'з кешу', 'g'), ('FROM sdk:10.0', 'з кешу', 'g')]
-B = [('RUN dotnet publish', '7 с', 'o'), ('COPY src/ src/', 'код змінився', 'o'), ('RUN dotnet restore', 'з кешу', 'g'), ('COPY *.csproj', 'з кешу', 'g'), ('WORKDIR /src', 'з кешу', 'g'), ('FROM sdk:10.0', 'з кешу', 'g')]
-for x0, t, rows, s, c in ((.1, 'Спершу весь код', A, 'Повторне збирання: 30 с', 'O'), (8.6, 'Спершу файли проєктів', B, 'Повторне збирання: 10 с', 'G')):
+A = [('RUN dotnet publish', '18 с', 'o'), ('COPY . .', 'код змінився', 'o'), ('WORKDIR /src', 'з кешу', 'g'), ('FROM sdk:10.0', 'з кешу', 'g')]
+B = [('RUN dotnet publish', '6 с', 'o'), ('COPY src/ src/', 'код змінився', 'o'), ('RUN dotnet restore', 'з кешу', 'g'), ('COPY *.csproj', 'з кешу', 'g'), ('WORKDIR /src', 'з кешу', 'g'), ('FROM sdk:10.0', 'з кешу', 'g')]
+for x0, t, rows, s, c in ((.1, 'Спершу весь код', A, 'Повторне збирання: 29 с', 'O'), (8.6, 'Спершу файли проєктів', B, 'Повторне збирання: 9 с', 'G')):
     head(f, x0 + 4.15, 7.85, t); y = 6.75
     for a, b, k in rows:
         f.box(x0, y, 5.5, .72, '', k); mono(f.text(x0 + .2, y + .36, a, 9, ha='left')); f.text(x0 + 6.95, y + .36, b, 9.8, k == 'o', OR if k == 'o' else GREEN); y -= .84

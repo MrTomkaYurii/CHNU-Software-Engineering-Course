@@ -1,16 +1,14 @@
 [1;34mPS>[0m docker compose down -v
 [0m[+] down 4/4[0m
-[0m [0m[32m✔[0m Container shop-api-1 [0m[32mRemoved[0m                                                                             [0m[34m0.2s[0m
-[0m [0m[32m✔[0m Container shop-db-1  [0m[32mRemoved[0m                                                                             [0m[34m0.1s[0m
-[0m [0m[32m✔[0m Volume shop_db-data  [0m[32mRemoved[0m                                                                             [0m[34m0.1s[0m
-[0m [0m[32m✔[0m Network shop_default [0m[32mRemoved[0m                                                                             [0m[34m0.2s[0m
+[0m [0m[32m✔[0m Container shop-api-1 [0m[32mRemoved[0m                                                                                                                                                                                                             [0m[34m0.2s[0m
+[0m [0m[32m✔[0m Container shop-db-1  [0m[32mRemoved[0m                                                                                                                                                                                                             [0m[34m0.1s[0m
+[0m [0m[32m✔[0m Volume shop_db-data  [0m[32mRemoved[0m                                                                                                                                                                                                             [0m[34m0.1s[0m
+[0m [0m[32m✔[0m Network shop_default [0m[32mRemoved[0m                                                                                                                                                                                                             [0m[34m0.2s[0m
 [1;34mPS>[0m docker compose up -d --wait
 [0m[+] up 4/4[0m
-[0m [0m[32m✔[0m Network shop_default [0m[32mCreated[0m                                                                             [0m[34m0.0s[0m
-[0m [0m[32m✔[0m Volume shop_db-data  [0m[32mCreated[0m                                                                             [0m[34m0.0s[0m
-[0m [0m[32m✔[0m Container shop-db-1  [0m[32mHealthy[0m                                                                             [0m[34m3.4s[0m
-[0m [0m[32m✔[0m Container shop-api-1 [0m[32mHealthy[0m                                                                             [0m[34m7.4s[0m
+[0m [0m[32m✔[0m Network shop_default [0m[32mCreated[0m                                                                                                                                                                                                             [0m[34m0.0s[0m
+[0m [0m[32m✔[0m Volume shop_db-data  [0m[32mCreated[0m                                                                                                                                                                                                             [0m[34m0.0s[0m
+[0m [0m[32m✔[0m Container shop-db-1  [0m[32mHealthy[0m                                                                                                                                                                                                             [0m[34m2.4s[0m
+[0m [0m[32m✔[0m Container shop-api-1 [0m[32mHealthy[0m                                                                                                                                                                                                             [0m[34m6.4s[0m
 [1;34mPS>[0m (Invoke-RestMethod "http://localhost:5080/api/orders/Z-0001?phone=%2B380501234567").state
-[0m[1m[31mInvoke-RestMethod: {"type":"https://tools.ietf.org/html/rfc9110#section-15.5.5","title":"Не знайдено","status":4[0m
-[0m[1m[31m04,"detail":"Замовлення «Z-0001» не знайдено","traceId":"00-14c461d5aae4b97796da84dbe0ce7730-b1777c1c1493fb3b-00[0m
-[0m[1m[31m"}[0m
+[0m[1m[31mInvoke-RestMethod: {"type":"https://tools.ietf.org/html/rfc9110#section-15.5.5","title":"Не знайдено","status":404,"detail":"Замовлення «Z-0001» не знайдено","traceId":"00-29044cb66ac33fd96a0b524cdc73ffd9-2e186d904fa04167-00"}[0m

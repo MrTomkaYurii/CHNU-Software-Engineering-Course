@@ -12,6 +12,6 @@
 [1;34mPS>[0m docker rm -f web
 [0mweb[0m
 [1;34mPS>[0m docker run -d --name web -p 8088:80 nginx:alpine
-[0mff407d33b3eb2e3bd78c7993db66940a6fd6f70a85b36547ee5415cb7ceed168[0m
+[0meb984b8aa8053f037b79046104172995838e1c301aba779e06d2fbcfc765916a[0m
 [1;34mPS>[0m (Invoke-WebRequest http://localhost:8088 -UseBasicParsing).Content -match 'TSPP'
 [0mFalse[0m

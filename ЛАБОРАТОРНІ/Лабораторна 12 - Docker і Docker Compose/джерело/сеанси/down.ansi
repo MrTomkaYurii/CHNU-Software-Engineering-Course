@@ -1,15 +1,15 @@
 [1;34mPS>[0m docker compose down
 [0m[+] down 3/3[0m
-[0m [0m[32m✔[0m Container shop-api-1 [0m[32mRemoved[0m                                                                             [0m[34m0.2s[0m
-[0m [0m[32m✔[0m Container shop-db-1  [0m[32mRemoved[0m                                                                             [0m[34m0.2s[0m
-[0m [0m[32m✔[0m Network shop_default [0m[32mRemoved[0m                                                                             [0m[34m0.2s[0m
+[0m [0m[32m✔[0m Container shop-api-1 [0m[32mRemoved[0m                                                                                                                                                                                                             [0m[34m0.2s[0m
+[0m [0m[32m✔[0m Container shop-db-1  [0m[32mRemoved[0m                                                                                                                                                                                                             [0m[34m0.1s[0m
+[0m [0m[32m✔[0m Network shop_default [0m[32mRemoved[0m                                                                                                                                                                                                             [0m[34m0.1s[0m
 [1;34mPS>[0m docker volume ls
 [0mDRIVER    VOLUME NAME[0m
 [0mlocal     shop_db-data[0m
 [1;34mPS>[0m docker compose up -d --wait
 [0m[+] up 3/3[0m
-[0m [0m[32m✔[0m Network shop_default [0m[32mCreated[0m                                                                             [0m[34m0.0s[0m
-[0m [0m[32m✔[0m Container shop-db-1  [0m[32mHealthy[0m                                                                             [0m[34m2.4s[0m
-[0m [0m[32m✔[0m Container shop-api-1 [0m[32mHealthy[0m                                                                             [0m[34m4.4s[0m
+[0m [0m[32m✔[0m Network shop_default [0m[32mCreated[0m                                                                                                                                                                                                             [0m[34m0.0s[0m
+[0m [0m[32m✔[0m Container shop-db-1  [0m[32mHealthy[0m                                                                                                                                                                                                             [0m[34m2.4s[0m
+[0m [0m[32m✔[0m Container shop-api-1 [0m[32mHealthy[0m                                                                                                                                                                                                             [0m[34m4.3s[0m
 [1;34mPS>[0m (Invoke-RestMethod "http://localhost:5080/api/orders/Z-0001?phone=%2B380501234567").state
 [0mIssued[0m

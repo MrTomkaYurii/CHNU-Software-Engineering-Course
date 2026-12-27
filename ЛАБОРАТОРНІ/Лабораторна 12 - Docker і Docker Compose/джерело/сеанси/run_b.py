@@ -39,14 +39,14 @@ P['multi'] = lambda: (two(), session('multi', '''
 ''', width=100))
 P['run1'] = lambda: session('run1', '''
 > docker run --rm shop-api:1.0
-''', width=112)
+''', width=240)
 P['run2'] = lambda: (session('run2', '''
 > docker run -d --name shop -p 5080:8080 -e Jwt__Key=try-only-try-only-try-only-try-only-2026 shop-api:1.0
 ! sleep 3
 > docker ps -a --format 'table {{.Names}}\\t{{.Status}}\\t{{.Ports}}'
->> docker logs shop ~ ^(PS|Unhandled|fail|   at Shop)
+>> docker logs shop ~ ^Unhandled
 > docker rm shop
-''', width=126), session('run3', '''
+''', width=240), session('run3', '''
 > docker run -d --name shop -p 5080:8080 -e Jwt__Key=try-only-try-only-try-only-try-only-2026 -e "Database__ConnectionString=Data Source=/tmp/shop.db" shop-api:1.0
 ! sleep 6
 > docker ps --format 'table {{.Names}}\\t{{.Status}}\\t{{.Ports}}'
@@ -55,21 +55,21 @@ P['run2'] = lambda: (session('run2', '''
 > docker exec shop ps
 > docker stop shop
 > docker rm shop
-''', width=126))
+''', width=240))
 P['net'] = lambda: (session('net1', '''
 > docker network create shop-net
 > docker volume create shop-data
 > docker run -d --name db --network shop-net -v shop-data:/var/lib/postgresql -e POSTGRES_DB=shop -e POSTGRES_USER=shop -e POSTGRES_PASSWORD=try-only postgres:18-alpine
 ! sleep 4
 > docker logs db --tail 2
-''', width=126), session('net2', '''
+''', width=240), session('net2', '''
 > docker run -d --name shop --network shop-net -p 5080:8080 -e Database__Provider=Postgres -e "Database__ConnectionString=Host=db;Database=shop;Username=shop;Password=try-only" -e Jwt__Key=try-only-try-only-try-only-try-only-2026 -e Bank__CallbackKey=try-bank shop-api:1.0
 ! sleep 6
 > docker ps --format 'table {{.Names}}\\t{{.Status}}\\t{{.Ports}}'
 > ./smoke.ps1 -BankKey try-bank
 > docker exec shop nslookup db
 > docker network inspect shop-net --format '{{range .Containers}}{{.Name}} {{.IPv4Address}}{{println}}{{end}}'
-''', width=126), session('net3', '''
+''', width=240), session('net3', '''
 > docker rm -f shop db
 > docker run -d --name db --network shop-net -v shop-data:/var/lib/postgresql -e POSTGRES_PASSWORD=try-only postgres:18-alpine
 ! sleep 3
@@ -78,13 +78,13 @@ P['net'] = lambda: (session('net1', '''
 > (Invoke-RestMethod "http://localhost:5080/api/orders/Z-0001?phone=%2B380501234567").state
 > docker volume ls
 > docker rm -f shop
-''', width=126), session('net4', '''
+''', width=240), session('net4', '''
 > docker run -d --name shop --network shop-net -e Database__Provider=Postgres -e "Database__ConnectionString=Host=localhost;Database=shop;Username=shop;Password=try-only" -e Jwt__Key=try-only-try-only-try-only-try-only-2026 shop-api:1.0
 ! sleep 3
 >> docker logs shop ~ refused|Failed to connect
 > docker rm -f shop db
 > docker network rm shop-net
 > docker volume rm shop-data
-''', width=126))
+''', width=240))
 if __name__ == '__main__':
     for k in sys.argv[1:] or P: P[k]()

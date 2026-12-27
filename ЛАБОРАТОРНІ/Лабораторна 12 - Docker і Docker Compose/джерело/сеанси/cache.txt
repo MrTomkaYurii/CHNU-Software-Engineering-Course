@@ -1,7 +1,7 @@
 PS> docker build -t shop-api:1.0 .
-[+] Building 9.8s (19/19) FINISHED                                                   docker:default
+[+] Building 9.0s (19/19) FINISHED                                                   docker:default
  => [internal] load build definition from Dockerfile                                           0.0s
- => => transferring dockerfile: 1.61kB                                                         0.0s
+ => => transferring dockerfile: 1.62kB                                                         0.0s
  => [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0-alpine-extra             0.0s
  => [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0                             0.0s
  => [internal] load .dockerignore                                                              0.0s
@@ -19,15 +19,15 @@ PS> docker build -t shop-api:1.0 .
  => CACHED [build  6/10] COPY src/Shop.Infrastructure/Shop.Infrastructure.csproj src/Shop.Inf  0.0s
  => CACHED [build  7/10] COPY src/Shop.Api/Shop.Api.csproj src/Shop.Api/                       0.0s
  => CACHED [build  8/10] RUN dotnet restore src/Shop.Api                                       0.0s
- => [build  9/10] COPY src/ src/                                                               0.1s
- => [build 10/10] RUN dotnet publish src/Shop.Api -c Release -o /app --no-restore              6.9s
+ => [build  9/10] COPY src/ src/                                                               0.0s
+ => [build 10/10] RUN dotnet publish src/Shop.Api -c Release -o /app --no-restore              6.1s
  => CACHED [final 2/3] WORKDIR /app                                                            0.0s
- => [final 3/3] COPY --from=build /app ./                                                      0.1s
- => exporting to image                                                                         2.2s
- => => exporting layers                                                                        1.8s
- => => exporting manifest sha256:b35e979742073af41d2ea7a3caa7566585c36e7492d70871a587c312b05c  0.0s
- => => exporting config sha256:1a51ca59cb471251f1afa5c810d972c46ee006ad6fe5f01faa43ed977dba1b  0.0s
- => => exporting attestation manifest sha256:7ec70db7bd5904c2657f64c1f891fab3b822f9b1f360d969  0.0s
- => => exporting manifest list sha256:80aa7ec3252941643202415fadad98e4c1ed855a463fd530ac09e3d  0.0s
+ => [final 3/3] COPY --from=build /app ./                                                      0.0s
+ => exporting to image                                                                         2.3s
+ => => exporting layers                                                                        1.9s
+ => => exporting manifest sha256:62dbdc4e28fa8acf64eada36b7a3630ef0de485f8aedc8faa08080fc9fde  0.0s
+ => => exporting config sha256:5724b52c2fb83613ed4f75908b5444d278700c9279d2b713b3b7b09f3604ba  0.0s
+ => => exporting attestation manifest sha256:f09757e9319598756ec6af8e62c16d7c9d6e08eb52094ff9  0.0s
+ => => exporting manifest list sha256:75d98638656337167c6317411fd21be2762776540ff2de42de5e9ca  0.0s
  => => naming to docker.io/library/shop-api:1.0                                                0.0s
  => => unpacking to docker.io/library/shop-api:1.0                                             0.3s

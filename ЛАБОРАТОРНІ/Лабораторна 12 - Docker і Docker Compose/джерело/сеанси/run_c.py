@@ -11,7 +11,7 @@ PS = "docker compose ps --format 'table {{.Name}}\\t{{.Status}}\\t{{.Ports}}'"
 P = {}
 P['noenv'] = lambda: (files(), os.path.exists(S + '/.env') and os.remove(S + '/.env'), session('noenv', '''
 > docker compose up -d
-''', width=112))
+''', width=240))
 P['up'] = lambda: (files(), env(), session('up', '''
 ! docker compose down -v
 > docker compose config --services
@@ -20,7 +20,7 @@ P['up'] = lambda: (files(), env(), session('up', '''
 ''', width=134), session('smoke', '''
 > ./smoke.ps1
 > docker compose logs api --tail 6
-''', width=112))
+''', width=240))
 P['stop'] = lambda: session('stop', f'''
 > docker compose stop db
 ! sleep 40
@@ -36,17 +36,17 @@ P['down'] = lambda: (session('down', '''
 > docker volume ls
 > docker compose up -d --wait
 > (Invoke-RestMethod "http://localhost:5080/api/orders/Z-0001?phone=%2B380501234567").state
-''', width=112), env('inshyi-parol-2026'), session('pass', f'''
+''', width=240), env('inshyi-parol-2026'), session('pass', f'''
 > docker compose up -d
 ! sleep 9
 > {PS}
 >> docker compose logs api --tail 40 ~ 28P01
-''', width=112), env(), session('downv', f'''
+''', width=240), env(), session('downv', f'''
 ! docker compose up -d --wait
 > docker compose down -v
 > docker compose up -d --wait
 > (Invoke-RestMethod "http://localhost:5080/api/orders/Z-0001?phone=%2B380501234567").state
-''', width=112))
+''', width=240))
 P['v11'] = lambda: (env(tag='1.0'), session('v11', f'''
 ! docker compose down -v; docker compose up -d --wait; pwsh -c ./smoke.ps1
 ! sed -i 's|<strong>Система замовлень</strong>|<strong>Система замовлень 1.1</strong>|' src/Shop.Api/wwwroot/index.html
@@ -59,7 +59,7 @@ P['v11'] = lambda: (env(tag='1.0'), session('v11', f'''
 > (Invoke-WebRequest http://localhost:5080 -UseBasicParsing).Content -match 'замовлень 1.1'
 > ./smoke.ps1
 ! sed -i 's|Система замовлень 1.1|Система замовлень|' src/Shop.Api/wwwroot/index.html
-''', width=112))
+''', width=240))
 P['registry'] = lambda: session('registry', '''
 > docker run -d --name registry -p 5001:5000 registry:3
 ! sleep 2
@@ -69,7 +69,7 @@ P['registry'] = lambda: session('registry', '''
 > docker pull localhost:5001/shop-api:1.0
 > docker rmi localhost:5001/shop-api:1.0
 > docker rm -f registry
-''', width=112)
+''', width=240)
 P['prune'] = lambda: session('prune', '''
 > docker system df
 > docker rmi shop-api:naive
