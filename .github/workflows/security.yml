@@ -21,9 +21,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
-      - run: cp unsafe/Search.cs src/Shop.Api/           # навмисна вразливість, щоб було що шукати
       - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
-        with: { languages: csharp, build-mode: none }
+        with: { languages: csharp, build-mode: none }     # без збірки: читає всі файли, зокрема навмисно вразливий unsafe/Search.cs
       - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
         with: { upload: never, output: results }         # звичайно: upload: always і право security-events: write
       - run: jq -r '.runs[].results[] | "\(.ruleId)  \(.locations[0].physicalLocation.artifactLocation.uri):\(.locations[0].physicalLocation.region.startLine)  \(.message.text)"' results/*.sarif

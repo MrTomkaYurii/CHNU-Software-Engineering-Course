@@ -3,7 +3,7 @@ using Npgsql;
 
 namespace Shop.Api;
 
-/// Навмисно вразливий код: його бачить лише завдання codeql, до програми він не входить.
+/// Навмисно вразливий код: до програми він не входить, його має знайти CodeQL.
 [ApiController, Route("search")]
 public class SearchController(IConfiguration settings) : ControllerBase
 {

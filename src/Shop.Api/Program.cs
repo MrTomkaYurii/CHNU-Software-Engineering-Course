@@ -10,6 +10,16 @@ var version = settings["Shop:Version"] ?? "1.0";
 
 var app = builder.Build();
 
+// Версія в кожній відповіді: під час поступового розгортання видно, хто відповів.
+// Shop__FailRate робить частину відповідей помилковими: так перевіряємо, чи помітить це канарка.
+var failRate = settings.GetValue("Shop:FailRate", 0.0);
+app.Use(async (context, next) =>
+{
+    context.Response.Headers["X-Version"] = version;
+    if (Random.Shared.NextDouble() < failRate && !context.Request.Path.StartsWithSegments("/health")) context.Response.StatusCode = 500;
+    else await next();
+});
+
 app.MapGet("/", () => new { version, host = Environment.MachineName, greeting = settings["Shop:Greeting"] ?? "Вітаємо в крамниці" });
 app.MapGet("/catalog", () => database.CatalogAsync());
 app.MapGet("/price", (decimal price, int quantity) => new { total = Pricing.Total(price, quantity) });
