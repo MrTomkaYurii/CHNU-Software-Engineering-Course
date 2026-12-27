@@ -21,9 +21,9 @@ def a0(s, stage=9, codes=False, hl=()):
     if stage >= 2:
         c = new(2); s.arr([(X0, y1 + .42), (x1, y1 + .42)], color=c); s.text(.65, y1 + .08, 1.65, .32, "Вибір покупця", 15, c); s.text(.65, y1 + .46, .6, .28, "**I1**" if codes else ' ', 15, 'orange')
         s.arr([(X0, y3 + .45), (x3, y3 + .45)], color=c); s.text(.65, y3 + .11, 2.0, .32, "Товар на складі", 15, c); s.text(.65, y3 + .49, .6, .28, "**I2**" if codes else ' ', 15, 'orange')
-        s.arr([(x1 + BW, y1 + .42), (x1 + BW + .22, y1 + .42), (x1 + BW + .22, y2 + .45), (x2, y2 + .45)], color=c); s.text(3.3, y2 + .12, 1.35, .3, "замовлення", 15, c, align='r')
+        s.arr([(x1 + BW, y1 + .42), (x1 + BW + .22, y1 + .42), (x1 + BW + .22, y2 + .45), (x2, y2 + .45)], color=c); s.text(3.3, y2 + .3, 1.35, .3, "замовлення", 15, c, align='r')
         s.arr([(x2 + BW, y2 + .42), (12.78, y2 + .42)], color=c); s.text(9.05, y2 + .08, 2.1, .32, "Записи про продаж", 15, c); s.text(12.2, y2 + .46, .5, .28, "**O2**" if codes else ' ', 15, 'orange', align='r')
-        s.arr([(x3 + BW, y3 + .42), (x3 + BW + .15, y3 + .42), (x3 + BW + .15, y4 + .3), (x4, y4 + .3)], color=c); s.text(8.65, y4 + .02, 1.1, .3, "пакунок", 15, c, align='r')
+        s.arr([(x3 + BW, y3 + .42), (x3 + BW + .15, y3 + .42), (x3 + BW + .15, y4 + .3), (x4, y4 + .3)], color=c); s.text(8.65, y4 + .24, 1.1, .3, "пакунок", 15, c, align='r')
         s.arr([(x4 + BW, y4 + .42), (12.78, y4 + .42)], color=c); s.text(10.7, y4 - .36, 2.0, .32, "Виданий товар", 15, c, align='r'); s.text(12.2, y4 + .46, .5, .28, "**O1**" if codes else ' ', 15, 'orange', align='r')
     if stage >= 3:
         c = new(3); s.arr([(x1 + .75, Y0), (x1 + .75, y1)], color=c); s.arr([(x1 + .75, 1.72), (11.2, 1.72), (11.2, y4)], color=c); s.text(x1 - 1.72, 1.46, 2.4, .32, "Правила продажу" + K('C1'), 15, c, align='r')
@@ -35,7 +35,7 @@ def a0(s, stage=9, codes=False, hl=()):
     if stage >= 5:
         s.arr([(x2 + BW, y2 + .18), (x2 + BW + .22, y2 + .18), (x2 + BW + .22, 2.4), (4.72, 2.4), (4.72, 1.98), (x1 + 1.5, 1.98), (x1 + 1.5, y1)], color='orange', w=2.25); s.text(x2 + BW + .32, 2.52, 1.6, .32, "відмова банку", 15, 'orange')
     for i, t in enumerate(["Оформити замовлення", "Прийняти оплату", "Зібрати товар", "Видати товар"], 1):
-        x, y = A0[i]; s.fbox(x, y, BW, BH, t, str(i), 'A2' if i == 2 and stage >= 9 else '', 16, 'orangeL' if i in hl else 'blueL', 'orange' if i in hl else 'blue')
+        x, y = A0[i]; s.fbox(x, y, BW, BH, t, str(i), f'A{i}' if stage >= 9 else '', 16, 'orangeL' if i in hl else 'blueL', 'orange' if i in hl else 'blue')
 
 def a2(s, codes=True):
     """Діаграма A2 «Прийняти оплату»."""
