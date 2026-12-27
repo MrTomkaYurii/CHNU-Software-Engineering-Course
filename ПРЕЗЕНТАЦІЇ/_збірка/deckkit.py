@@ -112,7 +112,7 @@ def line(sh, spec, w=1.0, dash=None):
     if spec is None: sh.line.fill.background()
     else:
         sh.line.fill.solid(); _color(sh.line.color, spec); sh.line.width = Pt(w)
-        if dash: sh.line.dash_style = {'dash': MSO_LINE.DASH, 'dot': MSO_LINE.ROUND_DOT}[dash]
+        if dash: sh.line.dash_style = {'dash': MSO_LINE.DASH, 'dot': MSO_LINE.ROUND_DOT, 'dashdot': MSO_LINE.DASH_DOT}[dash]
 def _noshadow(sh):
     st = sh._element.find(qn('p:style'))
     if st is not None: sh._element.remove(st)
