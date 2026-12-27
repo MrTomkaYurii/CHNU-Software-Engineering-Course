@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="uk">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Каса · Система замовлень</title><link rel="stylesheet" href="shop.css"></head>
+<body>
+<header><strong>Система замовлень</strong><a href="/">Каталог</a><a href="/staff.html">Для касира</a></header>
+<main>
+  <form id="login" novalidate>
+    <h1>Вхід касира</h1>
+    <label for="user">Логін</label><input id="user" data-testid="login" autocomplete="username">
+    <label for="password">Пароль</label><input id="password" data-testid="password" type="password" autocomplete="current-password">
+    <p><button data-testid="sign-in">Увійти</button></p>
+  </form>
+  <section id="work" hidden>
+    <h1>Замовлення магазину</h1>
+    <table><thead><tr><th>Номер</th><th>Покупець</th><th>Товарів</th><th>Стан</th><th></th></tr></thead><tbody id="orders" data-testid="store-orders"></tbody></table>
+    <p><button id="refresh" class="quiet" data-testid="refresh">Оновити</button></p>
+  </section>
+  <p id="error" class="error" role="alert" data-testid="error"></p>
+</main>
+<script src="shop.js"></script>
+<script>
+const auth = () => ({ Authorization: 'Bearer ' + sessionStorage.getItem('token') });
+
+async function load() {
+  const result = await api('GET', '/api/store/orders', null, auth());
+  $('login').hidden = result.ok; $('work').hidden = !result.ok;
+  if (!result.ok) return;
+  $('orders').replaceChildren(...result.data.map(o => {
+    const act = document.createElement('button');
+    act.className = 'quiet';
+    act.textContent = o.state === 'Paid' ? 'Зібрано' : 'Видати';
+    act.dataset.testid = (o.state === 'Paid' ? 'ready-' : 'issue-') + o.number;
+    act.onclick = () => o.state === 'Paid' ? send(o.number, 'ready', {}) : issue(o.number);
+    return row([o.number, o.recipientName, String(o.quantity), states[o.state], act], 'order-' + o.number);
+  }));
+}
+
+async function send(number, action, body) {
+  const result = await api('POST', `/api/store/orders/${number}/${action}`, body, auth());
+  $('error').textContent = result.ok ? '' : explain(result);
+  load();
+}
+function issue(number) {
+  const code = prompt('Код видачі для ' + number);
+  if (code !== null) send(number, 'issue', { code });
+}
+
+$('refresh').onclick = load;
+$('login').onsubmit = async event => {
+  event.preventDefault();
+  const result = await api('POST', '/api/auth/login', { login: $('user').value, password: $('password').value });
+  $('error').textContent = result.ok ? '' : explain(result);
+  if (result.ok) { sessionStorage.setItem('token', result.data.token); load(); }
+};
+if (sessionStorage.getItem('token')) load();
+</script>
+</body>
+</html>

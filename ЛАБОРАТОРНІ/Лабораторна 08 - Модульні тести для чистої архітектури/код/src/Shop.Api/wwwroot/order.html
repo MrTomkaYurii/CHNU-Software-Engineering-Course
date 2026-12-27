@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="uk">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Замовлення · Система замовлень</title><link rel="stylesheet" href="shop.css"></head>
+<body>
+<header><strong>Система замовлень</strong><a href="/">Каталог</a><a href="/staff.html">Для касира</a></header>
+<main>
+  <h1>Замовлення <span id="number" data-testid="order-number"></span></h1>
+  <p>Стан: <strong id="state" data-testid="order-state"></strong></p>
+  <p id="codeline" hidden>Код видачі: <span id="code" class="code" data-testid="pickup-code"></span></p>
+  <table><tbody id="items" data-testid="order-items"></tbody></table>
+  <p>Разом: <strong id="total" data-testid="order-total"></strong></p>
+  <section id="payment" hidden><h2>Оплата</h2><iframe id="bank" name="bank" title="Сторінка банку" data-testid="bank-frame"></iframe></section>
+  <p id="error" class="error" role="alert" data-testid="error"></p>
+  <button id="cancel" class="quiet" data-testid="cancel-order" hidden>Скасувати замовлення</button>
+</main>
+<script src="shop.js"></script>
+<script>
+const number = new URLSearchParams(location.search).get('number');
+const phone = sessionStorage.getItem('phone') ?? '';
+
+async function load() {
+  const result = await api('GET', `/api/orders/${encodeURIComponent(number)}?phone=${encodeURIComponent(phone)}`);
+  if (!result.ok) { $('error').textContent = explain(result); return; }
+  const o = result.data;
+  $('number').textContent = o.number;
+  $('state').textContent = states[o.state];
+  $('total').textContent = money(o.total);
+  $('items').replaceChildren(...o.items.map(i => row([i.name, i.quantity + ' шт.', money(i.subtotal)], 'item-' + i.sku)));
+  $('codeline').hidden = !o.pickupCode;
+  $('code').textContent = o.pickupCode ?? '';
+  $('cancel').hidden = !['Placed', 'Paid', 'Ready'].includes(o.state);
+  $('payment').hidden = o.state !== 'Placed';
+  if (o.state === 'Placed' && !$('bank').src) $('bank').src = sessionStorage.getItem('payment') || `/bank.html?order=${o.number}&amount=${o.total}`;
+}
+
+window.addEventListener('message', event => { if (event.origin === location.origin && event.data === 'paid') load(); });
+$('cancel').onclick = async () => {
+  if (!confirm('Скасувати замовлення ' + number + '?')) return;
+  const result = await api('POST', `/api/orders/${encodeURIComponent(number)}/cancel`, { phone });
+  $('error').textContent = result.ok ? '' : explain(result);
+  load();
+};
+load();
+</script>
+</body>
+</html>

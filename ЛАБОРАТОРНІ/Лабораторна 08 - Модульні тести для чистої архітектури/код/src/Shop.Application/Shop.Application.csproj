@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\Shop.Domain\Shop.Domain.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Квадратні дужки фіксують версію: починаючи з 13.0 MediatR має іншу, платну для компаній ліцензію -->
+    <PackageReference Include="MediatR" Version="[12.5.0]" />
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="12.2.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.16" />
+  </ItemGroup>
+</Project>

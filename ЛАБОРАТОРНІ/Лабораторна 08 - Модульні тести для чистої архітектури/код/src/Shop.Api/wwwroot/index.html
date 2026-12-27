@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="uk">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Каталог · Система замовлень</title><link rel="stylesheet" href="shop.css"></head>
+<body>
+<header><strong>Система замовлень</strong><a href="/">Каталог</a><a href="/staff.html">Для касира</a><a href="/swagger">API</a></header>
+<main class="columns">
+  <section>
+    <h1>Каталог</h1>
+    <label for="store">Магазин</label>
+    <select id="store" data-testid="store"><option value="1">№ 1, вул. Головна</option><option value="2">№ 2, вул. Руська</option></select>
+    <table><thead><tr><th>Товар</th><th>Ціна</th><th>Наявність</th><th></th></tr></thead><tbody id="catalog" data-testid="catalog"></tbody></table>
+  </section>
+  <section>
+    <h2>Кошик</h2>
+    <p id="empty" class="muted" data-testid="cart-empty">Кошик порожній</p>
+    <table><tbody id="cart" data-testid="cart"></tbody></table>
+    <p>Разом: <strong id="total" data-testid="total">0,00 грн</strong></p>
+    <form id="checkout" novalidate>
+      <label for="name">Ім'я</label><input id="name" data-testid="name" autocomplete="name">
+      <label for="phone">Телефон</label><input id="phone" data-testid="phone" placeholder="+380XXXXXXXXX">
+      <label for="email">Пошта</label><input id="email" data-testid="email" type="email">
+      <p id="error" class="error" role="alert" data-testid="error"></p>
+      <button data-testid="place-order">Оформити замовлення</button>
+    </form>
+  </section>
+</main>
+<script src="shop.js"></script>
+<script>
+const names = { Available: 'є', Low: 'закінчується', None: 'немає' };
+const cart = new Map();
+let goods = [];
+
+async function load() {
+  goods = (await api('GET', '/api/catalog?storeId=' + $('store').value)).data;
+  $('catalog').replaceChildren(...goods.map(g => {
+    const add = document.createElement('button');
+    add.textContent = 'У кошик'; add.className = 'quiet'; add.disabled = g.availability === 'None';
+    add.dataset.testid = 'add-' + g.sku;
+    add.onclick = () => { cart.set(g.sku, (cart.get(g.sku) ?? 0) + 1); draw(); };
+    return row([g.name, money(g.price), names[g.availability], add], 'product-' + g.sku);
+  }));
+  draw();
+}
+
+function draw() {
+  $('empty').hidden = cart.size > 0;
+  let total = 0;
+  $('cart').replaceChildren(...[...cart].map(([sku, quantity]) => {
+    const g = goods.find(x => x.sku === sku);
+    total += g.price * quantity;
+    const input = Object.assign(document.createElement('input'), { type: 'number', value: quantity, className: 'qty' });
+    input.dataset.testid = 'quantity-' + sku;
+    input.setAttribute('aria-label', 'Кількість: ' + g.name);
+    input.onchange = () => { cart.set(sku, Number(input.value)); draw(); };
+    const remove = Object.assign(document.createElement('button'), { textContent: 'Вилучити', className: 'quiet' });
+    remove.dataset.testid = 'remove-' + sku;
+    remove.onclick = () => { cart.delete(sku); draw(); };
+    return row([g.name, input, remove], 'cart-' + sku);
+  }));
+  $('total').textContent = money(total);
+}
+
+$('store').onchange = load;
+$('checkout').onsubmit = async event => {
+  event.preventDefault();
+  $('error').textContent = '';
+  const phone = $('phone').value;
+  const result = await api('POST', '/api/orders', {
+    storeId: Number($('store').value), name: $('name').value, phone, email: $('email').value,
+    lines: [...cart].map(([sku, quantity]) => ({ sku, quantity }))
+  });
+  if (!result.ok) { $('error').textContent = explain(result); return; }
+  sessionStorage.setItem('phone', phone);
+  sessionStorage.setItem('payment', result.data.paymentPage ?? '');
+  location.href = '/order.html?number=' + result.data.orderNumber;
+};
+load();
+</script>
+</body>
+</html>
