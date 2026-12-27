@@ -1,0 +1,132 @@
+# Повний конвеєр крамниці: перевірити, запакувати, розгорнути в тимчасовому кластері, опублікувати.
+name: CI
+on:
+  push:
+    branches: [main, "demo/**"]
+    paths-ignore: ["**.md"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read                          # решту прав вимкнено; хто потребує більше, просить сам
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}     # нова зміна скасовує застарілу перевірку
+
+env:
+  VERSION: 1.${{ github.run_number }}.0
+
+jobs:
+  test:
+    name: Збірка й тести
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: { persist-credentials: false }
+      - uses: ./.github/actions/dotnet
+      - name: Оформлення коду
+        run: dotnet format Shop.slnx --verify-no-changes --no-restore
+      - name: Збірка, попередження є помилками
+        run: dotnet build Shop.slnx -c Release --no-restore
+      - name: Тести
+        run: >
+          dotnet test Shop.slnx -c Release --no-build
+          --collect "XPlat Code Coverage" --logger trx --results-directory reports
+      - name: Покриття, не менше 80 % рядків
+        run: |
+          dotnet tool restore
+          dotnet reportgenerator -reports:'reports/**/coverage.cobertura.xml' -targetdir:reports/coverage \
+            -reporttypes:'MarkdownSummaryGithub;Html' -assemblyfilters:'+Shop.*;-*Tests' \
+            minimumCoverageThresholds:lineCoverage=80
+      - name: Звіт на сторінку запуску
+        if: ${{ !cancelled() }}            # і тоді, коли тести впали
+        run: cat reports/coverage/SummaryGithub.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: ${{ !cancelled() }}
+        with: { name: reports, path: reports, retention-days: 7 }
+
+  image:
+    name: Образ ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        include:
+          - { name: shop-api, project: Shop.Api }
+          - { name: shop-worker, project: Shop.Worker }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: { persist-credentials: false }
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
+      - name: Зібрати
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
+        with:
+          context: .
+          build-args: PROJECT=${{ matrix.project }}
+          tags: ${{ matrix.name }}:${{ env.VERSION }}
+          outputs: type=docker,dest=${{ runner.temp }}/${{ matrix.name }}.tar
+          cache-from: type=gha,scope=${{ matrix.name }}
+          cache-to: type=gha,scope=${{ matrix.name }},mode=max
+      - name: Перевірити на вразливості
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          input: ${{ runner.temp }}/${{ matrix.name }}.tar
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: 1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with: { name: "${{ matrix.name }}", path: "${{ runner.temp }}/${{ matrix.name }}.tar", retention-days: 1 }
+
+  acceptance:
+    name: Розгорнути й перевірити
+    needs: [test, image]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with: { pattern: shop-*, merge-multiple: true }
+      - name: Тимчасовий кластер
+        run: |
+          kind create cluster --wait 60s
+          kind load image-archive shop-api.tar
+          kind load image-archive shop-worker.tar
+      - name: Розгорнути
+        run: helm upgrade --install shop chart --set version=$VERSION --atomic --timeout 4m
+      - name: Димовий тест
+        run: |
+          kubectl port-forward svc/api 8080:80 > /dev/null &
+          curl -s --retry 10 --retry-connrefused --retry-delay 1 localhost:8080/ | tee answer.json
+          grep -q "\"version\":\"$VERSION\"" answer.json          # розгорнуто саме нашу версію
+          id=$(curl -s localhost:8080/orders --json '{"phone":"+380501112233","sku":"TEA","quantity":2}' | jq .id)
+          for i in $(seq 20); do
+            status=$(curl -s localhost:8080/orders/$id | jq -r .status)
+            [ "$status" = "зібрано" ] && echo "замовлення $id: $status" && exit 0
+            sleep 1
+          done
+          echo "::error::Замовлення $id так і не зібрано, стан: $status"; exit 1
+      - name: Якщо впало, чому
+        if: failure()
+        run: kubectl get pods,events; kubectl logs -l app=api --tail 50
+
+  publish:
+    name: Опублікувати ${{ matrix.name }}
+    if: github.ref == 'refs/heads/main'                  # лише з головної гілки
+    needs: acceptance
+    runs-on: ubuntu-24.04
+    permissions: { contents: read, packages: write }     # право писати до реєстру має лише це завдання
+    strategy:
+      matrix: { name: [shop-api, shop-worker] }
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with: { name: "${{ matrix.name }}" }
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
+        with: { registry: ghcr.io, username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}" }
+      - name: Той самий образ, який щойно перевірили
+        run: |
+          target=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/${{ matrix.name }}:$VERSION
+          docker load -i ${{ matrix.name }}.tar
+          docker tag ${{ matrix.name }}:$VERSION $target && docker push $target
