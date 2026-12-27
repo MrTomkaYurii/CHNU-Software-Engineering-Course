@@ -34,6 +34,16 @@ class Lab(G.Doc):
 
 class Zvit(Lab): HEAD = 'Звіт до лабораторної роботи 2'; SUB = TITLE
 
+def nbh(t):
+    """нерозривний дефіс у номерах SZ-7, ФВ-3.1; у запитах (моноширинний текст) дефіс лишається звичайним, щоб їх можна було копіювати"""
+    return ''.join(p if p.startswith('`') else re.sub(r'\b(SZ|ФВ|ВВ|НФВ)-(?=\d)', '\\1\u2011', p) for p in re.split(r'(```.*?```|`[^`\n]+`)', t, flags=re.S))
+
+def glue(x):
+    """абзац-вступ не відривається від списку під ним"""
+    P = x.d.paragraphs
+    for a, b in zip(P, P[1:]):
+        if a.style.name == 'Body Text' and b.style.name.startswith('List') and a._p.getnext() is b._p: a.paragraph_format.keep_with_next = True
+
 def pdf(docx, out):
     t = tempfile.mkdtemp()
     subprocess.run(['soffice', '--headless', f'-env:UserInstallation=file://{t}/p', '--convert-to', 'pdf:writer_pdf_Export:{"ExportBookmarks":{"type":"boolean","value":"true"},"UseTaggedPDF":{"type":"boolean","value":"true"}}', '--outdir', t, docx], check=True, capture_output=True)
@@ -45,7 +55,7 @@ if __name__ == '__main__':
     src = '\n'.join(open(f, encoding='utf-8').read() for f in sorted(glob.glob(D + '/text/0*.md')))
     out = os.path.join(LAB, NAME); pages = None
     for _ in range(3):
-        x = Lab(2, Lab.HEAD, Lab.SUB, LAB + '/рисунки'); x.pages = pages; x.build(src); x.save(out + '.docx'); pdf(out + '.docx', out + '.pdf')
+        x = Lab(2, Lab.HEAD, Lab.SUB, LAB + '/рисунки'); x.pages = pages; x.build(nbh(src)); glue(x); x.save(out + '.docx'); pdf(out + '.docx', out + '.pdf')
         d = pymupdf.open(out + '.pdf'); new = [tuple(e) for e in d.get_toc() if e[0] <= 2]
         if new == pages: break
         pages = new
