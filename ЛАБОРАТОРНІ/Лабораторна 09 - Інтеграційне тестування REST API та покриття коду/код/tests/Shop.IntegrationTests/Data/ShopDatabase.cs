@@ -7,7 +7,7 @@ using Shop.Infrastructure.Persistence;
 
 namespace Shop.IntegrationTests.Data;
 
-/// <summary>Нова порожня база SQLite в пам'яті. База живе, доки відкрите з'єднання.</summary>
+/// <summary>Нова порожня база SQLite в пам'яті. Живе, доки відкрите з'єднання.</summary>
 public sealed class SqliteDatabase : IDisposable
 {
     private readonly SqliteConnection connection = new("Data Source=:memory:");
@@ -30,7 +30,7 @@ public static class Sample
 {
     public static readonly DateTimeOffset Noon = new(2026, 3, 10, 12, 0, 0, TimeSpan.Zero);
 
-    /// <summary>Замовлення на 2 чаї й 1 каву: 2 × 120,50 + 310 = 551 грн. Резерв до 12:30.</summary>
+    /// <summary>2 чаї й 1 кава: 2 × 120,50 + 310 = 551 грн. Резерв до 12:30.</summary>
     public static Order Order(string number, int storeId = 1) => Domain.Orders.Order.Place(
         number, storeId,
         new Recipient("Олена", PhoneNumber.Parse("+380501234567"), "olena@example.com"),
@@ -48,5 +48,6 @@ public static class Sample
         return order;
     }
 
-    public static StockItem Stock(string sku, int left, int storeId = 1) => new(storeId, sku, left);
+    public static StockItem Stock(string sku, int left, int storeId = 1) =>
+        new(storeId, sku, left);
 }

@@ -1,10 +1,11 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text;
+using System.Text.Json;
 
 namespace Shop.IntegrationTests.Api;
 
-/// <summary>Кожна відмова має правильний код, сталу форму problem+json і не розповідає зайвого.</summary>
+/// <summary>Відмова має правильний код, сталу форму і не розповідає зайвого.</summary>
 public sealed class ErrorTests : IClassFixture<ShopApp>
 {
     private readonly ShopApp app;
@@ -21,12 +22,15 @@ public sealed class ErrorTests : IClassFixture<ShopApp>
     [Fact]
     public async Task Place_BadPhoneAndQuantity_Returns400NamingFields()
     {
-        var answer = await http.PostAsJsonAsync("/api/orders", Requests.Order(quantity: 0, phone: "0501234567"), Ct);
+        var bad = Requests.Order(quantity: 0, phone: "0501234567");
+
+        var answer = await http.PostAsJsonAsync("/api/orders", bad, Ct);
 
         var problem = await ProblemAsync(answer, 400, "Запит містить помилки");
         var errors = problem.GetProperty("errors");
         errors.GetProperty("Phone")[0].GetString().Should().Contain("+380");
-        errors.EnumerateObject().Select(e => e.Name).Should().BeEquivalentTo("Phone", "Lines[0].Quantity");
+        errors.EnumerateObject().Select(e => e.Name)
+            .Should().BeEquivalentTo("Phone", "Lines[0].Quantity");
     }
 
     [Fact]
@@ -42,7 +46,9 @@ public sealed class ErrorTests : IClassFixture<ShopApp>
     [Fact]
     public async Task Place_UnknownProduct_Returns404()
     {
-        var answer = await http.PostAsJsonAsync("/api/orders", Requests.Order(sku: "NOPE"), Ct);
+        var order = Requests.Order(sku: "NOPE");
+
+        var answer = await http.PostAsJsonAsync("/api/orders", order, Ct);
 
         var problem = await ProblemAsync(answer, 404, "Не знайдено");
         problem.Text("detail").Should().Contain("NOPE");
@@ -53,12 +59,13 @@ public sealed class ErrorTests : IClassFixture<ShopApp>
     {
         var number = await http.PlaceAsync();
 
-        var foreign = await http.GetAsync($"/api/orders/{number}?phone=%2B380671112233", Ct);
-        var missing = await http.GetAsync($"/api/orders/Z-9999?phone={Requests.PhoneInUrl}", Ct);
+        var foreign = await GetAsync(number, "%2B380671112233");
+        var missing = await GetAsync("Z-9999", Requests.PhoneInUrl);
 
         var first = await ProblemAsync(foreign, 404, "Не знайдено");
         var second = await ProblemAsync(missing, 404, "Не знайдено");
-        first.Text("detail")!.Replace(number, "№").Should().Be(second.Text("detail")!.Replace("Z-9999", "№"));
+        first.Text("detail").Should().Be($"Замовлення «{number}» не знайдено");
+        second.Text("detail").Should().Be("Замовлення «Z-9999» не знайдено");
     }
 
     [Fact]
@@ -92,13 +99,18 @@ public sealed class ErrorTests : IClassFixture<ShopApp>
 
         answer.StatusCode.Should().Be(HttpStatusCode.InternalServerError);
         var text = await answer.Content.ReadAsStringAsync(Ct);
-        text.Should().NotContain("qwerty").And.NotContain("InvalidOperationException").And.NotContain("   at ");
+        text.Should().NotContain("qwerty").And.NotContain("Exception");
     }
 
-    private static async Task<System.Text.Json.JsonElement> ProblemAsync(HttpResponseMessage answer, int status, string title)
+    private Task<HttpResponseMessage> GetAsync(string number, string phone) =>
+        http.GetAsync($"/api/orders/{number}?phone={phone}", Ct);
+
+    private static async Task<JsonElement> ProblemAsync(
+        HttpResponseMessage answer, int status, string title)
     {
         ((int)answer.StatusCode).Should().Be(status);
-        answer.Content.Headers.ContentType?.MediaType.Should().Be("application/problem+json");
+        var type = answer.Content.Headers.ContentType?.MediaType;
+        type.Should().Be("application/problem+json");
         var problem = await answer.JsonAsync();
         problem.GetProperty("status").GetInt32().Should().Be(status);
         problem.Text("title").Should().Be(title);

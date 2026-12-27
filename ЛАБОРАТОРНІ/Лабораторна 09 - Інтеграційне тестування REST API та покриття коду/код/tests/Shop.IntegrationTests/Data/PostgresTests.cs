@@ -14,13 +14,14 @@ namespace Shop.IntegrationTests.Data;
 /// </summary>
 public sealed class PostgresFixture : IAsyncLifetime
 {
-    private readonly PostgreSqlContainer container = new PostgreSqlBuilder("postgres:17-alpine").Build();
+    private PostgreSqlContainer? container;
     public string? Unavailable { get; private set; }
 
     public async ValueTask InitializeAsync()
     {
         try
         {
+            container = new PostgreSqlBuilder("postgres:17-alpine").Build();
             await container.StartAsync();
         }
         catch (Exception e) when (Environment.GetEnvironmentVariable("CI") is null)
@@ -33,9 +34,11 @@ public sealed class PostgresFixture : IAsyncLifetime
     }
 
     public ShopDbContext NewContext() =>
-        new(new DbContextOptionsBuilder<ShopDbContext>().UseNpgsql(container.GetConnectionString()).Options);
+        new(new DbContextOptionsBuilder<ShopDbContext>()
+            .UseNpgsql(container!.GetConnectionString()).Options);
 
-    public ValueTask DisposeAsync() => container.DisposeAsync();
+    public ValueTask DisposeAsync() =>
+        container?.DisposeAsync() ?? ValueTask.CompletedTask;
 }
 
 [Trait("Потребує", "Docker")]
@@ -43,7 +46,8 @@ public sealed class PostgresTests(PostgresFixture postgres) : IClassFixture<Post
 {
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
 
-    private void RequireDocker() => Assert.SkipWhen(postgres.Unavailable is not null, postgres.Unavailable ?? "");
+    private void RequireDocker() =>
+        Assert.SkipWhen(postgres.Unavailable is not null, postgres.Unavailable ?? "");
 
     [Fact]
     public async Task Order_SavedAndRead_IsWhole()
@@ -87,8 +91,9 @@ public sealed class PostgresTests(PostgresFixture postgres) : IClassFixture<Post
         while (true)
         {
             await using var db = postgres.NewContext();
-            var shortages = await new StockStore(db).TryReserveAsync(
-                $"B-{buyer}", 1, [new OrderItem("TEN", "Останні десять", new Money(1m), 1)], Ct);
+            var item = new OrderItem("TEN", "Останні десять", new Money(1m), 1);
+            var shortages = await new StockStore(db)
+                .TryReserveAsync($"B-{buyer}", 1, [item], Ct);
             if (shortages.Count > 0)
                 return false;
             try

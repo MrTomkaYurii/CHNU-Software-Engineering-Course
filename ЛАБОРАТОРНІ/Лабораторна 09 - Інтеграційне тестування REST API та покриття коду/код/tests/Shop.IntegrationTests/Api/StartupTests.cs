@@ -4,7 +4,7 @@ using System.Text.Json;
 
 namespace Shop.IntegrationTests.Api;
 
-/// <summary>Чи застосунок узагалі зібрано: служби знайдено, база відповідає, адреси існують.</summary>
+/// <summary>Чи зібрано застосунок: служби знайдено, база є, адреси існують.</summary>
 public sealed class StartupTests(ShopApp app) : IClassFixture<ShopApp>
 {
     private readonly HttpClient http = app.CreateClient();
@@ -28,8 +28,8 @@ public sealed class StartupTests(ShopApp app) : IClassFixture<ShopApp>
         var goods = await http.GetFromJsonAsync<JsonElement>("/api/catalog?storeId=1", Ct);
 
         goods.GetArrayLength().Should().Be(6);
-        var tea = goods.EnumerateArray().Single(g => g.GetProperty("sku").GetString() == "TEA-01");
+        var tea = goods.EnumerateArray().Single(g => g.Text("sku") == "TEA-01");
         tea.GetProperty("price").GetDecimal().Should().Be(120.50m);
-        tea.GetProperty("availability").GetString().Should().Be("Available");
+        tea.Text("availability").Should().Be("Available");
     }
 }

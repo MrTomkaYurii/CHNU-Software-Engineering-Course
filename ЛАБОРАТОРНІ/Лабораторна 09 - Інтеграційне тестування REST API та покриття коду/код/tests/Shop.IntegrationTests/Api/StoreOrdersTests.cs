@@ -2,7 +2,7 @@ using System.Net;
 
 namespace Shop.IntegrationTests.Api;
 
-/// <summary>Робоче місце касира. Перший тест закриває гілку, яку знайшов звіт про покриття.</summary>
+/// <summary>Робоче місце касира. Гілку для першого тесту підказав звіт.</summary>
 public sealed class StoreOrdersTests : IClassFixture<ShopApp>
 {
     private readonly ShopApp app;
@@ -22,13 +22,13 @@ public sealed class StoreOrdersTests : IClassFixture<ShopApp>
         var number = await buyer.PlaceAsync();
         await app.CreateBankClient().PayAsync(number, 241m);
         var cashier = await app.SignInAsync("cashier1");
-        app.Mail.Reset();                                      // лист про оплату вже не цікавить
+        app.Mail.Reset();   // лист про оплату вже не цікавить
 
         var first = await cashier.PostAsync($"/api/store/orders/{number}/ready", null, Ct);
         var second = await cashier.PostAsync($"/api/store/orders/{number}/ready", null, Ct);
 
         first.StatusCode.Should().Be(HttpStatusCode.NoContent);
         second.StatusCode.Should().Be(HttpStatusCode.NoContent);
-        app.Mail.Letters.Should().ContainSingle();             // покупця не турбуємо двічі
+        app.Mail.Letters.Should().ContainSingle();   // покупця не турбуємо двічі
     }
 }

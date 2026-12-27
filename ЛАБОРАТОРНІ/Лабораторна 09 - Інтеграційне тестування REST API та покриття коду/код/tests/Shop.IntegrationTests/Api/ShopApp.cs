@@ -1,5 +1,4 @@
 using System.Collections.Concurrent;
-using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -18,7 +17,8 @@ using Shop.Domain.Orders;
 namespace Shop.IntegrationTests.Api;
 
 /// <summary>
-/// Увесь застосунок у пам'яті. Справжні: маршрути, права, JSON, конвеєр MediatR, Entity Framework, SQL.
+/// Увесь застосунок у пам'яті.
+/// Справжні: маршрути, права, JSON, конвеєр MediatR, Entity Framework, SQL.
 /// Замінено те, що нам не належить або не слухається: банк, пошту, годинник.
 /// </summary>
 public sealed class ShopApp : WebApplicationFactory<Program>
@@ -27,12 +27,14 @@ public sealed class ShopApp : WebApplicationFactory<Program>
     public const string BankKey = "key-for-tests";
 
     // База в пам'яті живе, доки до неї відкрито хоч одне з'єднання. Ці два тримаємо самі.
-    private readonly SqliteConnection live = new($"Data Source=shop-{Guid.NewGuid():N};Mode=Memory;Cache=Shared");
+    private readonly SqliteConnection live = new(
+        $"Data Source=shop-{Guid.NewGuid():N};Mode=Memory;Cache=Shared");
     private readonly SqliteConnection snapshot = new("Data Source=:memory:");
 
     public FakeBank Bank { get; } = new();
     public Mailbox Mail { get; } = new();
-    public FakeTimeProvider Clock { get; } = new(new DateTimeOffset(2026, 3, 10, 12, 0, 0, TimeSpan.Zero));
+    public FakeTimeProvider Clock { get; } = new(
+        new DateTimeOffset(2026, 3, 10, 12, 0, 0, TimeSpan.Zero));
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
@@ -47,24 +49,25 @@ public sealed class ShopApp : WebApplicationFactory<Program>
             services.RemoveAll<IPaymentGateway>().AddSingleton<IPaymentGateway>(Bank);
             services.RemoveAll<INotifier>().AddSingleton<INotifier>(Mail);
             services.RemoveAll<TimeProvider>().AddSingleton<TimeProvider>(Clock);
-            // Строк токена бібліотека звіряє зі справжнім годинником. Змушуємо дивитися на наш.
-            services.PostConfigure<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme, options =>
+            // Строк токена бібліотека звіряє зі справжнім годинником, а треба з нашим.
+            services.PostConfigure<JwtBearerOptions>("Bearer", options =>
                 options.TokenValidationParameters.LifetimeValidator = (from, to, _, _) =>
-                    from <= Clock.GetUtcNow().UtcDateTime && Clock.GetUtcNow().UtcDateTime < to);
+                    from <= Clock.GetUtcNow().UtcDateTime
+                    && Clock.GetUtcNow().UtcDateTime < to);
         });
     }
 
     protected override IHost CreateHost(IHostBuilder builder)
     {
-        var host = base.CreateHost(builder);                   // Program.cs створив таблиці й навчальні дані
+        var host = base.CreateHost(builder);   // Program.cs створив таблиці й дані
         live.BackupDatabase(snapshot);
         return host;
     }
 
-    /// <summary>Повертає базу, банк і пошту до початкового вигляду. Викликають перед кожним тестом.</summary>
+    /// <summary>База, банк і пошта як на початку. Викликають перед кожним тестом.</summary>
     public void Reset()
     {
-        _ = Services;                                          // перше звернення запускає застосунок
+        _ = Services;   // перше звернення запускає застосунок
         snapshot.BackupDatabase(live);
         Bank.Reset();
         Mail.Reset();
@@ -74,10 +77,11 @@ public sealed class ShopApp : WebApplicationFactory<Program>
     public async Task<HttpClient> SignInAsync(string login)
     {
         var http = CreateClient();
-        var answer = await http.PostAsJsonAsync("/api/auth/login", new { login, password = Password });
+        var body = new { login, password = Password };
+        var answer = await http.PostAsJsonAsync("/api/auth/login", body);
         answer.EnsureSuccessStatusCode();
-        var token = (await answer.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("token").GetString();
-        http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+        var token = (await answer.Content.ReadFromJsonAsync<JsonElement>()).Text("token");
+        http.DefaultRequestHeaders.Authorization = new("Bearer", token);
         return http;
     }
 
@@ -105,9 +109,9 @@ public sealed class FakeBank : IPaymentGateway
     public Exception? Failure { get; set; }
     public ConcurrentQueue<(string Operation, decimal Amount)> Refunds { get; } = [];
 
-    public Task<string> StartAsync(string orderNumber, Money amount, CancellationToken ct) =>
+    public Task<string> StartAsync(string number, Money amount, CancellationToken ct) =>
         Failure is null
-            ? Task.FromResult($"https://bank.invalid/{orderNumber}")
+            ? Task.FromResult($"https://bank.invalid/{number}")
             : Task.FromException<string>(Failure);
 
     public Task RefundAsync(string operationId, Money amount, CancellationToken ct)

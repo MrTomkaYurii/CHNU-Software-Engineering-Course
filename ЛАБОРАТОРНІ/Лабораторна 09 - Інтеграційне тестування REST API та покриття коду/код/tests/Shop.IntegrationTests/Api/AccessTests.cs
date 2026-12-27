@@ -3,7 +3,7 @@ using System.Net.Http.Json;
 
 namespace Shop.IntegrationTests.Api;
 
-/// <summary>Хто що може. 401: система не знає, хто ви. 403: знає, але вам не можна.</summary>
+/// <summary>Хто що може. 401: система не знає, хто ви. 403: знає, але не можна.</summary>
 public sealed class AccessTests : IClassFixture<ShopApp>
 {
     private readonly ShopApp app;
@@ -33,7 +33,8 @@ public sealed class AccessTests : IClassFixture<ShopApp>
     {
         var http = await app.SignInAsync("cashier1");
         var token = http.DefaultRequestHeaders.Authorization!.Parameter!;
-        http.DefaultRequestHeaders.Authorization = new("Bearer", token[..^4] + "AAAA");       // зіпсовано підпис
+        var forged = token[..^4] + "AAAA";   // зіпсовано підпис
+        http.DefaultRequestHeaders.Authorization = new("Bearer", forged);
 
         var answer = await http.GetAsync("/api/store/orders", Ct);
 
@@ -68,8 +69,11 @@ public sealed class AccessTests : IClassFixture<ShopApp>
         if (key is not null)
             http.DefaultRequestHeaders.TryAddWithoutValidation("X-Bank-Key", key);
 
-        var answer = await http.PostAsJsonAsync("/api/payments",
-            new { orderNumber = number, operationId = "op-1", amount = 241, approved = true }, Ct);
+        var message = new
+        {
+            orderNumber = number, operationId = "op-1", amount = 241, approved = true
+        };
+        var answer = await http.PostAsJsonAsync("/api/payments", message, Ct);
 
         answer.StatusCode.Should().Be(HttpStatusCode.Unauthorized);
         (await http.OrderAsync(number)).Text("state").Should().Be("Placed");

@@ -7,10 +7,10 @@ using Shop.Infrastructure.Persistence;
 
 namespace Shop.IntegrationTests.Data;
 
-/// <summary>Сховище замовлень на справжньому SQL. Пишемо одним контекстом, читаємо іншим.</summary>
+/// <summary>Сховище на справжньому SQL. Пишемо одним контекстом, читаємо іншим.</summary>
 public sealed class OrderRepositoryTests : IDisposable
 {
-    private readonly SqliteDatabase database = new();          // нова база для кожного тесту
+    private readonly SqliteDatabase database = new();   // нова база для кожного тесту
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
 
     public void Dispose() => database.Dispose();
@@ -27,7 +27,7 @@ public sealed class OrderRepositoryTests : IDisposable
     {
         await SaveAsync(Sample.Paid("Z-0001", "7315"));
 
-        await using var db = database.NewContext();            // інший контекст: читаємо базу, а не пам'ять
+        await using var db = database.NewContext();   // інший контекст: читаємо базу
         var order = await new OrderRepository(db).FindAsync("Z-0001", Ct);
 
         order.Should().NotBeNull();
@@ -54,11 +54,12 @@ public sealed class OrderRepositoryTests : IDisposable
     }
 
     [Theory]
-    [InlineData(-1, false)]                                    // за мілісекунду до строку
-    [InlineData(0, true)]                                      // рівно в строк
+    [InlineData(-1, false)]   // за мілісекунду до строку
+    [InlineData(0, true)]   // рівно в строк
     public async Task Expired_AroundDeadline_FollowsBorder(int milliseconds, bool found)
     {
-        await SaveAsync(Sample.Order("Z-0001"), Sample.Paid("Z-0002", "1111"));                  // оплаченого немає ніколи
+        var paid = Sample.Paid("Z-0002", "1111");   // не прострочиться ніколи
+        await SaveAsync(Sample.Order("Z-0001"), paid);
 
         await using var db = database.NewContext();
         var expired = await new OrderRepository(db).ExpiredAsync(
@@ -75,7 +76,8 @@ public sealed class OrderRepositoryTests : IDisposable
         var issued = Sample.Paid("Z-0004", "4444");
         issued.MarkReady();
         issued.Issue(1, "4444", Sample.Noon);
-        await SaveAsync(ready, issued, Sample.Order("Z-0001"), Sample.Paid("Z-0002", "2222"),
+        await SaveAsync(ready, issued,
+            Sample.Order("Z-0001"), Sample.Paid("Z-0002", "2222"),
             Sample.Paid("Z-0005", "5555", storeId: 2));
 
         await using var db = database.NewContext();
@@ -91,7 +93,7 @@ public sealed class OrderRepositoryTests : IDisposable
         await using var cancelling = database.NewContext();
         await using var paying = database.NewContext();
         var first = await cancelling.Orders.SingleAsync(Ct);
-        var second = await paying.Orders.SingleAsync(Ct);      // обидва бачать «оформлене»
+        var second = await paying.Orders.SingleAsync(Ct);   // обидва бачать «оформлене»
 
         first.Cancel();
         await ((IUnitOfWork)cancelling).SaveChangesAsync(Ct);

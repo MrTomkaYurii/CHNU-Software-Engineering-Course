@@ -14,7 +14,7 @@ public sealed class OrderLifecycleTests : IClassFixture<ShopApp>
     public OrderLifecycleTests(ShopApp app)
     {
         this.app = app;
-        app.Reset();                                           // xUnit викликає конструктор перед кожним тестом
+        app.Reset();   // xUnit викликає конструктор перед кожним тестом
         buyer = app.CreateClient();
         bank = app.CreateBankClient();
     }
@@ -22,9 +22,11 @@ public sealed class OrderLifecycleTests : IClassFixture<ShopApp>
     [Fact]
     public async Task Order_FromCartToHands_PassesAllStates()
     {
-        var created = await buyer.PostAsJsonAsync("/api/orders", Requests.Order(quantity: 2), Ct);
+        var cart = Requests.Order(quantity: 2);
+        var created = await buyer.PostAsJsonAsync("/api/orders", cart, Ct);
         created.StatusCode.Should().Be(HttpStatusCode.Created);
-        var url = $"{created.Headers.Location}?phone={Requests.PhoneInUrl}";   // адресу дає сам сервер
+        var address = created.Headers.Location;   // адресу дає сам сервер
+        var url = $"{address}?phone={Requests.PhoneInUrl}";
         var number = (await created.JsonAsync()).Text("orderNumber")!;
 
         var placed = await (await buyer.GetAsync(url, Ct)).JsonAsync();
@@ -37,9 +39,10 @@ public sealed class OrderLifecycleTests : IClassFixture<ShopApp>
         app.Mail.Letters.Should().ContainSingle().Which.Text.Should().Contain(code);
 
         var cashier = await app.SignInAsync("cashier1");
-        var ready = await cashier.PostAsync($"/api/store/orders/{number}/ready", null, Ct);
+        var orders = $"/api/store/orders/{number}";
+        var ready = await cashier.PostAsync($"{orders}/ready", null, Ct);
         ready.StatusCode.Should().Be(HttpStatusCode.NoContent);
-        var issued = await cashier.PostAsJsonAsync($"/api/store/orders/{number}/issue", new { code }, Ct);
+        var issued = await cashier.PostAsJsonAsync($"{orders}/issue", new { code }, Ct);
         issued.StatusCode.Should().Be(HttpStatusCode.NoContent);
 
         (await buyer.OrderAsync(number)).Text("state").Should().Be("Issued");
@@ -48,17 +51,19 @@ public sealed class OrderLifecycleTests : IClassFixture<ShopApp>
     [Fact]
     public async Task Reserve_LastGoods_SecondBuyerGets409UntilFirstExpires()
     {
-        var first = await buyer.PlaceAsync("TEA-02", quantity: 2);             // у магазині їх рівно 2
-        var second = await buyer.PostAsJsonAsync("/api/orders", Requests.Order("TEA-02", 1), Ct);
+        var first = await buyer.PlaceAsync("TEA-02", quantity: 2);   // їх рівно 2
+        var one = Requests.Order("TEA-02", quantity: 1);
+        var second = await buyer.PostAsJsonAsync("/api/orders", one, Ct);
         second.StatusCode.Should().Be(HttpStatusCode.Conflict);
         var shortage = (await second.JsonAsync()).GetProperty("shortages")[0];
         shortage.Text("sku").Should().Be("TEA-02");
         shortage.GetProperty("available").GetInt32().Should().Be(0);
 
-        app.Clock.Advance(TimeSpan.FromMinutes(31));                          // прокидається фонове завдання
-        await WaitForAsync(async () => (await buyer.OrderAsync(first)).Text("state") == "Cancelled");
+        app.Clock.Advance(TimeSpan.FromMinutes(31));   // прокидається фонове завдання
+        await WaitForAsync(async () =>
+            (await buyer.OrderAsync(first)).Text("state") == "Cancelled");
 
-        await buyer.PlaceAsync("TEA-02", quantity: 2);                         // товар повернувся на полицю
+        await buyer.PlaceAsync("TEA-02", quantity: 2);   // товар повернувся на полицю
         app.Mail.Letters.Should().ContainSingle().Which.Text.Should().Contain(first);
     }
 
@@ -85,7 +90,7 @@ public sealed class OrderLifecycleTests : IClassFixture<ShopApp>
         (await buyer.OrderAsync(number)).Text("state").Should().Be("Placed");
     }
 
-    /// <summary>Фонове завдання працює в іншому потоці, тож результату чекаємо, але не довше ніж 5 секунд.</summary>
+    /// <summary>Чекає на роботу з іншого потоку, але не довше ніж 5 секунд.</summary>
     private static async Task WaitForAsync(Func<Task<bool>> condition)
     {
         for (var i = 0; i < 100; i++)
