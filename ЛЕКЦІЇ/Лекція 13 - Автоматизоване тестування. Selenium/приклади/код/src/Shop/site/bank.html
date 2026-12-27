@@ -1,0 +1,3 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><title>Банк</title><link rel="stylesheet" href="/site.css"></head>
+<body style="background:#fff"><main style="margin:14px auto"><b>Навчальний банк</b><p><label>Код із SMS <input id="code" maxlength="4" size="6"></label></p><button id="pay">Сплатити</button> <span class="error" id="error"></span></main>
+<script>document.querySelector("#pay").onclick=()=>{if(document.querySelector("#code").value==="0000")setTimeout(()=>parent.postMessage("paid","*"),300);else document.querySelector("#error").textContent="Хибний код"}</script></body></html>

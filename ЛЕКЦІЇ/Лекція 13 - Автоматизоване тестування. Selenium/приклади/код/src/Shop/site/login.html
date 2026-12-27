@@ -1,0 +1,4 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><title>Вхід</title><link rel="stylesheet" href="/site.css"></head>
+<body><header></header><main><h1>Вхід</h1><form novalidate><label>Пошта <input id="email" name="email" type="email"></label><label>Пароль <input id="password" name="password" type="password"></label><button type="submit">Увійти</button></form><p class="error" role="alert"></p></main>
+<script src="/site.js"></script><script>header();
+$("form").onsubmit = async e => { e.preventDefault(); const r = await post("/api/login", { email: $("#email").value, password: $("#password").value }); if (r.ok) location.href = "/"; else $("[role=alert]").textContent = "Хибна пошта або пароль"; };</script></body></html>

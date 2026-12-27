@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="src/Shop/Shop.csproj" />
+  <Project Path="tests/Shop.UiTests/Shop.UiTests.csproj" />
+  <Project Path="tests/Shop.Playwright/Shop.Playwright.csproj" />
+  <Project Path="tests/Shop.Bdd/Shop.Bdd.csproj" />
+</Solution>
