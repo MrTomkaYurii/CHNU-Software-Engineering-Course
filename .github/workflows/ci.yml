@@ -95,15 +95,15 @@ jobs:
           kind load image-archive shop-api.tar
           kind load image-archive shop-worker.tar
       - name: Розгорнути
-        run: helm upgrade --install shop chart --set version=$VERSION --atomic --timeout 4m
+        run: helm upgrade --install shop chart --set version="$VERSION" --atomic --timeout 4m
       - name: Димовий тест
         run: |
           kubectl port-forward svc/api 8080:80 > /dev/null &
           curl -s --retry 10 --retry-connrefused --retry-delay 1 localhost:8080/ | tee answer.json
           grep -q "\"version\":\"$VERSION\"" answer.json          # розгорнуто саме нашу версію
           id=$(curl -s localhost:8080/orders --json '{"phone":"+380501112233","sku":"TEA","quantity":2}' | jq .id)
-          for i in $(seq 20); do
-            status=$(curl -s localhost:8080/orders/$id | jq -r .status)
+          for _ in $(seq 20); do
+            status=$(curl -s "localhost:8080/orders/$id" | jq -r .status)
             [ "$status" = "зібрано" ] && echo "замовлення $id: $status" && exit 0
             sleep 1
           done
@@ -128,5 +128,5 @@ jobs:
       - name: Той самий образ, який щойно перевірили
         run: |
           target=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/${{ matrix.name }}:$VERSION
-          docker load -i ${{ matrix.name }}.tar
-          docker tag ${{ matrix.name }}:$VERSION $target && docker push $target
+          docker load -i "${{ matrix.name }}.tar"
+          docker tag "${{ matrix.name }}:$VERSION" "$target" && docker push "$target"

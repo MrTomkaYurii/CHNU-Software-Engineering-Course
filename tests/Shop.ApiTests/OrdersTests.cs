@@ -14,6 +14,7 @@ public class ShopFixture : IAsyncLifetime
     private readonly RabbitMqContainer broker = new RabbitMqBuilder("rabbitmq:4-alpine").Build();
     private WebApplicationFactory<Program>? factory;
     public HttpClient Client { get; private set; } = null!;
+    public Database Database => new(database.GetConnectionString());
 
     public async ValueTask InitializeAsync()
     {
@@ -49,6 +50,15 @@ public class OrdersTests(ShopFixture shop) : IClassFixture<ShopFixture>
         Assert.Equal(HttpStatusCode.Created, created.StatusCode);
         var order = await shop.Client.GetFromJsonAsync<Order>(created.Headers.Location, Stop);
         Assert.Equal(("TEA", 2, "нове"), (order!.Sku, order.Quantity, order.Status));
+    }
+
+    [Fact]
+    public async Task Status_change_is_visible_through_api()
+    {
+        var created = await shop.Client.PostAsJsonAsync("/orders", new OrderRequest("+380501112233", "CUP", 1), Stop);
+        var id = (await shop.Client.GetFromJsonAsync<Order>(created.Headers.Location, Stop))!.Id;
+        await shop.Database.SetStatusAsync(id, "зібрано");
+        Assert.Equal("зібрано", (await shop.Client.GetFromJsonAsync<Order>($"/orders/{id}", Stop))!.Status);
     }
 
     [Fact]
