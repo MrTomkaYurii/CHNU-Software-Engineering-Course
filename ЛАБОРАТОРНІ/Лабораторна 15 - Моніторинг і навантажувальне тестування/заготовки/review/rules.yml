@@ -2,7 +2,9 @@ groups:
   - name: shop
     rules:
       - alert: Slow
-        expr: rate(http_server_request_duration_seconds_sum[1m]) / rate(http_server_request_duration_seconds_count[1m]) > 2000
+        expr: |
+          rate(http_server_request_duration_seconds_sum[1m])
+            / rate(http_server_request_duration_seconds_count[1m]) > 2000
         annotations:
           summary: "Щось повільно"
 

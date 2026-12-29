@@ -1,9 +1,9 @@
 # Доповнення до compose.yaml із лабораторної 12: метрики, панелі, сповіщення, навантаження.
-# Обидва файли з'єднує рядок COMPOSE_FILE у .env. Усі сторінки відкрито лише для цього комп'ютера.
+# Обидва файли з'єднує рядок COMPOSE_FILE у .env. Сторінки відкрито лише цьому комп'ютеру.
 services:
   api:
     environment:
-      ASPNETCORE_HTTP_PORTS: "8080;9464"           # 9464 лише для Prometheus, назовні його не відкрито
+      ASPNETCORE_HTTP_PORTS: "8080;9464"         # 9464 лише для Prometheus
       OTEL_SERVICE_NAME: shop-api
       Logging__Console__FormatterName: json        # журнал рядками JSON
       Logging__Console__FormatterOptions__IncludeScopes: "true"
@@ -59,14 +59,14 @@ services:
       - prometheus
     restart: unless-stopped
 
-  k6:                                              # не служба, а програма: docker compose run --rm k6 …
+  k6:                                      # не служба, а програма: docker compose run k6 …
     image: grafana/k6:2.4.0
     profiles: ["load"]
     user: "0:0"                                    # щоб записати звіт у теку results
     working_dir: /k6
     environment:
       BASE_URL: http://api:8080
-      K6_LOG_OUTPUT: file=/results/k6.log          # сюди потрапляє причина кожного невдалого запиту
+      K6_LOG_OUTPUT: file=/results/k6.log        # причини невдалих запитів
       K6_OUT: opentelemetry                        # числа k6 видно на тій самій панелі
       K6_OTEL_EXPORTER_PROTOCOL: http/protobuf
       K6_OTEL_HTTP_EXPORTER_ENDPOINT: prometheus:9090

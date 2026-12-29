@@ -1,8 +1,11 @@
 // Звичайне навантаження: чи виконано НФВ-1 за 200 одночасних користувачів.
 //   docker compose run --rm -e NAME=before k6 run load.js
-// Змінні: USERS (200), RAMP (60 с розігріву, у підсумок не йде), DURATION (180 с вимірювання; за НФВ-1 це 600)
+// Змінні: USERS (200), RAMP (60 с розігріву, у підсумок не йде),
+//         DURATION (180 с вимірювання; за НФВ-1 це 600)
 import exec from 'k6/execution';
-import { LIMIT, openCatalog, placeOrder, pause, report, values, ms, percent, stats } from './shop.js';
+import {
+  LIMIT, openCatalog, placeOrder, pause, report, values, ms, percent, stats,
+} from './shop.js';
 
 const USERS = Number(__ENV.USERS || 200);
 const RAMP = Number(__ENV.RAMP || 60);
@@ -12,7 +15,10 @@ export const options = {
   scenarios: {
     buyers: {
       executor: 'ramping-vus', startVUs: 0, gracefulStop: '10s', gracefulRampDown: '10s',
-      stages: [{ duration: `${RAMP}s`, target: USERS }, { duration: `${DURATION}s`, target: USERS }],
+      stages: [
+        { duration: `${RAMP}s`, target: USERS },
+        { duration: `${DURATION}s`, target: USERS },
+      ],
     },
   },
   thresholds: {
