@@ -1,4 +1,3 @@
-using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
 
@@ -13,7 +12,7 @@ public sealed class ShopApi(string url) : IDisposable
     private const string Phone = "+380501234567";
     private readonly HttpClient http = new() { BaseAddress = new Uri(url) };
 
-    /// <summary>Оформлене, оплачене й зібране замовлення: касирові лишилося його видати.</summary>
+    /// <summary>Оплачене й зібране замовлення: касирові лишилося його видати.</summary>
     public async Task<(string Number, string Code)> ReadyOrder(int store = 1)
     {
         var placed = await Post("/api/orders", new
@@ -25,21 +24,23 @@ public sealed class ShopApi(string url) : IDisposable
         var amount = (await Read(number)).GetProperty("total").GetDecimal();
         await Post("/bank-simulator", new { orderNumber = number, amount, approve = true });
 
-        var signIn = await Post("/api/auth/login", new { login = "cashier" + store, password = "Shop-2026" });
-        http.DefaultRequestHeaders.Authorization =
-            new AuthenticationHeaderValue("Bearer", signIn.GetProperty("token").GetString());
+        var cashier = new { login = "cashier" + store, password = "Shop-2026" };
+        var signIn = await Post("/api/auth/login", cashier);
+        var token = signIn.GetProperty("token").GetString();
+        http.DefaultRequestHeaders.Authorization = new("Bearer", token);
         await Post($"/api/store/orders/{number}/ready", new { });
         return (number, (await Read(number)).GetProperty("pickupCode").GetString()!);
     }
 
-    /// <summary>Стан замовлення за даними сервера: Placed, Paid, Ready, Issued, Cancelled.</summary>
+    /// <summary>Стан за даними сервера: Placed, Paid, Ready, Issued, Cancelled.</summary>
     public async Task<string> State(string number) =>
         (await Read(number)).GetProperty("state").GetString()!;
 
     public void Dispose() => http.Dispose();
 
     private Task<JsonElement> Read(string number) =>
-        http.GetFromJsonAsync<JsonElement>($"/api/orders/{number}?phone={Uri.EscapeDataString(Phone)}");
+        http.GetFromJsonAsync<JsonElement>(
+            $"/api/orders/{number}?phone={Uri.EscapeDataString(Phone)}");
 
     private async Task<JsonElement> Post(string address, object body)
     {

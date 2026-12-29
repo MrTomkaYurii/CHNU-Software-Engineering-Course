@@ -1,6 +1,6 @@
 namespace Shop.UiTests;
 
-/// <summary>ВВ-2 «Оформити замовлення» та ВВ-3 «Оплатити замовлення» очима покупця.</summary>
+/// <summary>ВВ-2 «Оформити замовлення» і ВВ-3 «Оплатити» очима покупця.</summary>
 public class OrderTests(ShopServer server) : UiTest(server)
 {
     [Fact]
@@ -28,8 +28,8 @@ public class OrderTests(ShopServer server) : UiTest(server)
         PlaceOrder("0501234567");
 
         WaitForText(Test("error"), "Номер телефону має вигляд +380XXXXXXXXX");
-        Driver.Url.Should().Be(Url + "/");                                   // лишилися на місці
-        Driver.FindElements(Test("cart-CHO-01")).Should().HaveCount(1);      // кошик не зник
+        Driver.Url.Should().Be(Url + "/");                              // лишилися на місці
+        Driver.FindElements(Test("cart-CHO-01")).Should().HaveCount(1);     // кошик не зник
         Driver.FindElement(Test("name")).GetDomProperty("value").Should().Be("Олена");
     }
 
@@ -37,7 +37,7 @@ public class OrderTests(ShopServer server) : UiTest(server)
     public void Order_MoreThanInStock_NamesShortage()
     {
         OpenCatalog();
-        PutInCart("TEA-02", times: 3);                                       // на полиці лише два
+        PutInCart("TEA-02", times: 3);                                 // на полиці лише два
         PlaceOrder("+380501234567");
 
         WaitForText(Test("error"), "Бракує товару: TEA-02 (є 2)");
@@ -64,7 +64,7 @@ public class OrderTests(ShopServer server) : UiTest(server)
         OpenCatalog();
         PutInCart("CHO-01");
         PlaceOrder("+380501234567");
-        Visible(Test("cancel-order")).Click();                               // тут відкривається confirm
+        Visible(Test("cancel-order")).Click();                          // відкрився confirm
 
         var dialog = Wait(d => d.SwitchTo().Alert(), "запитання про скасування");
         dialog.Text.Should().StartWith("Скасувати замовлення Z-");
@@ -96,6 +96,6 @@ public class OrderTests(ShopServer server) : UiTest(server)
         Driver.SwitchTo().Frame(Visible(Test("bank-frame")));
         Visible(Test(button)).Click();
         WaitForText(Test("bank-result"), answer);
-        Driver.SwitchTo().DefaultContent();                                  // назад на сторінку магазину
+        Driver.SwitchTo().DefaultContent();                             // назад до магазину
     }
 }

@@ -18,7 +18,8 @@ public class OldStyleTest
         driver.Url = "http://localhost:5080/";
         Thread.Sleep(2000);
 
-        driver.FindElement(By.XPath("/html/body/main/section[1]/table/tbody/tr[4]/td[4]/button")).Click();
+        driver.FindElement(
+            By.XPath("/html/body/main/section[1]/table/tbody/tr[4]/td[4]/button")).Click();
         driver.FindElement(By.XPath("//*[@id='checkout']/input[1]")).SendKeys("Test");
         driver.FindElement(By.XPath("//*[@id='checkout']/input[2]")).SendKeys("+380501234567");
         driver.FindElement(By.XPath("//*[@id='checkout']/input[3]")).SendKeys("test@test.com");

@@ -18,11 +18,11 @@ public class ContextTests : UiTest
     public void Frame_ButtonIsFoundOnlyInside()
     {
         var frame = Visible(Test("bank-frame"));
-        Driver.FindElements(Test("bank-pay")).Should().BeEmpty();        // зовні кнопки «немає»
+        Driver.FindElements(Test("bank-pay")).Should().BeEmpty();    // зовні кнопки «немає»
 
         Driver.SwitchTo().Frame(frame);
         Visible(Test("bank-pay"));                                       // а всередині є
-        Driver.FindElements(Test("order-state")).Should().BeEmpty();     // зате зникла решта сторінки
+        Driver.FindElements(Test("order-state")).Should().BeEmpty();  // зате решти немає
 
         Driver.SwitchTo().DefaultContent();
         Driver.FindElements(Test("order-state")).Should().HaveCount(1);
@@ -35,19 +35,21 @@ public class ContextTests : UiTest
 
         var dialog = Wait(d => d.SwitchTo().Alert(), "запитання про скасування");
         dialog.Text.Should().StartWith("Скасувати замовлення Z-");
-        dialog.Dismiss();                                                // «Скасувати» в самому діалозі
+        dialog.Dismiss();                                    // «Скасувати» в самому діалозі
 
         Driver.FindElement(Test("order-state")).Text.Should().Be("Оформлене");
     }
 
     [Fact]
-    public void Dialog_Open_BlocksEveryOtherCommand()
+    public void Dialog_Unanswered_FailsTheNextCommand()
     {
         Visible(Test("cancel-order")).Click();
 
         var reading = () => Driver.Title;
 
         reading.Should().Throw<UnhandledAlertException>();
+        reading.Should().NotThrow();                     // драйвер сам натиснув «Скасувати»
+        Driver.FindElement(Test("order-state")).Text.Should().Be("Оформлене");
     }
 
     [Fact]
@@ -56,13 +58,13 @@ public class ContextTests : UiTest
         var address = Driver.Url;
         var buyer = Driver.CurrentWindowHandle;
 
-        Driver.SwitchTo().NewWindow(WindowType.Tab);                     // нова вкладка не знає телефону
+        Driver.SwitchTo().NewWindow(WindowType.Tab);        // нова вкладка не знає телефону
         Driver.Navigate().GoToUrl(address);
         Wait(d => d.FindElement(Test("error")).Text != "", "пояснення");
         Driver.FindElement(Test("order-state")).Text.Should().BeEmpty();
-        Driver.Close();                                                  // закрити лише цю вкладку
+        Driver.Close();                                           // закрити лише цю вкладку
 
-        Driver.SwitchTo().Window(buyer);                                 // і назвати, куди дивитися далі
+        Driver.SwitchTo().Window(buyer);                    // і назвати, куди дивитися далі
         Driver.FindElement(Test("order-state")).Text.Should().Be("Оформлене");
     }
 }

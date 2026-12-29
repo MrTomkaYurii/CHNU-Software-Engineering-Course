@@ -4,13 +4,13 @@ using OpenQA.Selenium.Chromium;
 namespace Shop.UiTests.Practice;
 
 /// <summary>
-/// Крок 6. Дослід: двадцять разів відкрити каталог через повільну мережу й натиснути «У кошик».
+/// Крок 6. Дослід: двадцять разів відкрити каталог повільною мережею й натиснути «У кошик».
 /// Затримка щоразу інша, від 100 до 900 мс, але послідовність та сама для кожного способу.
 /// </summary>
 public class WaitExperiment(ShopServer server, ITestOutputHelper output) : UiTest(server)
 {
     private const int Runs = 20;
-    private const long Fast = 10_000_000;                                // байтів за секунду: заважає лише затримка
+    private const long Fast = 10_000_000;    // байтів за секунду: заважає лише затримка
 
     [Fact(Explicit = true)]
     public void WaysToWait()
@@ -61,13 +61,16 @@ public class WaitExperiment(ShopServer server, ITestOutputHelper output) : UiTes
                 Driver.FindElement(button).Click();
                 success++;
             }
-            catch (NoSuchElementException) { }                           // кнопки ще немає: невдача
+            catch (NoSuchElementException) { }    // кнопки ще немає: невдача
             waited += clock.ElapsedMilliseconds;
         }
-        output.WriteLine($"{name,-16}{success,3} із {Runs}   у середньому {waited / Runs,5} мс");
+        output.WriteLine($"{name,-16}{success,3} із {Runs}   {waited / Runs,5} мс");
     }
 
     // Те саме, що список швидкостей на вкладці Network в інструментах розробника.
     private void Slow(TimeSpan latency) => ((ChromiumDriver)Driver).NetworkConditions =
-        new ChromiumNetworkConditions { Latency = latency, DownloadThroughput = Fast, UploadThroughput = Fast };
+        new ChromiumNetworkConditions
+        {
+            Latency = latency, DownloadThroughput = Fast, UploadThroughput = Fast
+        };
 }

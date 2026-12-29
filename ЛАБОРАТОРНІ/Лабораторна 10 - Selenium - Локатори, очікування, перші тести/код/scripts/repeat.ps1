@@ -3,7 +3,7 @@
    ./scripts/repeat.ps1 -Times 20 -Filter IssueTests         двадцять разів інший клас #>
 param([int]$Times = 10, [string]$Filter = 'OrderTests')
 $ErrorActionPreference = 'Stop'
-$env:DOTNET_CLI_UI_LANGUAGE = 'en'                       # слово «Passed» однакове на кожному комп'ютері
+$env:DOTNET_CLI_UI_LANGUAGE = 'en'         # щоб слово «Passed» було однаковим у всіх
 $project = Join-Path (Split-Path $PSScriptRoot) 'tests/Shop.UiTests'
 
 dotnet build $project -v quiet --nologo
@@ -11,7 +11,7 @@ if ($LASTEXITCODE) { throw 'Проєкт не збирається' }
 
 for ($i = 1; $i -le $Times; $i++) {
     $clock = [Diagnostics.Stopwatch]::StartNew()
-    $log = dotnet test $project --no-build --nologo --filter "FullyQualifiedName~$Filter" 2>&1
+    $log = dotnet test $project --no-build --nologo --filter $Filter 2>&1
     $code = $LASTEXITCODE
     $total = $log | Select-String 'Passed!|Failed!' | Select-Object -Last 1
     if ($code -or -not $total) {                          # впав або нічого не запустилося

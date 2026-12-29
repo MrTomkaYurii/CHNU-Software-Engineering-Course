@@ -12,9 +12,9 @@ public class FormTests : UiTest
 
         phone.SendKeys("+380501234567");
 
-        phone.Text.Should().BeEmpty();                                   // текст поля завжди порожній
-        phone.GetDomAttribute("value").Should().BeNull();                // у розмітці нічого не змінилося
-        phone.GetDomProperty("value").Should().Be("+380501234567");      // а ось те, що бачить людина
+        phone.Text.Should().BeEmpty();                         // текст поля завжди порожній
+        phone.GetDomAttribute("value").Should().BeNull();  // у розмітці нічого не змінилося
+        phone.GetDomProperty("value").Should().Be("+380501234567");  // те, що бачить людина
     }
 
     [Fact]
@@ -23,7 +23,8 @@ public class FormTests : UiTest
         Visible(Test("product-CUP-01"));
         Cell("CUP-01", "Наявність").Should().Be("немає");
 
-        new SelectElement(Driver.FindElement(Test("store"))).SelectByText("№ 2, вул. Руська");
+        var store = new SelectElement(Driver.FindElement(Test("store")));
+        store.SelectByText("№ 2, вул. Руська");
 
         Wait(_ => Cell("CUP-01", "Наявність") == "є", "горнятка магазину № 2");
         Driver.FindElement(Test("add-CUP-01")).Enabled.Should().BeTrue();
@@ -37,7 +38,7 @@ public class FormTests : UiTest
 
         var quantity = Driver.FindElement(Test("quantity-CHO-01"));
         quantity.SendKeys(Keys.Control + "a");                           // виділити все
-        quantity.SendKeys("4" + Keys.Tab);                               // надрукувати поверх і вийти з поля
+        quantity.SendKeys("4" + Keys.Tab);              // надрукувати поверх і вийти з поля
 
         Driver.FindElement(Test("total")).Text.Should().Be("301,00 грн");
     }
@@ -48,10 +49,10 @@ public class FormTests : UiTest
         Visible(Test("add-CHO-01")).Click();
         var quantity = Driver.FindElement(Test("quantity-CHO-01"));
 
-        quantity.Clear();                                                // сторінка перемалювала кошик
+        quantity.Clear();                                     // сторінка перемалювала кошик
 
         var typing = () => quantity.SendKeys("4");
-        typing.Should().Throw<StaleElementReferenceException>();         // а це поле вже не на сторінці
+        typing.Should().Throw<StaleElementReferenceException>();  // це поле вже зникло
     }
 
     [Fact]
@@ -69,9 +70,9 @@ public class FormTests : UiTest
 
     private string Cell(string sku, string column)
     {
-        var headers = Driver.FindElements(By.CssSelector("table:has([data-testid=catalog]) th"));
-        var index = headers.Select(h => h.Text).ToList().IndexOf(column);
+        var headers = By.CssSelector("table:has([data-testid=catalog]) th");
+        var names = Driver.FindElements(headers).Select(h => h.Text).ToList();
         var row = Driver.FindElement(Test("product-" + sku));
-        return row.FindElements(By.TagName("td"))[index].Text;
+        return row.FindElements(By.TagName("td"))[names.IndexOf(column)].Text;
     }
 }
