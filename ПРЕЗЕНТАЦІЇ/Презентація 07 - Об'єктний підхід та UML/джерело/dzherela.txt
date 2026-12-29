@@ -1,0 +1,42 @@
+[1] OMG Unified Modeling Language (OMG UML), Version 2.5.1 : formal/2017-12-05. Object Management Group, 2017.
+[2] Booch G., Rumbaugh J., Jacobson I. The Unified Modeling Language User Guide. 2nd ed. Upper Saddle River : Addison-Wesley, 2005. 475 p.
+[3] Rumbaugh J., Jacobson I., Booch G. The Unified Modeling Language Reference Manual. 2nd ed. Boston : Addison-Wesley, 2004. 721 p.
+[4] Fowler M. UML Distilled: A Brief Guide to the Standard Object Modeling Language. 3rd ed. Boston : Addison-Wesley, 2004. 208 p.
+[5] Booch G. et al. Object-Oriented Analysis and Design with Applications. 3rd ed. Upper Saddle River : Addison-Wesley, 2007. 691 p.
+[6] Larman C. Applying UML and Patterns. 3rd ed. Upper Saddle River : Prentice Hall, 2004. 736 p.
+[7] Meyer B. Object-Oriented Software Construction. 2nd ed. Upper Saddle River : Prentice Hall, 1997. 1254 p.
+[8] Dahl O.-J., Nygaard K. SIMULA: An ALGOL-Based Simulation Language. Communications of the ACM. 1966. Vol. 9, No. 9. P. 671–678.
+[9] Kay A. C. The Early History of Smalltalk. ACM SIGPLAN Notices. 1993. Vol. 28, No. 3. P. 69–95.
+[10] Parnas D. L. On the Criteria To Be Used in Decomposing Systems into Modules. Communications of the ACM. 1972. Vol. 15, No. 12. P. 1053–1058.
+[11] Liskov B. Data Abstraction and Hierarchy. ACM SIGPLAN Notices. 1988. Vol. 23, No. 5. P. 17–34.
+[12] Liskov B. H., Wing J. M. A Behavioral Notion of Subtyping. ACM Transactions on Programming Languages and Systems. 1994. Vol. 16, No. 6. P. 1811–1841.
+[13] Harel D. Statecharts: A Visual Formalism for Complex Systems. Science of Computer Programming. 1987. Vol. 8, No. 3. P. 231–274.
+[14] Harel D. Statecharts in the Making: A Personal Account. Proceedings of the Third ACM SIGPLAN Conference on History of Programming Languages. 2007.
+[15] Petri C. A. Kommunikation mit Automaten : Dissertation. Bonn, 1962.
+[16] Kruchten P. The 4+1 View Model of Architecture. IEEE Software. 1995. Vol. 12, No. 6. P. 42–50.
+[17] Petre M. UML in Practice. Proceedings of the 35th International Conference on Software Engineering. 2013. P. 722–731.
+[18] Petre M. "No Shit" or "Oh, Shit!": Responses to Observations on the Use of UML in Professional Practice. Software & Systems Modeling. 2014. Vol. 13. P. 1225–1235.
+[19] OMG Meta Object Facility (MOF) Core Specification, Version 2.5.1 : formal/2016-11-01. Object Management Group, 2016.
+[20] Object Constraint Language, Version 2.4 : formal/2014-02-03. Object Management Group, 2014.
+[21] Reeves G. E. What Really Happened on Mars? : authoritative account. 15 December 1997.
+[22] Cockburn A. Writing Effective Use Cases. Boston : Addison-Wesley, 2001. 270 p.
+[23] Jacobson I. et al. Object-Oriented Software Engineering: A Use Case Driven Approach. Wokingham : Addison-Wesley, 1992.
+[24] Rumbaugh J. et al. Object-Oriented Modeling and Design. Englewood Cliffs : Prentice Hall, 1991. 500 p.
+[25] Bloch J. Effective Java. 3rd ed. Boston : Addison-Wesley, 2018. Item 18.
+[26] Jézéquel J.-M., Meyer B. Design by Contract: The Lessons of Ariane. Computer. 1997. Vol. 30, No. 1. P. 129–130.
+[27] Samek M. Practical UML Statecharts in C/C++. 2nd ed. Burlington : Newnes, 2008.
+[28] Gamma E., Helm R., Johnson R., Vlissides J. Design Patterns: Elements of Reusable Object-Oriented Software. Reading : Addison-Wesley, 1994. 395 p.
+[29] Dobing B., Parsons J. How UML Is Used. Communications of the ACM. 2006. Vol. 49, No. 5. P. 109–113.
+[30] PlantUML Language Reference Guide. URL: https://plantuml.com/guide.
+[31] Mermaid : documentation. URL: https://mermaid.js.org.
+[32] Lamport L. Time, Clocks, and the Ordering of Events in a Distributed System. Communications of the ACM. 1978. Vol. 21, No. 7. P. 558–565.
+[33] Brown S. The C4 Model for Visualising Software Architecture. URL: https://c4model.com.
+[34] Garlington K. Critique of "Put It in the Contract: The Lessons of Ariane". 1998.
+[35] Fakhroutdinov K. UML Diagrams : довідник з UML 2.5. URL: https://www.uml-diagrams.org.
+[36] Lieberherr K. J., Holland I. M. Assuring Good Style for Object-Oriented Programs. IEEE Software. 1989. Vol. 6, No. 5. P. 38–48.
+[37] Cook W. R. On Understanding Data Abstraction, Revisited. Proceedings of OOPSLA 2009. P. 557–572.
+[38] Microsoft Learn. .NET API : HashSet<T>, Task.WhenAll, Task.WhenAny. URL: https://learn.microsoft.com/dotnet/api.
+[39] U.S. Securities and Exchange Commission. SEC Charges Knight Capital With Violations of Market Access Rule : press release 2013-222. 16 October 2013.
+[40] McIlroy M. D. Mass Produced Software Components. Software Engineering : Report on a Conference Sponsored by the NATO Science Committee. Garmisch, 1968.
+[41] Wadler P. The Expression Problem : e-mail to the java-genericity list. 12 November 1998.
+[42] Лекції 5–7 курсу «Технологія створення програмних продуктів»: вимоги до «Системи замовлень», приклад велопрокату, програми-демонстрації 1–7. ЧНУ, 2026.

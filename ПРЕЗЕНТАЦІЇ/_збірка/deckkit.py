@@ -164,6 +164,13 @@ class CODE:   # зразок документа моноширинним шри�
 class GAP:
     def __init__(s, h=0.1): s.h = h
 
+class BX:     # розміри накресленого елемента; l, r, t, b - точки на його сторонах (частка від 0 до 1)
+    def __init__(s, x, y, w, h): s.x, s.y, s.w, s.h = x, y, w, h
+    def l(s, k=.5): return s.x, s.y + s.h * k
+    def r(s, k=.5): return s.x + s.w, s.y + s.h * k
+    def t(s, k=.5): return s.x + s.w * k, s.y
+    def b(s, k=.5): return s.x + s.w * k, s.y + s.h
+
 class Slide:
     SAME = False   # True: cols() бере один кегль для всіх стовпців (вмикає slides.py презентації)
     def __init__(s, deck, sl, info): s.d, s.s, s.info = deck, sl, info
@@ -682,6 +689,152 @@ class Slide:
         """Передавання на структурній карті: кружок у відправника, стрілка до отримувача; ctrl - керувальна ознака (зафарбований)."""
         c = 'orange' if ctrl else 'green'; s.line(x1, y1, x2, y2, c, 1.75); s.box(x1 - .08, y1 - .08, .16, .16, '', f=c if ctrl else 'white', ln=c, lw=1.75, shape='oval'); mx, my = (x1 + x2) / 2, (y1 + y2) / 2
         if t: ww = tw(t, pt) + .1; s.text(mx + .14 if side == 'r' else mx - .14 - ww, my - .15, ww, .3, t, pt, c, align='l' if side == 'r' else 'r')
+    # ---- нотація UML 2.5.1 (додано з презентацією 07)
+    @staticmethod
+    def big(sh):
+        """Збільшує вістря, щоб відкрите й зафарбоване було видно з останнього ряду."""
+        for e in sh._element.iter(qn('a:headEnd'), qn('a:tailEnd')): e.set('w', 'lg'); e.set('len', 'lg')
+        return sh
+    def rows(s, x, y, w, items, pt=14, rh=.29, color='ink', hl=(), align=None):
+        """Рядки відділення класу одним текстовим блоком. «_» на початку рядка підкреслює його (статичний елемент)."""
+        tb = s.s.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(rh * len(items))); tf = _frame(tb)
+        for i, a in enumerate(items):
+            u = a.startswith('_') and not a.startswith('__'); a = a[1:] if u else a; k = a in hl
+            if tw(re.sub(r'\*\*|__|`', '', a), pt, k) > w: s.warn(f'рядок «{a}» задовгий')
+            p = tf.paragraphs[0] if i == 0 else tf.add_paragraph(); _par(p, a, pt, 'orange' if k else color, k, align, after=max(0, (rh - lh(pt)) * 72))
+            if u:
+                for r in p.runs: r.font.underline = True
+        return tb
+    def cls(s, x, y, w, name, attrs=None, ops=None, st='', ab=False, pt=14, hpt=16, rh=.29, f='blueL', ln='blue', hl=(), u=False, body='white', minh=0):
+        """Клас UML: назва, атрибути, операції; None - відділення немає, [] - порожнє. st - стереотип, ab - абстрактний (курсив), u - підкреслена назва (об'єкт)."""
+        hh = (.42 if not st else .62) + .24 * name.count('\n'); hs = [None if a is None else max(.14, rh * len(a) + .1) for a in (attrs, ops)]; h = max(minh, hh + sum(q or 0 for q in hs))
+        if h == minh and hs[0] is None: hh = h
+        s.box(x, y, w, h, '', f=body, ln=ln, lw=1.5, shape='rect'); b = s.box(x, y, w, hh, (f'«{st}»\n' if st else '') + name, hpt, f, ln, 'navy', True, 'rect', lw=1.5, m=.04, minpt=12)
+        ps = b.text_frame.paragraphs
+        for p in ps[1 if st else 0:]:
+            for r in p.runs: r.font.italic = bool(ab) or None; r.font.underline = bool(u) or None
+        if st:
+            for r in ps[0].runs: r.font.bold = False; r.font.size = Pt(max(12, hpt - 3))
+        yy = y + hh
+        for a, q in zip((attrs, ops), hs):
+            if q is None: continue
+            s.line(x, yy, x + w, yy, ln, 1.25, None)
+            if a: s.rows(x + .09, yy + .05, w - .13, a, pt, rh, hl=hl)
+            yy += q
+        return BX(x, y, w, h)
+    def obj(s, x, y, w, name, slots=None, **k): return s.cls(x, y, w, name, slots, None, u=True, f=k.pop('f', 'grayL'), ln=k.pop('ln', 'gray'), **k)
+    def dia(s, x, y, ux, uy, full, color='navy', k=.15):
+        """Ромб агрегації чи композиції з вершиною в точці (x, y), лінія йде в напрямі (ux, uy). Повертає протилежну вершину."""
+        q = k * .55; s.path([(x, y), (x + ux * k - uy * q, y + uy * k + ux * q), (x + 2 * ux * k, y + 2 * uy * k), (x + ux * k + uy * q, y + uy * k - ux * q)], color, 1.5, None, closed=True, f=color if full else 'white'); return x + 2 * ux * k, y + 2 * uy * k
+    def urel(s, pts, kind='assoc', a='', b='', ra='', rb='', name='', at=None, color='navy', pt=14, lw=1.75, f='white', flip=(False, False)):
+        """Відношення UML від pts[0] до pts[-1]. kind: assoc, nav, bi (дві стрілки), agg, comp (ромб біля pts[0]), gen, real, dep.
+        a, b - кратності кінців, ra, rb - ролі, name - підпис посередині, flip - перенести кратність на інший бік лінії."""
+        d = lambda p, q: ((q[0] - p[0]) / math.dist(p, q), (q[1] - p[1]) / math.dist(p, q)); p = list(pts); u0, u1 = d(p[0], p[1]), d(p[-1], p[-2]); dash = 'dash' if kind in ('real', 'dep') else None
+        if kind in ('agg', 'comp', 'compnav', 'aggnav'): p[0] = s.dia(*p[0], *u0, kind.startswith('comp'), color)
+        if kind in ('gen', 'real'):
+            r = .22; (x, y), (ux, uy) = p[-1], u1; m = (x + ux * r, y + uy * r); s.path(p[:-1] + [m], color, lw, None, dash); q = s.path([(x, y), (m[0] - uy * r * .6, m[1] + ux * r * .6), (m[0] + uy * r * .6, m[1] - ux * r * .6)], color, 1.5, None, closed=True, f='white')
+        else:
+            q = s.path(p, color, lw, 'arrow' if kind in ('nav', 'dep', 'bi', 'compnav', 'aggnav') else None, dash); s.big(q)
+            if kind == 'bi': _arrow(q, None, 'arrow'); s.big(q)
+        for e, (t, ro, (x, y), (ux, uy)) in enumerate(((a, ra, pts[0], u0), (b, rb, pts[-1], u1))):
+            off = .36 if e == 0 and kind[:3] in ('agg', 'com') else .1
+            for side, v in ((-1 if not flip[e] else 1, t), (1 if not flip[e] else -1, ro)):
+                if not v: continue
+                z = tw(v, pt) + .06
+                if abs(ux) > abs(uy): cx, cy = x + math.copysign(off + z / 2 + (.06 if e and kind in ('nav', 'bi') else 0), ux), y + side * .17
+                else: cx, cy = x - side * (z / 2 + .1), y + math.copysign(off + .12, uy)
+                s.text(cx - z / 2, cy - .14, z, .28, v, pt, 'ink' if v == t else 'gray', align='c', anchor='m')
+        if name: i = (len(pts) - 1) // 2; at = at or ((pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2); s.lab(*at, name, pt, 'gray' if color == 'navy' else color, f=f)
+        return q
+    def tr(s, pts, t='', at=None, color='navy', pt=14, w=None, dash=None, f='white', lw=1.75, tc=None):
+        """Перехід автомата або потік діяльності: суцільна лінія з відкритим вістрям."""
+        q = s.big(s.path(pts, color, lw, 'arrow', dash))
+        if t: i = (len(pts) - 1) // 2; at = at or ((pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2); s.lab(*at, t, pt, tc or ('ink' if color == 'navy' else color), w, f=f)
+        return q
+    # послідовність
+    def lifes(s, names, xs, y, h, w=1.7, pt=15, hh=.48, f='blueL', ln='blue', ends=None):
+        """Лінії життя; назва з «@» на початку - актор. ends: {номер: y кінця}."""
+        for i, (n, x) in enumerate(zip(names, xs)):
+            e = (ends or {}).get(i, y + h)
+            if n is None: continue
+            if n[0] == '@': s.actor(x, y - .62, n[1:], pt); s.line(x, y + .56, x, e, 'gray', 1, None, dash='dash')
+            else: s.line(x, y + hh, x, e, 'gray', 1, None, dash='dash'); s.box(x - w / 2, y, w, hh, n, pt, f, ln, 'navy', True, 'rect', lw=1.5, m=.04, minpt=12)
+    def act(s, x, y, h, lvl=0, f='white'):
+        """Активація: вузька смуга на лінії життя; lvl - рівень вкладення."""
+        return s.box(x - .07 + lvl * .07, y, .14, h, '', f=f, ln='navy', lw=1.25, shape='rect')
+    def ms(s, x1, x2, y, t='', kind='sync', pt=14, pad=(.07, .07), color='navy', dy=0, tx=None, tc='ink'):
+        """Повідомлення: sync зафарбоване вістря, async відкрите, ret штрихове, create штрихове, found і lost з кружком."""
+        d = 1 if x2 > x1 else -1; a, b = x1 + d * pad[0], x2 - d * pad[1]
+        if kind == 'found': s.box(x1 - .09, y - .09, .18, .18, '', f=color, ln=None, shape='oval')
+        if kind == 'lost': s.box(x2 - .09, y - .09, .18, .18, '', f=color, ln=None, shape='oval'); b = x2 - d * .09
+        q = s.big(s.line(a, y, b, y, color, 1.75, 'triangle' if kind in ('sync',) else 'arrow', dash='dash' if kind in ('ret', 'create') else None))
+        if t:
+            z = max(tw(v, pt) for v in re.sub(r'\*\*|__|`', '', t).split('\n')) + .08; c = tx if tx is not None else (a + b) / 2; n = 1 + t.count('\n'); s.text(c - z / 2, y - .04 - .245 * n + dy, z, .26 * n, t, pt, tc, align='c')
+        return q
+    def selfm(s, x, y, t, h=.28, w=.42, pt=14, kind='sync', color='navy', tc='ink'):
+        """Повідомлення самому собі: петля праворуч і вкладена активація."""
+        s.act(x, y + h - .06, .34, 1); q = s.big(s.path([(x + .07, y), (x + w + .07, y), (x + w + .07, y + h), (x + .14, y + h)], color, 1.75, 'triangle' if kind == 'sync' else 'arrow')); s.text(x + w + .16, y + h / 2 - .15, tw(t, pt) + .1, .3, t, pt, tc, anchor='m'); return q
+    def frag(s, x, y, w, h, op, guard='', seps=(), pt=14, color='gray', f=None, lw=1.25):
+        """Рамка фрагмента з оператором; seps - [(y, умова)] для наступних операндів."""
+        s.box(x, y, w, h, '', f=f, ln=color, lw=lw, shape='rect'); z = max(.55, tw(op, pt, True) + .28); s.path([(x, y), (x + z, y), (x + z, y + .19), (x + z - .13, y + .32), (x, y + .32)], color, lw, None, closed=True, f='grayL'); s.text(x + .06, y, z - .15, .32, op, pt, 'navy', True, anchor='m')
+        if guard: s.text(x + z + .1, y + .03, w - z - .12, .3, guard, pt, 'orange')
+        for yy, g in seps: s.line(x, yy, x + w, yy, color, 1, None, dash='dash'); s.text(x + .12, yy + .03, w - .2, .3, g, pt, 'orange')
+    def cross(s, x, y, k=.13, color='orange', lw=2.5):
+        for q in (-1, 1): s.line(x - k, y - q * k, x + k, y + q * k, color, lw, None)
+    def dur(s, x, y1, y2, t, side='r', xs=(), pt=14):
+        """Обмеження тривалості: двобічна стрілка й підпис у фігурних дужках."""
+        for (a, b) in xs: s.line(a, b, x, b, 'orange', .75, None)
+        s.line(x, y1, x, y2, 'orange', 1.25, 'triangle', 'triangle'); z = tw(t, pt) + .1; s.text(x + .08 if side == 'r' else x - .08 - z, (y1 + y2) / 2 - .15, z, .3, t, pt, 'orange', align='l' if side == 'r' else 'r', anchor='m')
+    # стани, діяльність
+    def hist(s, x, y, t='H', r=.17): return s.box(x - r, y - r, 2 * r, 2 * r, t, 14 if len(t) < 2 else 12, 'white', 'navy', 'navy', True, 'oval', lw=1.5, m=0, minpt=10)
+    def rh(s, x, y, r=.2, f='white', ln='navy', t='', pt=14): return s.box(x - r, y - r, 2 * r, 2 * r, t, pt, f, ln, 'navy', True, 'dia', lw=1.5)
+    def action(s, x, y, w, h, t, pt=15, f='blueL', ln='blue', color='ink', bold=False): return s.box(x, y, w, h, t, pt, f, None if f in DARK else ln, 'white' if f in DARK else color, bold, r=.2, lw=1.5, m=.06, minpt=12)
+    def onode(s, x, y, w, h, t, pt=14): return s.box(x, y, w, h, t, pt, 'white', 'gray', 'ink', shape='rect', lw=1.5, m=.04, minpt=12)
+    def pin(s, x, y, k=.16, f='white'): return s.box(x - k / 2, y - k / 2, k, k, '', f=f, ln='navy', lw=1.5, shape='rect')
+    def sig(s, x, y, w, h, t, send=True, pt=14, f=None):
+        """Надсилання сигналу (опуклий п'ятикутник) або приймання (увігнутий)."""
+        k = min(.25, h * .45); p = [(x, y), (x + w - k, y), (x + w, y + h / 2), (x + w - k, y + h), (x, y + h)] if send else [(x, y), (x + w, y), (x + w, y + h), (x, y + h), (x + k, y + h / 2)]
+        s.path(p, 'blue', 1.5, None, closed=True, f=f or 'blueL'); s.fit(x + (.06 if send else k + .02), y + .02, w - k - .08, h - .04, t, pt, minpt=12, color='ink', align='c', anchor='m')
+    def glass(s, x, y, k=.2, t='', pt=14):
+        """Подія часу: пісковий годинник, x, y - центр."""
+        s.path([(x - k, y - k), (x + k, y - k), (x - k, y + k), (x + k, y + k)], 'navy', 1.5, None, closed=True, f='white')
+        if t: s.text(x - 1.1, y + k + .03, 2.2, .28, t, pt, 'gray', align='c')
+    def ffin(s, x, y, r=.17):
+        s.box(x - r, y - r, 2 * r, 2 * r, '', f='white', ln='ink', lw=1.5, shape='oval'); s.cross(x, y, r * .68, 'ink', 1.5)
+    def tok(s, x, y, r=.1): return s.box(x - r, y - r, 2 * r, 2 * r, '', f='orange', ln=None, shape='oval')
+    def vbar(s, x, y, h): return s.box(x, y, .07, h, '', f='ink', ln=None, shape='rect')
+    # пакети, компоненти, вузли
+    def pkg(s, x, y, w, h, name, text='', pt=16, f='blueL', ln='blue', tab=.26, inside=True):
+        """Пакет: тека з вушком; inside - назва всередині, інакше на вушку."""
+        z = max(w * .38, 0 if inside else tw(name, 14, True) + .2); s.box(x, y, z, tab, '' if inside else name, 14, f, ln, 'navy', True, 'rect', lw=1.5, m=.04, minpt=12); s.box(x, y + tab, w, h - tab, (f'**{name}**' + ('\n' + text if text else '')) if inside else text, pt, f if inside else 'white', ln, 'navy' if inside else 'ink', shape='rect', lw=1.5, minpt=12); return BX(x, y + tab, w, h - tab)
+    def comp(s, x, y, w, h, name='', pt=16, f='blueL', ln='blue', top=False, st=''):
+        """Компонент UML 2: прямокутник зі значком у правому верхньому куті. top - назва вгорі, всередині місце для частин."""
+        s.box(x, y, w, h, '' if top else (f'«{st}»\n' if st else '') + f'**{name}**', pt, f, ln, 'navy', shape='rect', lw=1.5, m=.1, minpt=12); a, b = x + w - .36, y + .08
+        s.box(a + .06, b, .2, .24, '', f='white', ln=ln, lw=1, shape='rect'); [s.box(a, b + q, .12, .06, '', f='white', ln=ln, lw=1, shape='rect') for q in (.04, .13)]
+        if top: s.text(x + .1, y + .05, w - .5, .34, (f'«{st}» ' if st else '') + f'**{name}**', pt, 'navy', anchor='m')
+        return BX(x, y, w, h)
+    def port(s, x, y, k=.18): return s.box(x - k / 2, y - k / 2, k, k, '', f='white', ln='navy', lw=1.5, shape='rect')
+    def ball(s, x, y, dx, L=.5, t='', r=.11, pt=14, dy=0, ty=None):
+        """Наданий інтерфейс: кружечок на ніжці довжиною L від точки (x, y) у напрямі dx, dy."""
+        cx, cy = x + dx * L, y + dy * L; s.line(x, y, cx - dx * r, cy - dy * r, 'navy', 1.5, None); s.box(cx - r, cy - r, 2 * r, 2 * r, '', f='white', ln='navy', lw=1.75, shape='oval')
+        if t: s.text(cx - 1, cy - .42 if ty is None else cy + ty, 2, .28, t, pt, 'gray', align='c')
+        return cx, cy
+    def sock(s, x, y, dx, L=.5, t='', r=.17, pt=14, dy=0, ty=None):
+        """Потрібний інтерфейс: гніздо; (x, y) - межа компонента, центр дуги на відстані L."""
+        cx, cy = x + dx * L, y + dy * L; s.line(x, y, cx - dx * r, cy - dy * r, 'navy', 1.5, None); a = {(1, 0): 270, (-1, 0): 90, (0, 1): 0, (0, -1): 180}[(dx, dy)]; s.arc(cx, cy, r, r, a - 90, a + 90, 'navy', 1.75, None, n=8)
+        if t: s.text(cx - 1, cy - .46 if ty is None else cy + ty, 2, .28, t, pt, 'gray', align='c')
+        return cx, cy
+    def cube(s, x, y, w, h, name='', st='device', d=.2, f='white', ln='gray', pt=16, hh=None):
+        """Вузол діаграми розгортання: куб; x, y - верхній лівий кут передньої грані."""
+        s.path([(x, y), (x + d, y - d), (x + w + d, y - d), (x + w, y)], ln, 1.5, None, closed=True, f='grayL'); s.path([(x + w, y), (x + w + d, y - d), (x + w + d, y + h - d), (x + w, y + h)], ln, 1.5, None, closed=True, f='grayL'); s.box(x, y, w, h, '', f=f, ln=ln, lw=1.5, shape='rect')
+        s.text(x + .05, y + .05, w - .1, hh or (.58 if st else .34), (f'«{st}»\n' if st else '') + f'**{name}**', pt if not st else min(pt, 15), 'navy', align='c'); return BX(x, y, w, h)
+    def art(s, x, y, w, h, name, pt=14, st='artifact'):
+        """Артефакт: прямокутник зі стереотипом і значком аркуша."""
+        s.box(x, y, w, h, f'«{st}»\n**{name}**', pt, 'white', 'blue', 'ink', shape='rect', m=.05, minpt=12, lw=1.25); return BX(x, y, w, h)
+    def unote(s, x, y, w, h, t, pt=14, to=None):
+        """Нотатка UML: аркуш із загнутим кутом; to - точка, до якої веде штрихова лінія."""
+        if to: s.line(x if to[0] < x else x + w if to[0] > x + w else min(max(to[0], x), x + w), min(max(to[1], y), y + h) if not x <= to[0] <= x + w else (y if to[1] < y else y + h), *to, 'gray', 1.25, None, dash='dash')
+        k = .16; s.path([(x, y), (x + w - k, y), (x + w, y + k), (x + w, y + h), (x, y + h)], 'gray', 1.25, None, closed=True, f='bg'); s.path([(x + w - k, y), (x + w - k, y + k), (x + w, y + k)], 'gray', 1.25, None); s.fit(x + .1, y + .04, w - .22, h - .08, t, pt, minpt=12, color='ink', anchor='m')
     # ---- варіанти використання
     def actor(s, x, y, name, pt=15, w=1.5):
         """Дійова особа: x - центр, y - верх. Висота фігурки 0,85."""
