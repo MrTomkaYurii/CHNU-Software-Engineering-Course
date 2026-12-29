@@ -3,7 +3,7 @@ GitHub Docs (CC BY 4.0), Argo Rollouts і Argo CD (Apache 2.0), SLSA (Community 
 import os, re, subprocess, tempfile, pathlib
 from PIL import Image, ImageDraw, ImageFont, ImageChops
 H = pathlib.Path(__file__).resolve().parent; O = H / 'оригінали'; R = H.parent.parent / 'рисунки'; T = pathlib.Path(tempfile.mkdtemp())
-CHROME = next(p for p in (r'C:\Program Files\Google\Chrome\Application\chrome.exe', r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe') if os.path.exists(p))
+CHROME = os.environ.get('CHROME') or next(p for p in (r'C:\Program Files\Google\Chrome\Application\chrome.exe', r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe') if os.path.exists(p))
 B, W, G, D, N = '#111111', '#FFFFFF', '#555555', '#1F4B47', '#0F2741'
 def font(size, bold): return ImageFont.truetype(r'C:\Windows\Fonts\arial%s.ttf' % ('bd' if bold else ''), max(6, int(size)))
 def patch(im, items, bold=True):
@@ -32,8 +32,8 @@ def trim(im, pad=16):
 
 # Послідовність Continuous Delivery
 s = (O / 'cd_proc.svg').read_text(encoding='utf-8')
-for a, b in {'Delivery team': 'Команда', 'Version control': 'Сховище коду', 'Build &amp; unit': 'Збірка й', 'Automated': 'Автоматичні', 'acceptance tests': 'приймальні', 'User acceptance': 'Приймання', 'tests': 'тести', 'Release': 'Випуск', 'Check in': 'Зміна', 'Trigger': 'Запуск', 'Feedback': 'Результат', 'Approval': 'Дозвіл'}.items(): s = s.replace(f'>{a}<', f'>{b}<')
-s = s.replace('>tests<', '>тести<'); s = re.sub(r'>\s*Build & unit\s*<', '>Збірка й<', s)
+for a, b in {'Delivery team': 'Команда', 'Version control': 'Сховище коду', 'Build &amp; unit': 'Збірка й', 'Automated': 'Автоматичні', 'acceptance tests': 'приймальні тести', 'User acceptance': 'Приймання', 'tests': 'тести', 'Release': 'Випуск', 'Check in': 'Зміна', 'Trigger': 'Запуск', 'Feedback': 'Результат', 'Approval': 'Дозвіл'}.items(): s = s.replace(f'>{a}<', f'>{b}<')
+s = re.sub(r'(id="tspan4498"[^>]*>)тести<', r'\1людьми<', s); s = re.sub(r'>\s*Build & unit\s*<', '>Збірка й<', s)
 svg('cd_proc', 780, 559, 2.4, s).save(R / 'web_cd.png')
 
 # Загрози ланцюга постачання
