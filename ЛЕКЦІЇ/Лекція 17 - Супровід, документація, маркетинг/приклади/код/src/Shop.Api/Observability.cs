@@ -5,7 +5,7 @@ using OpenTelemetry.Trace;
 
 namespace Shop.Api;
 
-/// <summary>Власні метрики крамниці.</summary>
+/// <summary>Власні метрики магазину.</summary>
 public class ShopMetrics
 {
     private readonly UpDownCounter<int> pending;

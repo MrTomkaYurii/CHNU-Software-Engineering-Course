@@ -2,8 +2,8 @@ using Microsoft.AspNetCore.Http.HttpResults;
 
 namespace Shop.Api;
 
-/// <summary>Нове замовлення з полиці крамниці.</summary>
-/// <param name="Shop">Крамниця, де покупець забере товар: «Центр», «Північ» або «Вокзал».</param>
+/// <summary>Нове замовлення з полиці магазину.</summary>
+/// <param name="Shop">Магазин, де покупець забере товар: «Центр», «Північ» або «Вокзал».</param>
 /// <param name="GoodsId">Номер товару з каталогу.</param>
 /// <param name="Quantity">Кількість, від 1 до 20.</param>
 public record NewOrder(string Shop, int GoodsId, int Quantity);
@@ -27,7 +27,7 @@ public static class OrderEndpoints
         NewOrder request, OrderBook book, ReceiptClient receipts, ILogger<OrderBook> log, CancellationToken stop)
     {
         if (book.Add(request) is not { } order) return TypedResults.BadRequest("Немає такого товару або хибна кількість");
-        log.LogInformation("Оформлено замовлення {OrderNumber} у крамниці {Shop} на {Total} грн", order.Number, request.Shop, order.Total);
+        log.LogInformation("Оформлено замовлення {OrderNumber} у магазині {Shop} на {Total} грн", order.Number, request.Shop, order.Total);
         await receipts.IssueAsync(order, stop);
         return TypedResults.Created($"/api/v2/orders/{order.Number}", order);
     }

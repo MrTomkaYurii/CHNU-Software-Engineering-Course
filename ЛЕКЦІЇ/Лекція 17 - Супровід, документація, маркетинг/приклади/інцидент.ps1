@@ -8,7 +8,7 @@ function Alerts {
     foreach ($a in $answer.data.alerts) { '{0} {1}' -f $a.labels.alertname, $a.state }
 }
 try {
-    Title 'Запускаємо крамницю, службу чеків і прилади'
+    Title 'Запускаємо магазин, службу чеків і прилади'
     Start-App Receipts 5190; Start-App Shop.Api 5080
     docker @compose up -d 2> $null
     Write-Host 'Панель: http://localhost:3000   Траси: http://localhost:16686   Сповіщення: http://localhost:9090/alerts'
