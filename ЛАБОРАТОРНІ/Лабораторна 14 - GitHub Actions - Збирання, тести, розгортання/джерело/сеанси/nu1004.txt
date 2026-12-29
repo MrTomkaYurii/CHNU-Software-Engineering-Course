@@ -1,0 +1,10 @@
+PS> dotnet restore --locked-mode
+    /tmp/try14/src/Shop.Api/Shop.Api.csproj : error NU1004: The project references shop.application whose dependencies has chang
+    /tmp/try14/src/Shop.Application/Shop.Application.csproj : error NU1004: The package reference FluentValidation.DependencyInj
+    /tmp/try14/tests/Shop.Api.Tests/Shop.Api.Tests.csproj : error NU1004: The project references shop.application whose dependen
+    /tmp/try14/tests/Shop.IntegrationTests/Shop.IntegrationTests.csproj : error NU1004: The project references shop.application
+    /tmp/try14/tests/Shop.UiTests/Shop.UiTests.csproj : error NU1004: The project references shop.application whose dependencies
+    /tmp/try14/tests/Shop.ArchitectureTests/Shop.ArchitectureTests.csproj : error NU1004: The project references shop.applicatio
+    /tmp/try14/tests/Shop.Application.Tests/Shop.Application.Tests.csproj : error NU1004: The project references shop.applicatio
+    /tmp/try14/src/Shop.Infrastructure/Shop.Infrastructure.csproj : error NU1004: The project references shop.application whose
+Restore failed with 8 error(s) in 2.6s

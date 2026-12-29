@@ -1,0 +1,30 @@
+PS> ./scripts/agent.ps1 -Once
+07:42:27 Стежу за гілкою production, кластер kind-tspp
+07:42:27 Нове розгортання: production: 1.8.0
+namespace/shop unchanged
+configmap/shop-config unchanged
+service/db unchanged
+statefulset.apps/db configured
+service/api unchanged
+deployment.apps/api configured
+ingress.networking.k8s.io/shop unchanged
+partitioned roll out complete: 1 new pods have been updated...
+Waiting for deployment "api" rollout to finish: 1 out of 2 new replicas have been updated...
+error: timed out waiting for the condition
+Нова версія не стала готовою. Ось чому:
+NAME                   READY   STATUS                       RESTARTS   AGE
+api-57bdbc5cbc-sg79q   0/1     CreateContainerConfigError   0          2m
+api-5cdd5dffd7-skjb8   1/1     Running                      0          17m
+api-5cdd5dffd7-wthst   1/1     Running                      0          17m
+db-0                   1/1     Running                      0          19m
+LAST SEEN          TYPE      REASON   OBJECT                     MESSAGE
+2s (x11 over 2m)   Warning   Failed   Pod/api-57bdbc5cbc-sg79q   Error: couldn't find key MAIL_PASSWORD in Secret shop/shop-secr
+et
+Error from server (BadRequest): container "api" in pod "api-57bdbc5cbc-sg79q" is waiting to start: CreateContainerConfigError
+Warning: resource deployments/api was previously managed with 'kubectl apply'. Rolling back will not update the kubectl.kubernet
+es.io/last-applied-configuration annotation, which may cause unexpected behavior on future 'kubectl apply' operations. Consider
+using 'kubectl apply' with your previous configuration file instead.
+deployment.apps/api rolled back
+deployment "api" successfully rolled out
+Повернуто попередню версію.
+07:44:29 Не вдалося. Працює те, що було

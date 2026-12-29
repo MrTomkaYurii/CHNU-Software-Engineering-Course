@@ -1,0 +1,13 @@
+namespace/shop unchanged
+configmap/shop-config created
+service/db created
+statefulset.apps/db created
+service/api created
+deployment.apps/api created
+ingress.networking.k8s.io/shop created
+Waiting for 1 pods to be ready...
+partitioned roll out complete: 1 new pods have been updated...
+Waiting for deployment "api" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "api" rollout to finish: 1 of 2 updated replicas are available...
+deployment "api" successfully rolled out
+Працює shop-api:1.7.0, адреса http://localhost:5090

@@ -1,0 +1,25 @@
+[1;34mPS>[0m git log origin/production --oneline
+[0m[33mb9ac9af ([0m[1m[31morigin/production[0m[33m)[0m production: 1.8.0[0m
+[0m[33m2875588[0m production: 1.9.0[0m
+[0m[33mc3d59e7[0m production: 1.8.0[0m
+[0m[33m17bb1d3[0m production: 1.7.0[0m
+[1;34mPS>[0m ./scripts/agent.ps1 -Once
+[0m07:47:51 Стежу за гілкою production, кластер kind-tspp[0m
+[0m[36m07:47:52 Нове розгортання: production: 1.8.0[0m
+[0mnamespace/shop unchanged[0m
+[0mconfigmap/shop-config unchanged[0m
+[0mservice/db unchanged[0m
+[0mstatefulset.apps/db configured[0m
+[0mservice/api unchanged[0m
+[0mdeployment.apps/api configured[0m
+[0mingress.networking.k8s.io/shop unchanged[0m
+[0mpartitioned roll out complete: 1 new pods have been updated...[0m
+[0mWaiting for deployment "api" rollout to finish: 1 out of 2 new replicas have been updated...[0m
+[0mWaiting for deployment "api" rollout to finish: 1 out of 2 new replicas have been updated...[0m
+[0mWaiting for deployment "api" rollout to finish: 1 out of 2 new replicas have been updated...[0m
+[0mWaiting for deployment "api" rollout to finish: 1 old replicas are pending termination...[0m
+[0mWaiting for deployment "api" rollout to finish: 1 old replicas are pending termination...[0m
+[0mdeployment "api" successfully rolled out[0m
+[0m[32mПрацює ghcr.io/olena/shop-api:1.8.0@sha256:eed34b5006cd46d79b5d9db63d168bddf7ef481c3315cabe73fe49cc1b4dd36d, адреса http://local[0m
+[0m[32mhost:5090[0m
+[0m[32m07:47:58 Готово[0m

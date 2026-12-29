@@ -1,0 +1,2 @@
+ghcr.io/olena/shop-api:1.7.0
+Гілка production: 1.7.0, sha256:82f9199bdc2b2776ff1a2c87aef6c06fa8d3f17c4083062bedad2e9141b9bc0b

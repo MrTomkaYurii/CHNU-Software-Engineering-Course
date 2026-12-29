@@ -1,0 +1,16 @@
+Loaded image: shop-api:1.10.0
+The push refers to repository [ghcr.io/olena/shop-api]
+53d92727f191: Layer already exists
+8a888b81fb61: Layer already exists
+d18dd5d55edb: Layer already exists
+44136fa355b3: Already exists
+881fc932939e: Layer already exists
+402a5917e968: Layer already exists
+f26b690fb2df: Layer already exists
+d4167d29b80a: Layer already exists
+3aa14b4fd3b4: Layer already exists
+4f4fb700ef54: Layer already exists
+9c0b26378a6b: Layer already exists
+8c81847c368a: Pushed
+8b8979463384: Layer already exists
+1.10.0: digest: sha256:94500a0ac154210309f70b6688b93b929d120c24c6acb9029e180e187758f57d size: 856

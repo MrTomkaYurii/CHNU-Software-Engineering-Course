@@ -1,0 +1,18 @@
+PS> dotnet add src/Shop.Api package Newtonsoft.Json --version 12.0.2 | Select-String 'warn|added'
+warn : NU1903: Package 'Newtonsoft.Json' 12.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-5cr
+p-9r3c-p9vr
+info : PackageReference for package 'Newtonsoft.Json' version '12.0.2' added to file '/tmp/try14/src/Shop.Api/Shop.Api.csproj'.
+PS> dotnet list src/Shop.Api package --vulnerable
+Restore succeeded with 1 warning(s) in 1.7s
+    /tmp/try14/src/Shop.Api/Shop.Api.csproj : warning NU1903: Package 'Newtonsoft.Json' 12.0.2 has a known high severity vulnera
+bility, https://github.com/advisories/GHSA-5crp-9r3c-p9vr
+
+Build succeeded with 1 warning(s) in 2.1s
+
+The following sources were used:
+   https://api.nuget.org/v3/index.json
+
+Project `Shop.Api` has the following vulnerable packages
+   [net10.0]:
+   Top-level Package      Requested   Resolved   Severity   Advisory URL
+   > Newtonsoft.Json      12.0.2      12.0.2     High       https://github.com/advisories/GHSA-5crp-9r3c-p9vr

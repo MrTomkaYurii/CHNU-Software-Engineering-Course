@@ -1,0 +1,23 @@
+PS> kubectl -n shop create secret generic shop-secret --from-env-file=.env --dry-run=client -o yaml | kubectl apply -f -
+PS> kubectl annotate namespace shop tspp/commit-
+namespace/shop annotated
+PS> ./scripts/agent.ps1 -Once
+07:48:23 Стежу за гілкою production, кластер kind-tspp
+07:48:23 Нове розгортання: production: 1.8.0
+namespace/shop unchanged
+configmap/shop-config unchanged
+service/db unchanged
+statefulset.apps/db configured
+service/api unchanged
+deployment.apps/api configured
+ingress.networking.k8s.io/shop unchanged
+partitioned roll out complete: 1 new pods have been updated...
+Waiting for deployment "api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "api" rollout to finish: 1 old replicas are pending termination...
+deployment "api" successfully rolled out
+Працює ghcr.io/olena/shop-api:1.8.0@sha256:eed34b5006cd46d79b5d9db63d168bddf7ef481c3315cabe73fe49cc1b4dd36d, адреса http://local
+host:5090
+07:48:30 Готово

@@ -13,7 +13,7 @@ $ErrorActionPreference = 'Stop'
 function k { kubectl --context $Context -n shop @args }
 
 if ($Image) {                                    # образ міняємо в копії, самі файли не чіпаємо
-    $copy = Join-Path ([IO.Path]::GetTempPath()) "k8s-$PID"
+    $copy = Join-Path ([IO.Path]::GetTempPath()) "k8s-$([guid]::NewGuid())"
     Copy-Item $Manifests $copy -Recurse -Force
     foreach ($file in Get-ChildItem $copy -Filter *.yaml) {
         $text = [IO.File]::ReadAllText($file.FullName)
@@ -22,16 +22,18 @@ if ($Image) {                                    # образ міняємо в 
     $Manifests = $copy
 }
 
-k apply -f $Manifests
+$how = if (Test-Path "$Manifests/kustomization.yaml") { '-k' } else { '-f' }     # завдання 2 лабораторної 13
+k apply $how $Manifests
 if ($LASTEXITCODE) { throw 'Маніфести не застосовано' }
 k rollout status statefulset/db "--timeout=${Timeout}s"
 if (-not $LASTEXITCODE) { k rollout status deployment/api "--timeout=${Timeout}s" }
 
 if ($LASTEXITCODE) {
     Write-Host 'Нова версія не стала готовою. Ось чому:' -ForegroundColor Red
-    k get pods -o wide
-    k get events --field-selector type=Warning --sort-by=.lastTimestamp | Select-Object -Last 5
-    k logs deployment/api --tail 15
+    k get pods
+    $sick = k get pods -l app=api --sort-by=.metadata.creationTimestamp -o name | Select-Object -Last 1
+    k events --for $sick --types=Warning
+    k logs $sick --tail 15                       # немає журналу: контейнер навіть не стартував
     k rollout undo deployment/api                # для першого розгортання повертати нема чого
     if (-not $LASTEXITCODE) {
         k rollout status deployment/api "--timeout=${Timeout}s"

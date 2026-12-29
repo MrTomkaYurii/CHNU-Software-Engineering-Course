@@ -1,0 +1,10 @@
+[1;34mPS>[0m dotnet restore --locked-mode
+[0m    /tmp/try14/src/Shop.Api/[0m[1mShop.Api.csproj[0m : [0m[1m[31merror[0m [0m[1m[31mNU1004[0m: The project references shop.application whose dependencies has chang[0m
+[0m    /tmp/try14/src/Shop.Application/[0m[1mShop.Application.csproj[0m : [0m[1m[31merror[0m [0m[1m[31mNU1004[0m: The package reference FluentValidation.DependencyInj[0m
+[0m    /tmp/try14/tests/Shop.Api.Tests/[0m[1mShop.Api.Tests.csproj[0m : [0m[1m[31merror[0m [0m[1m[31mNU1004[0m: The project references shop.application whose dependen[0m
+[0m    /tmp/try14/tests/Shop.IntegrationTests/[0m[1mShop.IntegrationTests.csproj[0m : [0m[1m[31merror[0m [0m[1m[31mNU1004[0m: The project references shop.application[0m
+[0m    /tmp/try14/tests/Shop.UiTests/[0m[1mShop.UiTests.csproj[0m : [0m[1m[31merror[0m [0m[1m[31mNU1004[0m: The project references shop.application whose dependencies[0m
+[0m    /tmp/try14/tests/Shop.ArchitectureTests/[0m[1mShop.ArchitectureTests.csproj[0m : [0m[1m[31merror[0m [0m[1m[31mNU1004[0m: The project references shop.applicatio[0m
+[0m    /tmp/try14/tests/Shop.Application.Tests/[0m[1mShop.Application.Tests.csproj[0m : [0m[1m[31merror[0m [0m[1m[31mNU1004[0m: The project references shop.applicatio[0m
+[0m    /tmp/try14/src/Shop.Infrastructure/[0m[1mShop.Infrastructure.csproj[0m : [0m[1m[31merror[0m [0m[1m[31mNU1004[0m: The project references shop.application whose[0m
+[0mRestore [0m[1m[31mfailed with 8 error(s)[0m in 2.6s[0m
