@@ -7,6 +7,11 @@ namespace Shop.UiTests;
 public static class Repeat
 {
     public static IEnumerable<TheoryDataRow<int>> Runs =>
-        Enumerable.Range(1, int.TryParse(Environment.GetEnvironmentVariable("REPEAT"), out var n) ? n : 1)
-            .Select(run => new TheoryDataRow<int>(run));
+        Enumerable.Range(1, Times()).Select(run => new TheoryDataRow<int>(run));
+
+    private static int Times()
+    {
+        var repeat = Environment.GetEnvironmentVariable("REPEAT");
+        return int.TryParse(repeat, out var times) ? times : 1;
+    }
 }

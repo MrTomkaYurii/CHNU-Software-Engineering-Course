@@ -45,7 +45,8 @@ Add ("<p>{0:dd.MM.yyyy HH:mm}. Виконано {1}, <span class='{2}'>невд�
 foreach ($v in $runs.Version | Where-Object { $_ } | Sort-Object -Unique) { Add "<li>$(Html $v)</li>" }
 Add '</ul>'
 
-foreach ($r in $bad | Group-Object Test, Browser | ForEach-Object { $_.Group | Select-Object -First 3 }) {
+$shown = @($bad | Group-Object Test, Browser | ForEach-Object { $_.Group | Select-Object -First 3 })
+foreach ($r in $shown) {
     Add "<article><h2>$(Html $r.Test)</h2><p>Браузер: $($r.Browser). Місце: $(Html $r.Place)</p>"
     Add "<h3>Що сталося</h3><pre>$(Html $r.Message)</pre><h3>Кроки</h3><pre>$(Html $r.Steps)</pre>"
     if ($r.Evidence) {
@@ -59,7 +60,7 @@ foreach ($r in $bad | Group-Object Test, Browser | ForEach-Object { $_.Group | S
     Add '</article>'
 }
 
-if ($bad.Count) { Add '<p>Для тесту, який падав багато разів, показано перші три падіння.</p>' }
+if ($shown.Count -lt $bad.Count) { Add '<p>Для кожного тесту показано перші три падіння.</p>' }
 Add '<h2>Усі тести</h2><table><tr><th>Тест</th>'
 foreach ($b in $browsers) { Add "<th>$b</th>" }
 Add '</tr>'

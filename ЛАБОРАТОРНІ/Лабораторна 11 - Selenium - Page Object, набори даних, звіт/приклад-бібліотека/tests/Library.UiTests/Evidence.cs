@@ -8,7 +8,8 @@ namespace Library.UiTests;
 /// </summary>
 public static class Evidence
 {
-    private static readonly string Results = Path.Combine(Solution(), "TestResults", "ui");
+    private static readonly string Results =
+        Path.Combine(Solution(), "TestResults", "ui");
 
     public static void Save(IWebDriver driver)
     {
@@ -16,12 +17,13 @@ public static class Evidence
         var folder = Path.Combine(Results, Browser.Name, name);
         Directory.CreateDirectory(folder);
 
-        Try(() => CloseDialog(driver));            // відкритий діалог не дасть зробити знімок
+        Try(() => CloseDialog(driver));     // інакше знімка не буде
         Try(() => Journal.Write("Адреса: " + driver.Url));
         Try(() => ((ITakesScreenshot)driver).GetScreenshot()
             .SaveAsFile(Path.Combine(folder, "screenshot.png")));
         Try(() => driver.SwitchTo().DefaultContent());
-        Try(() => File.WriteAllText(Path.Combine(folder, "page.html"), driver.PageSource));
+        Try(() => File.WriteAllText(
+            Path.Combine(folder, "page.html"), driver.PageSource));
         Try(() => SaveConsole(driver, Path.Combine(folder, "console.txt")));
         Journal.Write($"Докази: {Browser.Name}/{name}");
     }

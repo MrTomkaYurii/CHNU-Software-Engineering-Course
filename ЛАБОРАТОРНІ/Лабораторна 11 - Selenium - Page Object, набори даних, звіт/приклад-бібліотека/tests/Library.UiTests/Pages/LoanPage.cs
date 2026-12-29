@@ -8,7 +8,8 @@ public sealed class LoanPage : PageBase
     public string Message => Read("error");
 
     public IReadOnlyList<string> Loans =>
-        Driver.FindElements(By.CssSelector("[data-testid^='loan-']")).Select(row => row.Text).ToList();
+        Driver.FindElements(By.CssSelector("[data-testid^='loan-']"))
+            .Select(row => row.Text).ToList();
 
     public static LoanPage Open(IWebDriver driver, string url)
     {

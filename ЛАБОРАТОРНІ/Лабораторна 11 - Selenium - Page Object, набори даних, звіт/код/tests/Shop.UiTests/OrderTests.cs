@@ -37,7 +37,7 @@ public class OrderTests(ShopServer server) : UiTest(server)
     public void Order_CancelledByBuyer_ShowsCancelledAndNoPayment()
     {
         var order = CatalogPage.Open(Driver, Url).Add("CHO-01").PlaceOrder(new Buyer());
-        var number = order.Number;                   // доки діалог відкритий, сторінка мовчить
+        var number = order.Number;         // доки діалог відкритий, сторінка мовчить
 
         var question = order.AskToCancel();
         question.Text.Should().Be($"Скасувати замовлення {number}?");

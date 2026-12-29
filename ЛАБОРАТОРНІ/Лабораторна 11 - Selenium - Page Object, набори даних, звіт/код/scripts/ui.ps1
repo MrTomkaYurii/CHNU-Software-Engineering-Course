@@ -6,8 +6,8 @@
 param(
     [ValidateSet('chrome', 'firefox', 'edge')][string[]]$Browser = 'chrome',
     [string]$Filter = '',
-    [int]$Repeat = 1,          # скільки разів виконати тести, позначені Repeat.Runs
-    [int]$Slow = 0,            # випадкова затримка відповідей API, до стількох мілісекунд
+    [int]$Repeat = 1,          # скільки разів виконати тести з Repeat.Runs
+    [int]$Slow = 0,            # випадкова затримка відповідей API, до N мс
     [switch]$Headed)
 $ErrorActionPreference = 'Stop'
 Push-Location (Split-Path $PSScriptRoot)
@@ -17,7 +17,8 @@ foreach ($name in 'BROWSER', 'HEADED', 'REPEAT', 'SLOW') {
 }
 try {
     $results = 'TestResults/ui'
-    if (Test-Path $results) { Remove-Item $results -Recurse -Force }   # старі докази заплутають
+    # старі докази лише заплутають
+    if (Test-Path $results) { Remove-Item $results -Recurse -Force }
     dotnet build tests/Shop.UiTests -v quiet --nologo
     if ($LASTEXITCODE) { throw 'Проєкт не збирається' }
 
@@ -31,7 +32,8 @@ try {
     foreach ($one in $Browser) {
         Write-Host "`n$one" -ForegroundColor Cyan
         $env:BROWSER = $one
-        $log = '--logger', 'trx;LogFileName=results.trx', '--results-directory', "$results/$one"
+        $log = '--logger', 'trx;LogFileName=results.trx'
+        $log += '--results-directory', "$results/$one"
         dotnet test tests/Shop.UiTests --no-build --nologo @select @log
         if ($LASTEXITCODE) { $failed += $one }
     }

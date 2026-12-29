@@ -22,8 +22,8 @@ public class RefusalTests(ShopServer server) : UiTest(server)
         catalog.PlaceRefusedOrder(buyer);
 
         catalog.Message.Should().Be(message);
-        catalog.Cart(sku).Exists.Should().Be(times > 0);                // кошик не зник
-        catalog.TypedName.Should().Be(buyer.Name);                      // і введене теж
+        catalog.Cart(sku).Exists.Should().Be(times > 0);     // кошик не зник
+        catalog.TypedName.Should().Be(buyer.Name);           // і введене теж
     }
 
     private static Dictionary<string, Refusal> Load()

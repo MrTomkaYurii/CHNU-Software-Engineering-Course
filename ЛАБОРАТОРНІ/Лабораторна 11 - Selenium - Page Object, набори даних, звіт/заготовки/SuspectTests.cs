@@ -26,9 +26,10 @@ public class SuspectTests(ShopServer server) : UiTest(server)
     [Theory, MemberData(nameof(Repeat.Runs), MemberType = typeof(Repeat))]
     public void S3_NewBuyer_CanOrder(int _)
     {
-        var phone = "+380" + Random.Shared.Next(1_000_000_000);         // щоразу інший покупець
+        var phone = "+380" + Random.Shared.Next(1_000_000_000);  // щоразу інший покупець
 
-        var order = CatalogPage.Open(Driver, Url).Add("CHO-01").PlaceOrder(new Buyer(Phone: phone));
+        var order = CatalogPage.Open(Driver, Url).Add("CHO-01")
+            .PlaceOrder(new Buyer(Phone: phone));
 
         order.State.Should().Be("Оформлене");
     }
@@ -39,10 +40,10 @@ public class SuspectTests(ShopServer server) : UiTest(server)
         var catalog = CatalogPage.Open(Driver, Url);
         var store = new SelectElement(Driver.FindElement(By.Id("store")));
 
-        store.SelectByText("№ 2, вул. Руська");                         // покупець помилився
-        store.SelectByText("№ 1, вул. Головна");                        // і одразу виправився
+        store.SelectByText("№ 2, вул. Руська");       // покупець помилився
+        store.SelectByText("№ 1, вул. Головна");      // і одразу виправився
 
-        Thread.Sleep(1000);                                             // щоб напевно встигло
+        Thread.Sleep(1000);                           // щоб напевно встигло
         catalog.Availability("CUP-01").Should().Be("немає");
     }
 }

@@ -1,6 +1,6 @@
 namespace Shop.UiTests.Pages;
 
-/// <summary>Банк у кадрі. Клас сам заходить у кадр і сам виходить, навіть після невдачі.</summary>
+/// <summary>Банк у кадрі. Клас сам заходить у кадр і завжди виходить.</summary>
 public sealed class BankFrame(IWebDriver driver) : PageBase(driver)
 {
     public string Pay() => Answer("bank-pay", "сплатити");
@@ -13,7 +13,7 @@ public sealed class BankFrame(IWebDriver driver) : PageBase(driver)
         try
         {
             var result = Driver.FindElement(Test("bank-result"));
-            var before = result.GetDomProperty("textContent");           // там може бути стара відповідь
+            var before = result.GetDomProperty("textContent");  // може бути стара відповідь
             Visible(Test(button)).Click();
             Wait(_ => result.GetDomProperty("textContent") != before, "відповідь банку");
             return result.GetDomProperty("textContent")!;

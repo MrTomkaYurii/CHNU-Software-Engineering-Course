@@ -33,8 +33,10 @@ public sealed class ShopServer : WebApplicationFactory<Program>
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseSetting("Database:ConnectionString", $"Data Source={database}");
-        if (int.TryParse(Environment.GetEnvironmentVariable("SLOW"), out var limit) && limit > 0)
-            builder.ConfigureServices(s => s.AddSingleton<IStartupFilter>(new SlowApi(limit)));
+        var slow = Environment.GetEnvironmentVariable("SLOW");
+        if (int.TryParse(slow, out var limit) && limit > 0)
+            builder.ConfigureServices(s =>
+                s.AddSingleton<IStartupFilter>(new SlowApi(limit)));
     }
 
     protected override void Dispose(bool disposing)
@@ -44,10 +46,11 @@ public sealed class ShopServer : WebApplicationFactory<Program>
         File.Delete(database);
     }
 
-    /// <summary>SLOW=300: кожна відповідь API затримується на випадковий час до 300 мс.</summary>
+    /// <summary>SLOW=300: відповідь API затримується на випадковий час до 300 мс.</summary>
     private sealed class SlowApi(int limit) : IStartupFilter
     {
-        public Action<IApplicationBuilder> Configure(Action<IApplicationBuilder> next) => app =>
+        public Action<IApplicationBuilder> Configure(
+            Action<IApplicationBuilder> next) => app =>
         {
             app.Use(async (context, continueRequest) =>
             {

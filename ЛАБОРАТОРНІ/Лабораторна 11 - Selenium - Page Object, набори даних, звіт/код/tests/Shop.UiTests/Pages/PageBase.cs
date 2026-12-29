@@ -1,6 +1,6 @@
 namespace Shop.UiTests.Pages;
 
-/// <summary>Спільне для сторінок: пошук, очікування, журнал. Тверджень тут немає.</summary>
+/// <summary>Спільне для сторінок: пошук, очікування. Тверджень тут немає.</summary>
 public abstract class PageBase(IWebDriver driver)
 {
     protected IWebDriver Driver { get; } = driver;
@@ -15,8 +15,9 @@ public abstract class PageBase(IWebDriver driver)
             Message = "Не дочекалися: " + what,
             PollingInterval = TimeSpan.FromMilliseconds(100)
         };
-        // Сторінка саме перемальовує рядок, який ми читаємо: спитаємо ще раз.
-        wait.IgnoreExceptionTypes(typeof(StaleElementReferenceException));
+        // Сторінка саме перемальовується або змінюється іншою: спитаємо ще раз.
+        wait.IgnoreExceptionTypes(
+            typeof(StaleElementReferenceException), typeof(UnknownErrorException));
         return wait.Until(condition)!;
     }
 

@@ -1,0 +1,9 @@
+PS C:\tspp\shop> ./scripts/ui.ps1 -Filter StoreTests -Repeat 40
+Failed!  - Failed:     1, Passed:    39, Skipped:     0, Total:    40, Duration: 22 s
+Звіт: TestResults/ui/report.html
+Є невдачі: chrome
+
+PS C:\tspp\shop> ./scripts/ui.ps1 -Filter StoreTests -Repeat 40 -Slow 300
+Failed!  - Failed:    39, Passed:     1, Skipped:     0, Total:    40, Duration: 32 s
+Звіт: TestResults/ui/report.html
+Є невдачі: chrome

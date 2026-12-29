@@ -2,11 +2,15 @@ namespace Shop.UiTests.Pages;
 
 /// <summary>Дані покупця. Типові правильні: тест змінює лише те, що перевіряє.</summary>
 public sealed record Buyer(
-    string Name = "Олена", string Phone = "+380501234567", string Email = "olena@example.com");
+    string Name = "Олена",
+    string Phone = "+380501234567",
+    string Email = "olena@example.com");
 
 /// <summary>Сторінка «/»: каталог, кошик, оформлення (ВВ-1, ВВ-2).</summary>
 public sealed class CatalogPage : PageBase
 {
+    private static readonly By AnyProduct = By.CssSelector("[data-testid^='product-']");
+
     private CatalogPage(IWebDriver driver) : base(driver) { }
 
     public string Total => Read("total");
@@ -18,7 +22,7 @@ public sealed class CatalogPage : PageBase
         Journal.Write("Відкрити каталог");
         driver.Navigate().GoToUrl(url);
         var page = new CatalogPage(driver);
-        page.Visible(By.CssSelector("[data-testid^='product-']"));       // товари вже прийшли
+        page.Visible(AnyProduct);                              // товари вже прийшли
         return page;
     }
 
@@ -28,7 +32,7 @@ public sealed class CatalogPage : PageBase
     public CatalogPage ChooseStore(string name)
     {
         Journal.Write($"Вибрати магазин «{name}»");
-        var old = Visible(By.CssSelector("[data-testid^='product-']"));  // рядок попереднього магазину
+        var old = Visible(AnyProduct);                  // рядок попереднього магазину
         new SelectElement(Driver.FindElement(Test("store"))).SelectByText(name);
         Wait(_ => IsGone(old), $"каталог магазину «{name}»");
         return this;

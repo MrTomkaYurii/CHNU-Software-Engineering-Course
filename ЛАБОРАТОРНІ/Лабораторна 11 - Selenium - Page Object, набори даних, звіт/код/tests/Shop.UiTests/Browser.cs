@@ -25,8 +25,9 @@ public static class Browser
                 $"BROWSER={Name}: такого браузера тести не знають. Є chrome, firefox, edge")
         };
         driver.Manage().Timeouts().PageLoad = TimeSpan.FromSeconds(30);
-        var version = ((IHasCapabilities)driver).Capabilities.GetCapability("browserVersion");
-        Journal.Write($"Браузер: {Name} {version}, {(Headed ? "з вікном" : "без вікна")}");
+        var facts = ((IHasCapabilities)driver).Capabilities;
+        var window = Headed ? "з вікном" : "без вікна";
+        Journal.Write($"Браузер: {Name} {facts.GetCapability("browserVersion")}, {window}");
         return driver;
     }
 
@@ -35,7 +36,7 @@ public static class Browser
     {
         if (!Headed) options.AddArgument("--headless=new");
         options.AddArgument("--window-size=1200,900");
-        options.SetLoggingPreference(LogType.Browser, LogLevel.All);     // консоль сторінки
+        options.SetLoggingPreference(LogType.Browser, LogLevel.All);  // консоль сторінки
         return options;
     }
 
