@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="uk">
+<head><meta charset="utf-8"><title>Видача книжки</title></head>
+<body>
+<h1>Видача книжки</h1>
+<form id="loan" novalidate>
+  <label for="book">Назва книжки</label>
+  <input id="book" data-testid="book">
+  <button data-testid="lend">Видати</button>
+</form>
+<p id="error" role="alert" data-testid="error"></p>
+<table><tbody id="loans" data-testid="loans"></tbody></table>
+<script>
+const $ = id => document.getElementById(id);
+$('loan').onsubmit = async event => {
+  event.preventDefault();
+  $('error').textContent = '';
+  if (!$('book').value.trim()) { $('error').textContent = 'Вкажіть назву книжки'; return; }
+  const response = await fetch('/api/loans', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ book: $('book').value })
+  });
+  if (!response.ok) { $('error').textContent = 'Книжку не видано'; return; }
+  const loan = await response.json();
+  const row = $('loans').insertRow();
+  row.dataset.testid = 'loan-' + loan.id;
+  row.insertCell().textContent = loan.book;
+  row.insertCell().textContent = 'до ' + new Date(loan.dueAt).toLocaleDateString('uk-UA');
+  $('book').value = '';
+};
+</script>
+</body>
+</html>
