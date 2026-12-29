@@ -1,0 +1,12 @@
+[1;34mPS>[0m kubectl apply -f k8s/20-db.yaml
+[0mservice/db created[0m
+[0mstatefulset.apps/db created[0m
+[1;34mPS>[0m kubectl -n shop rollout status statefulset/db
+[0mWaiting for 1 pods to be ready...[0m
+[0mpartitioned roll out complete: 1 new pods have been updated...[0m
+[1;34mPS>[0m kubectl -n shop get pod,pvc
+[0mNAME       READY   STATUS    RESTARTS   AGE[0m
+[0mpod/db-0   1/1     Running   0          12s[0m
+[0m
+[0mNAME                              STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE[0m
+[0mpersistentvolumeclaim/data-db-0   Bound    pvc-4c5f6458-58d1-43f1-a74e-de8aa7b028f4   1Gi        RWO            standard       <unset>                 12s[0m

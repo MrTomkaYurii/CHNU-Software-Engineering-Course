@@ -1,0 +1,6 @@
+PS> kubectl -n shop exec deployment/api -- kill 1
+PS> kubectl -n shop get pods
+NAME                   READY   STATUS    RESTARTS      AGE
+api-788c7c8c88-tpw6q   1/1     Running   1 (40s ago)   80s
+api-788c7c8c88-vkwmv   1/1     Running   1 (4s ago)    80s
+db-0                   1/1     Running   0             10s

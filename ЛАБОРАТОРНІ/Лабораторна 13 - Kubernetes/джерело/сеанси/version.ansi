@@ -1,0 +1,5 @@
+[1;34mPS>[0m kind version
+[0mkind v0.33.0 go1.26.7 linux/amd64[0m
+[1;34mPS>[0m kubectl version --client
+[0mClient Version: v1.38.0[0m
+[0mKustomize Version: v5.8.3[0m

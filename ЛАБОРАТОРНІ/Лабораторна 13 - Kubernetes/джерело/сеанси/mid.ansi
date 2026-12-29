@@ -1,0 +1,7 @@
+[1;34mPS>[0m Get-Content /tmp/mid.txt
+[0mNAME                   READY   STATUS        RESTARTS   AGE[0m
+[0mapi-665d4ffd67-4hjzr   1/1     Terminating   0          47s[0m
+[0mapi-665d4ffd67-5nzdr   1/1     Running       0          44s[0m
+[0mapi-665d4ffd67-hjjh4   1/1     Running       0          40s[0m
+[0mapi-6695984f78-54vjw   0/1     Running       0          2s[0m
+[0mapi-6695984f78-rsh45   1/1     Running       0          5s[0m

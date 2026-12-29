@@ -55,8 +55,10 @@ spec:
           args:
             - --entrypoints.web.address=:8000
             - --entrypoints.websecure.address=:8443
+            - --entrypoints.websecure.http.tls=true       # частина В: сертифікат бере з Ingress
             - --providers.kubernetesingress=true
             - --providers.kubernetesingress.ingressclass=traefik
+            - --providers.kubernetesingress.allowemptyservices=true   # немає готових копій: 503, а не 404
             - --ping=true
             - --global.checknewversion=false
             - --global.sendanonymoususage=false

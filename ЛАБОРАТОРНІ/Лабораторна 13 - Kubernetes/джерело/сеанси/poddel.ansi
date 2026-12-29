@@ -1,0 +1,4 @@
+[1;34mPS>[0m kubectl delete pod web
+[0mpod "web" deleted from default namespace[0m
+[1;34mPS>[0m kubectl get pods
+[0mNo resources found in default namespace.[0m

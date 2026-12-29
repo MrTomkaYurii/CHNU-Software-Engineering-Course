@@ -1,0 +1,11 @@
+PS> kubectl -n shop get replicaset
+NAME             DESIRED   CURRENT   READY   AGE
+api-665d4ffd67   0         0         0       71s
+api-6695984f78   3         3         3       29s
+api-788c7c8c88   0         0         0       2m52s
+PS> kubectl -n shop rollout history deployment/api
+deployment.apps/api
+REVISION  CHANGE-CAUSE
+1         <none>
+2         <none>
+3         <none>

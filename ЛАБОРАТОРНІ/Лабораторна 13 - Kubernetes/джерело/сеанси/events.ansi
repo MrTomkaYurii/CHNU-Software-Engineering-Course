@@ -1,0 +1,7 @@
+[1;34mPS>[0m kubectl -n shop get events --field-selector reason=Failed --sort-by=.lastTimestamp
+[0mLAST SEEN   TYPE      REASON   OBJECT                     MESSAGE[0m
+[0m12s         Warning   Failed   pod/api-59f54775c8-b5fh5   Failed to pull image "shop-api:9.9": failed to pull and unpack image "docker.io/library/shop[0m
+[0m-api:9.9": failed to resolve reference "docker.io/library/shop-api:9.9": pull access denied, repository does not exist or may require authorization: s[0m
+[0merver message: insufficient_scope: authorization failed[0m
+[0m12s         Warning   Failed   pod/api-59f54775c8-b5fh5   Error: ErrImagePull[0m
+[0m11s         Warning   Failed   pod/api-59f54775c8-b5fh5   Error: ImagePullBackOff[0m

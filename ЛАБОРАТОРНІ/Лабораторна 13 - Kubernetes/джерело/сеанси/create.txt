@@ -1,0 +1,15 @@
+PS> kind create cluster --config cluster/cluster.yaml
+Creating cluster "tspp" ...
+ ✓ Ensuring node image (kindest/node:v1.37.0) 🖼
+ ✓ Preparing nodes 📦 📦 📦
+ ✓ Writing configuration 📜
+ ✓ Starting control-plane 🕹
+ ✓ Installing CNI 🔌
+ ✓ Installing StorageClass 💾
+ ✓ Joining worker nodes 🚜
+Set kubectl context to "kind-tspp"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-tspp
+
+Thanks for using kind! 😊

@@ -67,6 +67,10 @@ spec:
   template:
     metadata: { labels: { app: api, system: shop } }
     spec:
+      initContainers:               # чекає, доки база відповість; лише тоді стартує api
+        - name: wait-db
+          image: postgres:18-alpine
+          command: [sh, -c, "until pg_isready -h db -U shop; do sleep 1; done"]
       containers:
         - name: api
           image: shop-api:1.0

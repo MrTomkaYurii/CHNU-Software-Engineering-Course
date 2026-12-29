@@ -1,0 +1,17 @@
+[1;34mPS>[0m (Invoke-WebRequest http://localhost:5090/bank.html -UseBasicParsing).StatusCode
+[0m200[0m
+[1;34mPS>[0m kubectl apply -f k8s/10-config.yaml
+[0mconfigmap/shop-config configured[0m
+[1;34mPS>[0m kubectl -n shop exec deployment/api -- printenv ASPNETCORE_ENVIRONMENT
+[0mProduction[0m
+[1;34mPS>[0m kubectl -n shop rollout restart deployment/api
+[0mdeployment.apps/api restarted[0m
+[1;34mPS>[0m kubectl -n shop rollout status deployment/api
+[0mWaiting for deployment "api" rollout to finish: 1 out of 2 new replicas have been updated...[0m
+[0mWaiting for deployment "api" rollout to finish: 1 out of 2 new replicas have been updated...[0m
+[0mWaiting for deployment "api" rollout to finish: 1 out of 2 new replicas have been updated...[0m
+[0mWaiting for deployment "api" rollout to finish: 1 old replicas are pending termination...[0m
+[0mWaiting for deployment "api" rollout to finish: 1 old replicas are pending termination...[0m
+[0mdeployment "api" successfully rolled out[0m
+[1;34mPS>[0m kubectl -n shop exec deployment/api -- printenv ASPNETCORE_ENVIRONMENT
+[0mDevelopment[0m

@@ -1,0 +1,7 @@
+PS> Get-Content /tmp/mid.txt
+NAME                   READY   STATUS        RESTARTS   AGE
+api-665d4ffd67-4hjzr   1/1     Terminating   0          47s
+api-665d4ffd67-5nzdr   1/1     Running       0          44s
+api-665d4ffd67-hjjh4   1/1     Running       0          40s
+api-6695984f78-54vjw   0/1     Running       0          2s
+api-6695984f78-rsh45   1/1     Running       0          5s

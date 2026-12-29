@@ -1,0 +1,43 @@
+PS> kubectl diff -f k8s/30-api.yaml
+diff -u -N /tmp/LIVE-1219264939/apps.v1.Deployment.shop.api /tmp/MERGED-1084952298/apps.v1.D
+eployment.shop.api
+--- /tmp/LIVE-1219264939/apps.v1.Deployment.shop.api    2026-12-29 05:59:09.896793900 +0000
++++ /tmp/MERGED-1084952298/apps.v1.Deployment.shop.api  2026-12-29 05:59:09.896793900 +0000
+@@ -6,14 +6,14 @@
+     kubectl.kubernetes.io/last-applied-configuration: |
+       {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"api"
+,"namespace":"shop"},"spec":{"replicas":2,"selector":{"matchLabels":{"app":"api"}},"strategy
+":{"rollingUpdate":{"maxSurge":1,"maxUnavailable":0}},"template":{"metadata":{"labels":{"app
+":"api"}},"spec":{"containers":[{"env":[{"name":"DB_PASSWORD","valueFrom":{"secretKeyRef":{"
+key":"DB_PASSWORD","name":"shop-secret"}}},{"name":"Database__ConnectionString","value":"Hos
+t=db;Database=shop;Username=shop;Password=$(DB_PASSWORD)"},{"name":"Jwt__Key","valueFrom":{"
+secretKeyRef":{"key":"JWT_KEY","name":"shop-secret"}}},{"name":"Bank__CallbackKey","valueFro
+m":{"secretKeyRef":{"key":"BANK_CALLBACK_KEY","name":"shop-secret"}}}],"envFrom":[{"configMa
+pRef":{"name":"shop-config"}}],"image":"shop-api:1.0","lifecycle":{"preStop":{"sleep":{"seco
+nds":5}}},"livenessProbe":{"httpGet":{"path":"/health/live","port":8080},"periodSeconds":10}
+,"name":"api","ports":[{"containerPort":8080}],"readinessProbe":{"httpGet":{"path":"/health/
+ready","port":8080},"periodSeconds":3,"timeoutSeconds":2},"resources":{"limits":{"memory":"2
+56Mi"},"requests":{"cpu":"100m","memory":"128Mi"}},"securityContext":{"allowPrivilegeEscalat
+ion":false,"capabilities":{"drop":["ALL"]},"readOnlyRootFilesystem":true},"startupProbe":{"f
+ailureThreshold":30,"httpGet":{"path":"/health/live","port":8080},"periodSeconds":2}}],"secu
+rityContext":{"runAsNonRoot":true,"runAsUser":1654,"seccompProfile":{"type":"RuntimeDefault"
+}},"topologySpreadConstraints":[{"labelSelector":{"matchLabels":{"app":"api"}},"matchLabelKe
+ys":["pod-template-hash"],"maxSkew":1,"topologyKey":"kubernetes.io/hostname","whenUnsatisfia
+ble":"ScheduleAnyway"}]}}}}
+   creationTimestamp: "2026-12-29T05:57:22Z"
+-  generation: 2
++  generation: 3
+   name: api
+   namespace: shop
+   resourceVersion: "1473"
+   uid: ba310b5d-7063-4df6-bf49-9dc4ffcba85e
+ spec:
+   progressDeadlineSeconds: 600
+-  replicas: 2
++  replicas: 3
+   revisionHistoryLimit: 10
+   selector:
+     matchLabels:
+PS> kubectl apply -f k8s/30-api.yaml
+service/api unchanged
+deployment.apps/api configured

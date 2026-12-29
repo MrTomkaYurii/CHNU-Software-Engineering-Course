@@ -1,0 +1,2 @@
+PS> (Invoke-RestMethod http://localhost:5090/health/ready)
+Healthy
