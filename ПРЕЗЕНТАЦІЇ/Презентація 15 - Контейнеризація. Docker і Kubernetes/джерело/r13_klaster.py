@@ -102,7 +102,7 @@ $ kubectl explain pod.spec.containers      # довідка про поля""", 
 
     s = d.slide("Навчальний кластер: kind",
         """Кластер можна мати на ноутбуці. Програма kind запускає вузли як контейнери Docker. Усередині кожного працює containerd, а в ньому контейнери крамниці. Матрьошка, але справжня: ті самі складові, той самий API.
-        Опис кластера дванадцять рядків: один керувальний вузол і два робочі. extraPortMappings відкриває порт назовні, бо вузол сам є контейнером.
+        Опис кластера дванадцять рядків: один керувальний вузол і два робочі. extraPortMappings відкриває порт назовні, бо вузол сам є контейнером. Версію вузла закріплено дайджестом, щоб у всіх був однаковий кластер. І ще умова: Docker має працювати на cgroup другої версії, бо Kubernetes від версії один тридцять п'ять на першій не запускається.
         Дві пастки. Образ, зібраний у вас, усередині кластера не видно: його передають командою kind load. І якщо тег latest, вузол спробує завантажити образ з інтернету. Ще одна причина ставити номер версії.""",
         "Вузол є контейнером, у ньому інші контейнери", '[32; 15]', "Вкладеність; опис кластера; команди")
     s.box(X0, Y0, 6.2, 3.55, '', f='grayL', ln='gray', shape='rect'); s.text(X0 + .15, Y0 + .05, 5.8, .32, "Ваш комп'ютер, Docker", 17, 'navy', True)
@@ -114,12 +114,13 @@ apiVersion: kind.x-k8s.io/v1alpha4
 name: kramnytsia
 nodes:
   - role: control-plane
+    image: &node kindest/node:v1.37.0@sha256:…
     extraPortMappings:
       - { containerPort: 30080, hostPort: 9080 }
-  - role: worker
-  - role: worker""", "kind.yaml", pt=16)
+  - { role: worker, image: *node }
+  - { role: worker, image: *node }""", "kind.yaml", pt=16)
     s.win(X0, 5.2, 7.4, """$ kind create cluster --config kind.yaml
-!$ kind load docker-image shop-api:1.0 -n kramnytsia
+!$ kind load docker-image kramnytsia/shop-api:1.0 -n kramnytsia
 $ kubectl get nodes          # 3 вузли, STATUS Ready
 $ kind delete cluster -n kramnytsia""", None, pt=16.5)
     s.stack(8.2, 4.55, 4.58, 2.22, [C('warn', "`ErrImagePull` для власного образу", "Вузли не бачать образів вашого Docker. Передайте їх `kind load` і ставте тег **версії**, не `latest`.")], maxpt=17.5)

@@ -63,7 +63,7 @@ $ docker history --no-trunc shop-api | grep -c "$(cat nuget.txt)"
         "Вебслужбі не потрібна жодна особлива можливість", '[1; 20]', "Команда з обмеженнями; дослід із маскою можливостей")
     y = s.win(X0, Y0, W, """$ docker run -d --name api -p 5080:8080 \\
 !    --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges \\
-!    --memory 256m --pids-limit 200  shop-api:1.0""", None, pt=18)
+!    --memory 256m --pids-limit 200  kramnytsia/shop-api:1.0""", None, pt=18)
     s.table([["Прапорець", "Що забирає", "У Kubernetes"], ["`--read-only`", "Запис у файли образу", "readOnlyRootFilesystem: true"], ["`--tmpfs /tmp`", "Дає тимчасову теку в пам'яті", "том `emptyDir`"], ["`--cap-drop ALL`", "Усі 14 типових можливостей", "capabilities: drop: [ALL]"], ["`no-new-…`", "Підвищення прав через `sudo` та подібне", "allowPrivilegeEscalation: false"], ["`--pids-limit 200`", "Безмежне породження процесів", "налаштування вузла"]], [2.55, 3.3, 3.7], y=y + .25, w=8.0, h=6.77 - y - .25, pt=16, bold1=False)
     s.win(8.8, y + .25, 3.98, """$ … --read-only alpine \\
     touch /x
