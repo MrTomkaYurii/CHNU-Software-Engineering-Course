@@ -82,6 +82,8 @@ public class OrdersApiTests(OrdersApp app) : IClassFixture<OrdersApp>, IAsyncLif
         await AssertProblem(await http.DeleteAsync($"/orders/{paid}", Ct), 409, "Порушено правило");
         app.Bank.Down = true;
         await AssertProblem(await http.PostAsJsonAsync("/orders", Order(), Ct), 502, "Банк не відповідає");
+        app.Bank.Down = false; app.Bank.Silent = true;                             // мовчить довше за HttpClient.Timeout
+        await AssertProblem(await http.PostAsJsonAsync("/orders", Order(), Ct), 502, "Банк не відповідає");
     }
 
     [Fact]

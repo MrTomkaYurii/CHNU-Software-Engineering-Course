@@ -17,7 +17,7 @@ public class ExceptionHandlingMiddleware(RequestDelegate next, ILogger<Exception
                 ValidationException => (400, "Хибні дані"),
                 NotFoundException => (404, "Не знайдено"),
                 RuleViolationException => (409, "Порушено правило"),
-                HttpRequestException => (502, "Банк не відповідає"),
+                HttpRequestException or TaskCanceledException { InnerException: TimeoutException } => (502, "Банк не відповідає"),
                 _ => (500, "Внутрішня помилка")
             };
             if (status == 500) log.LogError(e, "Необроблений виняток");

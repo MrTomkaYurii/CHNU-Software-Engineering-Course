@@ -55,10 +55,12 @@ public class OrdersApp : WebApplicationFactory<Program>
 public class FakeBank : IPaymentGateway
 {
     public bool Down { get; set; }
+    public bool Silent { get; set; }                                               // не відповідає вчасно
     public List<string> Refunds { get; } = [];
-    public void Reset() { Down = false; Refunds.Clear(); }
+    public void Reset() { Down = Silent = false; Refunds.Clear(); }
     public Task<string> StartAsync(string n, decimal a) =>
-        Down ? throw new HttpRequestException("Банк недоступний") : Task.FromResult($"https://bank.test/{n}");
+        Down ? throw new HttpRequestException("Банк недоступний")
+        : Silent ? throw new TaskCanceledException("Банк мовчить", new TimeoutException()) : Task.FromResult($"https://bank.test/{n}");
     public Task RefundAsync(string id, decimal a) { Refunds.Add(id); return Task.CompletedTask; }
 }
 

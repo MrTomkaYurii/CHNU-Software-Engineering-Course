@@ -15,7 +15,7 @@ public class PostgresFixture : IAsyncLifetime
     {
         try
         {
-            container = new PostgreSqlBuilder("postgres:17-alpine").Build();
+            container = new PostgreSqlBuilder("postgres:18-alpine").Build();
             await container.StartAsync();
             await using var db = NewContext();
             await db.Database.EnsureCreatedAsync();

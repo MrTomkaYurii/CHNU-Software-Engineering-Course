@@ -31,5 +31,3 @@ app.UseAuthorization();
 app.MapControllers();
 if (app.Configuration.GetValue<bool>("Demo")) await DemoBank.PrepareAsync(app.Services);
 app.Run();
-
-public partial class Program;                 // видимий для WebApplicationFactory
