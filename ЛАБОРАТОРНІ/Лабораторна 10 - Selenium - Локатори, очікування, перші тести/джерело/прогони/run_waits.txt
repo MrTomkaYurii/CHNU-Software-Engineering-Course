@@ -1,0 +1,13 @@
+PS /tspp/shop> dotnet test tests/Shop.UiTests --filter "WaitExperiment" @show -- xUnit.Explicit=only
+…
+  Passed WaitExperiment.WaysToWait
+    Не чекати         0 із 20       8 мс
+    Sleep 300 мс      4 із 20     316 мс
+    Sleep 600 мс     10 із 20     626 мс
+    Sleep 1000 мс    20 із 20    1050 мс
+    Неявне           20 із 20     609 мс
+    Явне             20 із 20     639 мс
+
+  Passed WaitExperiment.AbsentElement_WithAndWithoutImplicitWait
+    Явне, а неявне вимкнено           17 мс
+    Явне разом із неявним на 5 с    5018 мс

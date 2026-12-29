@@ -1,0 +1,12 @@
+PS /tspp/shop> dotnet test tests/Shop.UiTests --filter "OrderTests" --logger "console;verbosity=normal"
+…
+  Passed Shop.UiTests.OrderTests.Order_PaidInBank_ShowsPickupCode [2 s]
+  Passed Shop.UiTests.OrderTests.Order_MoreThanInStock_NamesShortage [926 ms]
+  Passed Shop.UiTests.OrderTests.Order_CancelledByBuyer_ShowsCancelledAndNoPayment [1 s]
+  Passed Shop.UiTests.OrderTests.Payment_RejectedThenApproved_OrderIsPaid [1 s]
+  Passed Shop.UiTests.OrderTests.Order_WrongPhone_ExplainsAndKeepsCart [925 ms]
+
+Test Run Successful.
+Total tests: 5
+     Passed: 5
+ Total time: 9.6861 Seconds

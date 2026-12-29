@@ -1,0 +1,11 @@
+PS /tspp/shop> dotnet test tests/Shop.UiTests --filter "OrderTests"
+…
+  Failed Shop.UiTests.OrderTests.Order_PaidInBank_ShowsPickupCode [11 s]
+  Error Message:
+   OpenQA.Selenium.WebDriverTimeoutException : Timed out after 10 seconds: Не дочекалися: текст «Оплачене» в елементі By.CssSelector: [data-testid='order-state']
+…
+  Failed Shop.UiTests.OrderTests.Payment_RejectedThenApproved_OrderIsPaid [11 s]
+  Error Message:
+   OpenQA.Selenium.WebDriverTimeoutException : Timed out after 10 seconds: Не дочекалися: текст «Оплачене» в елементі By.CssSelector: [data-testid='order-state']
+…
+Failed!  - Failed:     2, Passed:     3, Skipped:     0, Total:     5, Duration: 26 s - Shop.UiTests.dll (net10.0)

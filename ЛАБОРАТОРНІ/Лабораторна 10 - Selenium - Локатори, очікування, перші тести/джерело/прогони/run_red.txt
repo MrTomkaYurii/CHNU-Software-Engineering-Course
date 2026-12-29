@@ -1,0 +1,7 @@
+PS /tspp/shop> dotnet test tests/Shop.UiTests
+…
+  Failed Shop.UiTests.Practice.FirstTest.Tea_AddedToCart_TotalShown [1 s]
+  Error Message:
+   OpenQA.Selenium.NoSuchElementException : no such element: Unable to locate element: {"method":"css selector","selector":"[data-testid='add-TEA-01']"}
+…
+Failed!  - Failed:     1, Passed:     1, Skipped:     0, Total:     2, Duration: 2 s - Shop.UiTests.dll (net10.0)
