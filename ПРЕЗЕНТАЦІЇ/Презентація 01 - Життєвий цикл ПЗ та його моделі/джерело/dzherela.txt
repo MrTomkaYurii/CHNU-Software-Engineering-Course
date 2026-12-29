@@ -1,0 +1,49 @@
+[1] ISO/IEC/IEEE 12207:2026. Systems and software engineering: Software life cycle processes. 2nd ed. 2026.
+[2] ISO/IEC 12207:1995. Information technology: Software life cycle processes. 1995.
+[3] ISO/IEC/IEEE 15288:2023. Systems and software engineering: System life cycle processes. 2023.
+[4] Naur P., Randell B. (eds). Software Engineering: Report on a conference sponsored by the NATO Science Committee, Garmisch, 7–11 October 1968. Brussels, 1969.
+[5] Benington H. D. Production of Large Computer Programs. 1956. Передрук: Annals of the History of Computing. 1983. Vol. 5, No. 4.
+[6] Royce W. W. Managing the Development of Large Software Systems. Proceedings of IEEE WESCON. 1970.
+[7] Bell T. E., Thayer T. A. Software Requirements: Are They Really a Problem? Proceedings of the 2nd International Conference on Software Engineering. 1976.
+[8] Brooks F. P. The Mythical Man-Month. Addison-Wesley, 1975; ювілейне видання зі статтею «No Silver Bullet»: 1995.
+[9] Basili V. R., Turner A. J. Iterative Enhancement: A Practical Technique for Software Development. IEEE Transactions on Software Engineering. 1975. Vol. SE-1, No. 4.
+[10] Floyd C. A Systematic Look at Prototyping. Approaches to Prototyping. Springer, 1984.
+[11] Rook P. Controlling Software Projects. Software Engineering Journal. 1986. Vol. 1, No. 1.
+[12] Boehm B. W. A Spiral Model of Software Development and Enhancement. IEEE Computer. 1988. Vol. 21, No. 5. P. 61–72.
+[13] Boehm B. Anchoring the Software Process. IEEE Software. 1996. Vol. 13, No. 4.
+[14] Boehm B., Hansen W. (ed.). Spiral Development: Experience, Principles, and Refinements. CMU/SEI-2000-SR-008. 2000.
+[15] Boehm B., Basili V. R. Software Defect Reduction Top 10 List. IEEE Computer. 2001. Vol. 34, No. 1.
+[16] Rowen R. B. Software Project Management Under Incomplete and Ambiguous Specifications. IEEE Transactions on Engineering Management. 1990. Vol. 37, No. 1.
+[17] Bruegge B., Dutoit A. H. Object-Oriented Software Engineering Using UML, Patterns, and Java. 3rd ed. Prentice Hall, 2010.
+[18] DeGrace P., Stahl L. H. Wicked Problems, Righteous Solutions. Yourdon Press, 1990.
+[19] Forsberg K., Mooz H. The Relationship of System Engineering to the Project Cycle. Proceedings of the First Annual Symposium of NCOSE. 1991. P. 57–65.
+[20] Larman C., Basili V. R. Iterative and Incremental Development: A Brief History. IEEE Computer. 2003. Vol. 36, No. 6. P. 47–56.
+[21] Menzies T. et al. Are Delayed Issues Harder to Resolve? Empirical Software Engineering. 2017. Vol. 22, No. 4.
+[22] Bossavit L. The Leprechauns of Software Engineering. Leanpub, 2015.
+[23] Lions J. L. et al. Ariane 5 Flight 501 Failure: Report by the Inquiry Board. Paris, 1996. https://csapp.cs.cmu.edu/2e/docs/ariane5rep.html
+[24] Report of the Inquiry into the London Ambulance Service. 1993. https://www.dcs.gla.ac.uk/~johnson/teaching/safety/reports/las.pdf
+[25] U.S. Department of Justice, OIG. The FBI's Management of the Trilogy Information Technology Modernization Project. Audit Report 05-07. 2005. https://oig.justice.gov/archives/reports/FBI/a0507/findings.htm
+[26] U.S. GAO. Healthcare.gov: CMS Has Taken Steps to Address Problems, but Needs to Further Implement Systems Development Best Practices. GAO-15-238. 2015.
+[27] Ries E. The Lean Startup. Crown Business, 2011.
+[28] U.S. GAO. Patriot Missile Defense: Software Problem Led to System Failure at Dhahran, Saudi Arabia. GAO/IMTEC-92-26. 1992.
+[29] Joint Authorities Technical Review. Boeing 737 MAX Flight Control System: Observations, Findings, and Recommendations. Submitted to the FAA, 11 October 2019.
+[30] Mars Climate Orbiter Mishap Investigation Board. Phase I Report. NASA, 10 November 1999.
+[31] U.S. SEC. SEC Charges Knight Capital With Violations of Market Access Rule. Press Release 2013-222; Administrative Proceeding, Release No. 34-70694. 16 October 2013.
+[32] Prudential Regulation Authority. Final Notice: TSB Bank plc. 20 December 2022; Financial Conduct Authority. TSB fined £48.65m for operational resilience failings. 20 December 2022.
+[33] National Audit Office. Universal Credit: early progress. HC 621, Session 2013–14. 5 September 2013.
+[34] Kyiv School of Economics; Transparency International. Co-creation of ProZorro: An Account of the Process and Actors. 2017.
+[35] Parnas D. L., Clements P. C. A Rational Design Process: How and Why to Fake It. IEEE Transactions on Software Engineering. 1986. Vol. SE-12, No. 2.
+[36] Royce W. TRW's Ada Process Model for Incremental Development of Large Software Systems. Proceedings of the 12th International Conference on Software Engineering. 1990.
+[37] U.S. Department of Justice, OIG. Audit of the Status of the Federal Bureau of Investigation's Sentinel Program. Report 14-31. 2014.
+[38] Klünder J. et al. Catching up with Method and Process Practice: An Industry-Informed Baseline for Researchers. ICSE-SEIP. 2019. P. 255–264. https://arxiv.org/abs/2101.12383
+[39] DORA. DORA's software delivery performance metrics. https://dora.dev/guides/dora-metrics
+[40] Lehman M. M. Laws of Software Evolution Revisited. EWSPT. Springer, 1996.
+[41] ISO/IEC/IEEE 24748-1:2024. Systems and software engineering: Life cycle management. Part 1: Guidelines for life cycle management. 2024.
+[42] RTCA DO-178C. Software Considerations in Airborne Systems and Equipment Certification. 2011.
+[43] IEC 62304:2006+A1:2015. Medical device software: Software life cycle processes. 2015.
+[44] Leveson N. G., Turner C. S. An Investigation of the Therac-25 Accidents. IEEE Computer. 1993. Vol. 26, No. 7. P. 18–41.
+[45] Boehm B., Turner R. Balancing Agility and Discipline: A Guide for the Perplexed. Addison-Wesley, 2003.
+[46] Cooper R. G. Stage-Gate Systems: A New Tool for Managing New Products. Business Horizons. 1990. Vol. 33, No. 3.
+[47] OMG. Unified Modeling Language (UML), version 2.5.1. 2017. https://www.omg.org/spec/UML/2.5.1
+[48] Schwaber K., Sutherland J. The Scrum Guide. 2020. https://scrumguides.org
+[49] Anderson D. J. Kanban: Successful Evolutionary Change for Your Technology Business. Blue Hole Press, 2010.
