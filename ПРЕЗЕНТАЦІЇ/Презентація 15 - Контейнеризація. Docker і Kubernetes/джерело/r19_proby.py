@@ -93,7 +93,7 @@ livenessProbe:
     for i, (t, lim, need, ok, lines) in enumerate((("sick-oom: програма на C", 32, "нескінченно", False, "$ kubectl describe pod sick-oom\nLast State:  Terminated\n!  Reason:     OOMKilled\n!  Exit Code:  137"), ("api: .NET", 192, "300 МБ", True, "$ curl …/eat?mb=300\n!500 Internal Server Error\n$ kubectl get pods\napi-…  1/1  Running  RESTARTS 0"))):
         x = X0 + i * 6.23; s.verdict(x, Y0, 6.0, 3.3, ok, t, 18); s.win(x + .15, 1.98, 5.7, lines, None, pt=16)
         s.box(x + .2, 3.55, 3.4, .5, f"ліміт {lim} МБ", 16, 'orangeL' if not ok else 'greenL', 'gray', 'navy', shape='rect'); s.text(x + 3.75, 3.55, 2.1, .5, f"просить {need}", 16, 'ink', anchor='m')
-        if ok: s.text(x + .2, 4.15, 5.6, .4, "межа купи: 192 · 0,75 = **144 МБ**, далі `OutOfMemoryException`", 16, 'ink')
+        if ok: s.text(x + .2, 4.15, 5.6, .4, "межа купи: 192 · 0,75 = **144 МБ**, далі виняток", 16, 'ink')
         else: s.text(x + .2, 4.15, 5.6, .4, "ядро зупиняє процес, він нічого не встигає", 16, 'ink')
     s.cols([C('sum', "Ліміт задають завжди", "Без нього .NET бере за основу пам'ять **цілого вузла** і не поспішає прибирати.")], [C('warn', ".NET не невразливий", "Пам'ять поза купою (потоки, буфери, бібліотеки) так не обмежено. Можливий і **OOMKilled**.")], y=4.95, h=1.45, maxpt=18)
 
@@ -103,7 +103,7 @@ livenessProbe:
         Уточнення: kubelet дивиться передусім, хто перевищив свою бронь. Burstable, який тримається в межах requests, захищений. Тож чесно задані requests є найкращим захистом.
         База за таким підходом заслуговує на Guaranteed.""",
         "Клас визначають ваші requests і limits", '[2; 35]', "Три класи за чергою виселення")
-    Q = (("BestEffort", "нічого не вказано", "першими", 'orange'), ("Burstable", "вказано частину\nабо requests < limits", "якщо **перевищили** requests", 'blue'), ("Guaranteed", "requests = limits\nдля процесора й пам'яті", "останніми", 'green'))
+    Q = (("BestEffort", "нічого не вказано", "першими", 'orange'), ("Burstable", "вказано частину\nабо requests < limits", "якщо понад бронь", 'blue'), ("Guaranteed", "requests = limits\nдля процесора й пам'яті", "останніми", 'green'))
     for i, (a, b, c, k) in enumerate(Q): x = X0 + i * 4.19; s.box(x, Y0, 3.85, 1.75, f"**{a}**\n{b}", 19, k + 'L', k, 'navy', shape='rect', lw=1.75); s.text(x, 3.25, 3.85, .4, "виселяють " + c, 17, k, align='c')
     s.win(X0, 3.95, 6.6, """$ kubectl get pods -n shop -o custom-columns=\\
     N:.metadata.name,Q:.status.qosClass
@@ -111,4 +111,4 @@ api-749f74ccc9-p2f6v      Burstable
 broker-7c54459584-bgg92   Burstable
 db-0                      Burstable
 worker-8589cd74dc-6nhx5   Burstable""", "Класи Pod крамниці", pt=16.5)
-    s.stack(7.4, 3.95, 5.38, 2.82, [C('rule', "Чесні requests захищають", "kubelet виселяє передусім тих, хто взяв **більше за бронь**. У межах requests Pod у безпеці."), C('ex', "Базі краще Guaranteed", "Однакові requests і limits: менше несподіванок для того, хто береже дані.")], maxpt=18)
+    s.stack(7.4, 3.95, 5.38, 2.82, [C('rule', "Чесні requests захищають", "kubelet виселяє передусім тих, хто взяв **більше за бронь**. У межах requests черга доходить останньою."), C('ex', "Базі краще Guaranteed", "Однакові requests і limits: менше несподіванок для того, хто береже дані.")], maxpt=18)
