@@ -37,7 +37,8 @@ public class Order(string pickupCode, Func<DateTime> now)
     {
         if (State == OrderState.Повернене) return;
         Require(OrderState.Видане);
-        if (now() - issuedAt > TimeSpan.FromDays(14)) throw new InvalidOperationException("Минуло понад 14 днів");
+        if (now().Date > issuedAt.Date.AddDays(14))              // 14-й день входить повністю
+             throw new InvalidOperationException("Минуло понад 14 днів");
         State = OrderState.Повернене;
     }
     private void Require(params OrderState[] allowed)
