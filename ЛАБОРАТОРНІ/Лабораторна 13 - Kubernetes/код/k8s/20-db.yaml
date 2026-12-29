@@ -1,0 +1,60 @@
+# База даних: одна копія зі сталою назвою db-0 і власним томом.
+apiVersion: v1
+kind: Service
+metadata:
+  name: db                      # саме ця назва стоїть у рядку з'єднання: Host=db
+  namespace: shop
+spec:
+  clusterIP: None               # власної адреси немає, назва db веде просто до Pod
+  selector: { app: db }
+  ports:
+    - port: 5432
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: db
+  namespace: shop
+spec:
+  serviceName: db
+  replicas: 1
+  selector:
+    matchLabels: { app: db }
+  template:
+    metadata:
+      labels: { app: db }
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 70           # користувач postgres в образі alpine
+        fsGroup: 70             # йому ж належатиме том
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: postgres
+          image: postgres:18-alpine
+          ports:
+            - containerPort: 5432
+          env:
+            - { name: POSTGRES_DB, value: shop }
+            - { name: POSTGRES_USER, value: shop }
+            - name: POSTGRES_PASSWORD
+              valueFrom: { secretKeyRef: { name: shop-secret, key: DB_PASSWORD } }
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/postgresql       # з версії 18 саме ця тека, без /data наприкінці
+          readinessProbe:
+            exec: { command: [pg_isready, -h, 127.0.0.1, -U, shop, -d, shop] }
+            periodSeconds: 3
+          resources:
+            requests: { cpu: 100m, memory: 128Mi }
+            limits: { memory: 512Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: { drop: [ALL] }
+  volumeClaimTemplates:         # вимога на том; сам том створить кластер
+    - metadata:
+        name: data
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources:
+          requests: { storage: 1Gi }

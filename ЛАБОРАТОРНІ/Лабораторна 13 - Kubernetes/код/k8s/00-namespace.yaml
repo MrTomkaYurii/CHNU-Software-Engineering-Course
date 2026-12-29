@@ -1,0 +1,7 @@
+# Простір імен: окремий розділ кластера для нашого застосунку.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: shop
+  labels:
+    pod-security.kubernetes.io/enforce: restricted    # Pod від root або з зайвими правами сюди не потрапить
