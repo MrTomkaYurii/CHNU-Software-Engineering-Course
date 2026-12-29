@@ -1,0 +1,17 @@
+PS /tspp/shop> ./scripts/coverage.ps1 -Lines 90 -Branches 60
+…
+unit
+  Line coverage: 38.8%
+  Branch coverage: 50.1% (127 of 253)
+
+integration
+  Line coverage: 81.8%
+  Branch coverage: 55.7% (141 of 253)
+
+all
+  Line coverage: 85.8%
+  Branch coverage: 67.9% (172 of 253)
+2026-12-27T02:47:37: The line coverage of 85.8% is below the minimum threshold of 90%.
+Покриття нижче за поріг
+PS /tspp/shop> $LASTEXITCODE
+1

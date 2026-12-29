@@ -1,0 +1,52 @@
+{
+  "info": {
+    "name": "Телефони з файла",
+    "description": "Один запит, а дані беруться з phones.csv.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Замовлення з телефоном",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const expected = Number(pm.iterationData.get(\"code\"));",
+              "pm.test(`${pm.iterationData.get(\"why\")}: ${expected}`, () => pm.response.to.have.status(expected));",
+              "if (expected === 400)",
+              "    pm.test(\"Винен саме телефон\", () =>",
+              "        pm.expect(Object.keys(pm.response.json().errors)).to.eql([\"Phone\"]));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/orders",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "orders"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"storeId\": 1,\n  \"name\": \"Олена\",\n  \"phone\": \"{{phone}}\",\n  \"email\": \"olena@example.com\",\n  \"lines\": [ { \"sku\": \"CHO-01\", \"quantity\": 1 } ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "event": [],
+  "variable": []
+}

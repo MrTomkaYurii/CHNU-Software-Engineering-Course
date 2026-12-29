@@ -1,0 +1,11 @@
+PS /tspp/shop> dotnet test tests/Shop.IntegrationTests --filter "StoreOrders_DependOnRole"
+…
+  Failed AccessTests.StoreOrders_DependOnRole(login: "manager1", expected: Forbidden) [2 s]
+  Error Message:
+   Expected answer.StatusCode to be HttpStatusCode.Forbidden {value: 403}, but found HttpStatusCode.Unauthorized {value: 401}.
+…
+  Failed AccessTests.StoreOrders_DependOnRole(login: "cashier1", expected: OK) [172 ms]
+  Error Message:
+   Expected answer.StatusCode to be HttpStatusCode.OK {value: 200}, but found HttpStatusCode.Unauthorized {value: 401}.
+…
+Failed!  - Failed:     2, Passed:     1, Skipped:     0, Total:     3, Duration: 2 s - Shop.IntegrationTests.dll (net10.0)

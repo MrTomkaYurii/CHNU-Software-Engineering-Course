@@ -1,0 +1,21 @@
+PS /tspp/shop/postman> npx newman run phones.postman_collection.json -d phones-bad.csv -e local.postman_environment.json
+Iteration 1/6
+
+→ Замовлення з телефоном
+  POST http://localhost:5080/api/orders [400 Bad Request, 493B, 20ms]
+  1. правильний: 201
+
+Iteration 2/6
+
+→ Замовлення з телефоном
+  POST http://localhost:5080/api/orders [400 Bad Request, 493B, 4ms]
+  ✓  без коду країни: 400
+  ✓  Винен саме телефон
+
+…
+  #  failure         detail
+
+ 1.  AssertionError  правильний: 201
+     iteration: 1    expected response to have status code 201 but got 400
+                     at assertion:0 in test-script
+                     inside "Замовлення з телефоном"
