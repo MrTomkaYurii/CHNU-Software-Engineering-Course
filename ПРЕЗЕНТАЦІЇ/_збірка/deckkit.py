@@ -836,6 +836,42 @@ class Slide:
         if to: s.line(x if to[0] < x else x + w if to[0] > x + w else min(max(to[0], x), x + w), min(max(to[1], y), y + h) if not x <= to[0] <= x + w else (y if to[1] < y else y + h), *to, 'gray', 1.25, None, dash='dash')
         k = .16; s.path([(x, y), (x + w - k, y), (x + w, y + k), (x + w, y + h), (x, y + h)], 'gray', 1.25, None, closed=True, f='bg'); s.path([(x + w - k, y), (x + w - k, y + k), (x + w, y + k)], 'gray', 1.25, None); s.fit(x + .1, y + .04, w - .22, h - .08, t, pt, minpt=12, color='ink', anchor='m')
     # ---- варіанти використання
+    # ---- аналіз придатності, картки CRC, графи методів і полів (додано з презентацією 08)
+    def bce(s, kind, cx, cy, name='', r=.27, pt=14, w=1.7, hl=False, side='b', f=None):
+        """Об'єкт аналізу придатності: b граничний, c контролер, e сутність. hl - альтернативний потік (акцент). side - де підпис: b, t, r."""
+        q = 'orange' if hl else {'b': 'blue', 'c': 'navy', 'e': 'green'}[kind]; s.box(cx - r, cy - r, 2 * r, 2 * r, '', f=f or {'b': 'blueL', 'c': 'white', 'e': 'greenL'}[kind], ln=q, lw=2, shape='oval')
+        if kind == 'b': s.line(cx - r * 1.62, cy - r * .85, cx - r * 1.62, cy + r * .85, q, 2.25, None); s.line(cx - r * 1.62, cy, cx - r, cy, q, 2, None)
+        if kind == 'c': s.path([(cx + r * .42, cy - r * 1.36), (cx - r * .06, cy - r), (cx + r * .42, cy - r * .64)], q, 2, None)
+        if kind == 'e': s.line(cx - r, cy + r + .02, cx + r, cy + r + .02, q, 2.25, None)
+        if name:
+            n = sum(nlines2(v, w, pt, False) for v in name.split('\n')); h = n * lh(pt) + .02
+            x, y, al = {'b': (cx - w / 2, cy + r + .06, 'c'), 't': (cx - w / 2, cy - r * 1.36 - h - .02, 'c'), 'r': (cx + r + .1, cy - h / 2, 'l')}[side]
+            s.text(x, y, w, h, name, pt, 'orange' if hl else 'ink', align=al)
+        o = BX(cx - r, cy - r, 2 * r, 2 * r); o.kind, o.r_, o.cx, o.cy = kind, r, cx, cy; return o
+    def bl(s, a, b, t='', color='gray', head=None, via=(), at=None, bad=False, w=1.75, dash=None, pt=14):
+        """Зв'язок об'єктів придатності a і b (результати bce або точки): лінія обрізана по колу. bad - заборонений, із хрестом."""
+        g = lambda o: (o.cx, o.cy) if hasattr(o, 'cx') else o; p = [g(a)] + list(via) + [g(b)]
+        def cut(o, z):
+            c = g(o); L = math.dist(c, z)
+            if not hasattr(o, 'cx') or not L: return c
+            k = o.r_ + .03
+            if o.kind == 'b' and z[0] < c[0] and abs(z[1] - c[1]) < (c[0] - z[0]) * .8: return c[0] - o.r_ * 1.62, c[1]
+            return c[0] + (z[0] - c[0]) * k / L, c[1] + (z[1] - c[1]) * k / L
+        q = [cut(a, p[1])] + p[1:-1] + [cut(b, p[-2])]; s.path(q, color, w, head, dash); i = (len(q) - 1) // 2; m = at or ((q[i][0] + q[i + 1][0]) / 2, (q[i][1] + q[i + 1][1]) / 2)
+        if bad: s.cross(m[0], m[1], .12)
+        if t: s.lab(m[0], m[1], t, pt, 'orange' if color == 'orange' else 'gray')
+    def crc(s, x, y, w, h, name, resp, coll, pt=14, k=.64):
+        """Картка CRC: назва, обов'язки ліворуч, помічники праворуч."""
+        s.box(x, y, w, h, '', f='white', ln='gray', lw=1.25, shape='rect'); s.box(x, y, w, .4, name, pt + 2, 'grayL', 'gray', 'navy', True, 'rect', 'l', m=.12); s.line(x + w * k, y + .4, x + w * k, y + h, 'gray', 1, None)
+        s.fit(x + .12, y + .47, w * k - .2, h - .52, '\n'.join(resp), pt, 12.5); s.fit(x + w * k + .1, y + .47, w * (1 - k) - .15, h - .52, '\n'.join(coll), pt, 12.5, color='gray')
+    def mf(s, meth, fields, pos, edges, calls=(), mw=1.75, fw=1.45, h=.42, pt=14, hl=()):
+        """Граф методів (прямокутники) і полів (овали) для LCOM: pos - {назва: (cx, cy)}, edges - [(метод, поле)], calls - [(метод, метод)]."""
+        for a, b in edges: s.line(*pos[a], *pos[b], 'grayM' if a not in hl else 'orange', 1.75, None)
+        for a, b in calls:
+            (x1, y1), (x2, y2) = pos[a], pos[b]; d = 1 if x2 > x1 else -1; e = abs(x2 - x1) > .3
+            s.big(s.line(x1 + d * mw / 2 if e else x1, y1 if e else y1 + math.copysign(h / 2, y2 - y1), x2 - d * mw / 2 if e else x2, y2 if e else y2 - math.copysign(h / 2, y2 - y1), 'orange', 2, 'arrow', dash='dash'))
+        for m in meth: x, y = pos[m]; s.box(x - mw / 2, y - h / 2, mw, h, m, pt, 'blueL', 'blue', 'navy', True, 'rect', m=.03, minpt=12)
+        for m in fields: x, y = pos[m]; s.box(x - fw / 2, y - h / 2, fw, h, m, pt, 'orangeL', 'orangeM', 'ink', shape='oval', minpt=12)
     def actor(s, x, y, name, pt=15, w=1.5):
         """Дійова особа: x - центр, y - верх. Висота фігурки 0,85."""
         s.box(x - .13, y, .26, .26, '', f='white', ln='navy', lw=1.75, shape='oval'); s.line(x, y + .26, x, y + .56, w=1.75, head=None); s.line(x - .2, y + .36, x + .2, y + .36, w=1.75, head=None)
