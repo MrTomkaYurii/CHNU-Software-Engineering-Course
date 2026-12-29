@@ -1,0 +1,44 @@
+{
+  "ReverseProxy": {
+    "Routes": {
+      "everything-else": {
+        "ClusterId": "old",
+        "Order": 100,
+        "Match": {
+          "Path": "{**all}"
+        }
+      },
+      "catalog": {
+        "ClusterId": "new",
+        "Match": {
+          "Path": "/catalog/{**rest}"
+        }
+      },
+      "read-orders": {
+        "ClusterId": "new",
+        "Match": {
+          "Path": "/api/v2/orders/{**rest}",
+          "Methods": [
+            "GET"
+          ]
+        }
+      }
+    },
+    "Clusters": {
+      "old": {
+        "Destinations": {
+          "d": {
+            "Address": "http://localhost:5060"
+          }
+        }
+      },
+      "new": {
+        "Destinations": {
+          "d": {
+            "Address": "http://localhost:5080"
+          }
+        }
+      }
+    }
+  }
+}

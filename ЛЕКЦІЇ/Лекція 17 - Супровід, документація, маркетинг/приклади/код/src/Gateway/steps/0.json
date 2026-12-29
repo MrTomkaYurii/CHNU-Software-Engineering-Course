@@ -1,0 +1,29 @@
+{
+  "ReverseProxy": {
+    "Routes": {
+      "everything-else": {
+        "ClusterId": "old",
+        "Order": 100,
+        "Match": {
+          "Path": "{**all}"
+        }
+      }
+    },
+    "Clusters": {
+      "old": {
+        "Destinations": {
+          "d": {
+            "Address": "http://localhost:5060"
+          }
+        }
+      },
+      "new": {
+        "Destinations": {
+          "d": {
+            "Address": "http://localhost:5080"
+          }
+        }
+      }
+    }
+  }
+}
