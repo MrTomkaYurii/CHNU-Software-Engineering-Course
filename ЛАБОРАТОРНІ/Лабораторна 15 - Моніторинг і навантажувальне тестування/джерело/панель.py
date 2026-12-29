@@ -42,7 +42,7 @@ P = [
     panel('stat', '95 % каталогу, до', 'Межа НФВ-1: 2 секунди', 10, 0, 5, 4, [('', q(.95))], 's', [(1, ORANGE), (2, RED)]),
     panel('stat', 'Процесор', 'Частка дозволеного процесорного часу', 15, 0, 5, 4, [('', cpu)], 'percentunit', [(.7, ORANGE), (.9, RED)], top=1, decimals=0),
     panel('stat', 'Сповіщення', 'Правила з файлу rules.yml, що спрацювали', 20, 0, 4, 4, [('', 'count(ALERTS{alertstate="firing"}) or vector(0)')], 'none', [(1, RED)], decimals=0),
-    row('Чотири головні показники', 4),
+    row('Чотири золоті сигнали', 4),
     panel('timeseries', 'Потік: запитів за секунду', 'За адресами. Файли сторінки віддає той самий застосунок', 0, 5, 12, 8,
           [('{{http_route}}', f'sum by (http_route) (rate({D}_count{{http_route!=""}}[30s]))'), ('файли сторінки', f'sum(rate({D}_count{{http_route=""}}[30s]))')], 'reqps',
           colors={'api/catalog': BLUE, 'api/orders': ORANGE, 'api/orders/{number}': GREEN, 'файли сторінки': GREY}),

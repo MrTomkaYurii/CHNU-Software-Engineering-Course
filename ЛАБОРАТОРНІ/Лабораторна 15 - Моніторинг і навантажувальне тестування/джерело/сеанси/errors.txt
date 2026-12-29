@@ -1,27 +1,13 @@
-PS> $log = docker compose logs api --no-log-prefix --since 15m | ForEach-Object { $_ | ConvertFrom-Json }
-ConvertFrom-Json: Conversion from JSON failed with error: Unexpected character encountered while parsing value: C. Path '', line
- 0, position 0.
-ConvertFrom-Json: Conversion from JSON failed with error: Unexpected character encountered while parsing value: E. Path '', line
- 0, position 0.
+PS> $log = docker compose logs api --no-log-prefix --since 15m | Where-Object { $_ -like '{*' } | ForEach-Object { $_ | ConvertFrom-Json }
 PS> $log | Group-Object LogLevel, Category | Sort-Object Count -Descending | Select-Object -First 4 Count, Name
-ConvertFrom-Json: Conversion from JSON failed with error: Unexpected character encountered while parsing value: C. Path '', line
- 0, position 0.
-ConvertFrom-Json: Conversion from JSON failed with error: Unexpected character encountered while parsing value: E. Path '', line
- 0, position 0.
-
 Count Name
 ----- ----
+ 1392 Warning, Shop.Application.Common.SlowRequestBehavior
+   10 Error, Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddleware
+   10 Error, Microsoft.EntityFrameworkCore.Query
     5 Information, Microsoft.Hosting.Lifetime
-    1 Warning, Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager
-    1 Warning, Microsoft.AspNetCore.DataProtection.Repositories.FileSystemXmlRepository
-PS> $log | Where-Object LogLevel -eq Error | ForEach-Object { ($_.Exception -split "`n")[0] } | Group-Object | Select-Object Count, Name
-ConvertFrom-Json: Conversion from JSON failed with error: Unexpected character encountered while parsing value: C. Path '', line
- 0, position 0.
-ConvertFrom-Json: Conversion from JSON failed with error: Unexpected character encountered while parsing value: E. Path '', line
- 0, position 0.
-
+PS> $log | Where-Object Exception | ForEach-Object { ($_.Exception -split "`n")[0] } | Group-Object | Select-Object Count, Name
 Count Name
 ----- ----
-    5 Information, Microsoft.Hosting.Lifetime
-    1 Warning, Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager
-    1 Warning, Microsoft.AspNetCore.DataProtection.Repositories.FileSystemXmlRepository
+    8 System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.
+   13 System.OutOfMemoryException: Exception of type 'System.OutOfMemoryException' was thrown.

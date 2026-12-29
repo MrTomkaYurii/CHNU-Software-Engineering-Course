@@ -46,7 +46,7 @@ def session(name, text, cwd='/tspp/shop', width=W, keep=False):
         elif ln.startswith('>'):
             rx = None; show = ln.startswith('>>'); c = ln.lstrip('>').strip()
             if show: c, _, rx = c.partition(' ~ ')
-            o, r = screen('; '.join(past + [c]), cwd, width); past += [c] if keep and c.startswith('$') else []; out.append('\x1b[1;34mPS>\x1b[0m ' + c)
+            o, r = screen('; '.join(past + [c]), cwd, width); past += [c] if keep and re.match(r'\$\w+ = ', c) else []; out.append('\x1b[1;34mPS>\x1b[0m ' + c)
             if rx: o = [l for l in o if re.search(rx, re.sub(r'\x1b\[[0-9;]*m', '', l))]
             out += o
         elif not ln: out.append('')

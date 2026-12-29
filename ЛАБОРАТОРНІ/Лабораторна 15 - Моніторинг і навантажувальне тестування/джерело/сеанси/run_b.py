@@ -31,7 +31,7 @@ P['stats'] = lambda: session('stats', '> docker stats --no-stream --format "tabl
 P['errors'] = lambda: session('errors', '''
 > $log = docker compose logs api --no-log-prefix --since 15m | Where-Object { $_ -like '{*' } | ForEach-Object { $_ | ConvertFrom-Json }
 > $log | Group-Object LogLevel, Category | Sort-Object Count -Descending | Select-Object -First 4 Count, Name
-> $log | Where-Object LogLevel -eq Error | ForEach-Object { ($_.Exception -split "`n")[0] } | Group-Object | Select-Object Count, Name
+> $log | Where-Object Exception | ForEach-Object { ($_.Exception -split "`n")[0] } | Group-Object | Select-Object Count, Name
 ''', width=128, keep=True)
 P['promtool'] = lambda: session('promtool', '> docker compose exec prometheus promtool test rules /etc/prometheus/tests.yml')
 STATE = '> (irm http://localhost:9090/api/v1/alerts).data.alerts | ForEach-Object { "$($_.labels.alertname) $($_.state)" }'
@@ -40,8 +40,8 @@ P['down'] = lambda: session('down', f'''
 ! sleep 12
 # через 15 секунд
 {STATE}
-! sleep 24
-# через 45 секунд
+! sleep 42
+# через хвилину
 {STATE}
 > (irm http://localhost:8025/api/v1/messages).messages | Select-Object -First 1 Subject, @{{ n = "Час"; e = {{ ([datetime]$_.Created).ToLocalTime().ToString("HH:mm:ss") }} }}
 ''', width=110)

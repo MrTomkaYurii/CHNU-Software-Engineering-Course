@@ -1,10 +1,10 @@
 // Стрибок: спокій, раптовий розпродаж, знову спокій. Дивимося, чи система одужує сама і як швидко.
 //   docker compose run --rm -e NAME=spike k6 run spike.js
-// Змінні: USERS (50 звичайних покупців), SPIKE (500 під час розпродажу)
+// Змінні: USERS (20 звичайних покупців), SPIKE (500 під час розпродажу)
 import exec from 'k6/execution';
 import { LIMIT, THINK, openCatalog, report, values, ms, percent, row, stats } from './shop.js';
 
-const USERS = Number(__ENV.USERS || 50), SPIKE = Number(__ENV.SPIKE || 500);
+const USERS = Number(__ENV.USERS || 20), SPIKE = Number(__ENV.SPIKE || 500);
 const BEFORE = 30, HIGH = 60, AFTER = 120, WINDOW = 10, TOTAL = BEFORE + HIGH + AFTER;
 const windows = [...Array(TOTAL / WINDOW).keys()].map(i => i * WINDOW);
 

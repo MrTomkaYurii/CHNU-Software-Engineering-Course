@@ -1,0 +1,16 @@
+[1;34mPS>[0m docker compose stop api; Get-Date -Format "HH:mm:ss"
+[0m[+] stop 1/1[0m
+[0m [0m[32m✔[0m Container shop-api-1 [0m[32mStopped[0m                                                                           [0m[34m0.2s[0m
+[0m07:23:53[0m
+[2m# через 15 секунд[0m
+[1;34mPS>[0m (irm http://localhost:9090/api/v1/alerts).data.alerts | ForEach-Object { "$($_.labels.alertname) $($_.state)" }
+[0mCatalogSlow firing[0m
+[0mShopDown pending[0m
+[2m# через 45 секунд[0m
+[1;34mPS>[0m (irm http://localhost:9090/api/v1/alerts).data.alerts | ForEach-Object { "$($_.labels.alertname) $($_.state)" }
+[0mCatalogSlow firing[0m
+[0mShopDown firing[0m
+[1;34mPS>[0m (irm http://localhost:8025/api/v1/messages).messages | Select-Object -First 1 Subject, @{ n = "Час"; e = { ([datetime]$_.Created).ToLocalTime().ToString("HH:mm:ss") } }
+[0m[1m[32mSubject                       Час[0m
+[0m[1m[32m-------                      [0m [0m[1m[32m---[0m
+[0m[FIRING:1] CatalogSlow (page) 07:19:35[0m
