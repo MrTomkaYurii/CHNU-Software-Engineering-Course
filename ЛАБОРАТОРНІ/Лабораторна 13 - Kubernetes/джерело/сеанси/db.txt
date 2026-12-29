@@ -1,0 +1,9 @@
+PS> kubectl apply -f k8s/20-db.yaml
+service/db created
+statefulset.apps/db created
+PS> kubectl -n shop rollout status statefulset/db
+Waiting for 1 pods to be ready...
+partitioned roll out complete: 1 new pods have been updated...
+PS> kubectl -n shop get pods
+NAME   READY   STATUS    RESTARTS   AGE
+db-0   1/1     Running   0          11s

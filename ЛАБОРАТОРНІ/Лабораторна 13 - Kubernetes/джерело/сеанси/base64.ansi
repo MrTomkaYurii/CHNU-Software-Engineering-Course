@@ -1,0 +1,4 @@
+[1;34mPS>[0m kubectl -n shop get secret shop-secret -o jsonpath='{.data.DB_PASSWORD}'
+[0mS3ViM3JuZXRlcy0yMDI2[0m
+[1;34mPS>[0m [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String((kubectl -n shop get secret shop-secret -o jsonpath='{.data.DB_PASSWORD}')))
+[0mKub3rnetes-2026[0m

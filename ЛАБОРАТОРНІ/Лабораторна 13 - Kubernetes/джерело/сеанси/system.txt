@@ -1,0 +1,15 @@
+PS> kubectl get pods -A
+NAMESPACE            NAME                                         READY   STATUS    RESTARTS   AGE
+kube-system          coredns-559f6c778d-bjwx4                     1/1     Running   0          24s
+kube-system          coredns-559f6c778d-sffc9                     1/1     Running   0          24s
+kube-system          etcd-tspp-control-plane                      1/1     Running   0          32s
+kube-system          kindnet-5khtf                                1/1     Running   0          20s
+kube-system          kindnet-8jj77                                1/1     Running   0          20s
+kube-system          kindnet-jrhv4                                1/1     Running   0          24s
+kube-system          kube-apiserver-tspp-control-plane            1/1     Running   0          32s
+kube-system          kube-controller-manager-tspp-control-plane   1/1     Running   0          33s
+kube-system          kube-proxy-7zjhd                             1/1     Running   0          20s
+kube-system          kube-proxy-jmsdd                             1/1     Running   0          20s
+kube-system          kube-proxy-vg7q4                             1/1     Running   0          24s
+kube-system          kube-scheduler-tspp-control-plane            1/1     Running   0          32s
+local-path-storage   local-path-provisioner-75f7fc7dc5-2c77m      1/1     Running   0          24s

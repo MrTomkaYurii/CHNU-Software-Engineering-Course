@@ -1,0 +1,4 @@
+PS> kubectl delete pod web
+pod "web" deleted from default namespace
+PS> kubectl get pods
+No resources found in default namespace.

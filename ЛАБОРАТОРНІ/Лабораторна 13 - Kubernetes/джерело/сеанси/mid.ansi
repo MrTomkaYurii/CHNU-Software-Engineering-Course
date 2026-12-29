@@ -1,0 +1,7 @@
+[1;34mPS>[0m kubectl -n shop get pods -l app=api
+[0mNAME                   READY   STATUS        RESTARTS   AGE[0m
+[0mapi-868bcd7ff8-bzm72   1/1     Running       0          40s[0m
+[0mapi-868bcd7ff8-cff8m   1/1     Running       0          26s[0m
+[0mapi-868bcd7ff8-n29nw   1/1     Terminating   0          38s[0m
+[0mapi-9b868cd6c-bkzmp    1/1     Running       0          5s[0m
+[0mapi-9b868cd6c-msr2n    0/1     Running       0          2s[0m

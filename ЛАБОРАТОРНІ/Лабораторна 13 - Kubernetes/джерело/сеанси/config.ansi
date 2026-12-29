@@ -1,0 +1,2 @@
+[1;34mPS>[0m (Invoke-RestMethod http://localhost:5090/health/ready)
+[0mHealthy[0m

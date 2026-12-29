@@ -1,0 +1,7 @@
+[1;34mPS>[0m kind load docker-image shop-api:1.0 --name tspp
+[0mImage: "shop-api:1.0" with ID "sha256:aa1885b5f27e9aed5d83d32327039b86a730ed69a3c874fd9aa913[0m
+[0mb1ef133c2b" not yet present on node "tspp-control-plane", loading...[0m
+[0mImage: "shop-api:1.0" with ID "sha256:aa1885b5f27e9aed5d83d32327039b86a730ed69a3c874fd9aa913[0m
+[0mb1ef133c2b" not yet present on node "tspp-worker2", loading...[0m
+[0mImage: "shop-api:1.0" with ID "sha256:aa1885b5f27e9aed5d83d32327039b86a730ed69a3c874fd9aa913[0m
+[0mb1ef133c2b" not yet present on node "tspp-worker", loading...[0m

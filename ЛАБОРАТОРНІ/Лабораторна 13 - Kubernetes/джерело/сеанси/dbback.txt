@@ -1,0 +1,12 @@
+PS> kubectl -n shop scale statefulset/db --replicas=1
+statefulset.apps/db scaled
+PS> kubectl -n shop rollout status statefulset/db
+Waiting for 1 pods to be ready...
+partitioned roll out complete: 1 new pods have been updated...
+PS> kubectl -n shop get pods
+NAME                   READY   STATUS    RESTARTS   AGE
+api-788c7c8c88-9wdrl   1/1     Running   0          38s
+api-788c7c8c88-knbv8   1/1     Running   0          38s
+db-0                   1/1     Running   0          6s
+PS> (Invoke-RestMethod 'http://localhost:5090/api/orders/Z-0001?phone=%2B380501234567').state
+Issued

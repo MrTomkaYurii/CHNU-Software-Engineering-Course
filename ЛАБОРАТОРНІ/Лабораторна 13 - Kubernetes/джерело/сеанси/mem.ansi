@@ -1,0 +1,5 @@
+[1;34mPS>[0m docker stats --no-stream --format 'table {{.Name}}\t{{.MemUsage}}\t{{.CPUPerc}}'
+[0mNAME                 MEM USAGE / LIMIT     CPU %[0m
+[0mtspp-control-plane   630.4MiB / 15.71GiB   8.07%[0m
+[0mtspp-worker2         340.2MiB / 15.71GiB   2.02%[0m
+[0mtspp-worker          548.6MiB / 15.71GiB   1.93%[0m

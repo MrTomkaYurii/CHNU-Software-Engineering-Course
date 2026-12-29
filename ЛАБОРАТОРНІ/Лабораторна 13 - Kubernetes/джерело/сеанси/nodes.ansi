@@ -1,0 +1,12 @@
+[1;34mPS>[0m kubectl config current-context
+[0mkind-tspp[0m
+[1;34mPS>[0m kubectl get nodes
+[0mNAME                 STATUS   ROLES           AGE   VERSION[0m
+[0mtspp-control-plane   Ready    control-plane   34s   v1.37.0[0m
+[0mtspp-worker          Ready    <none>          20s   v1.37.0[0m
+[0mtspp-worker2         Ready    <none>          20s   v1.37.0[0m
+[1;34mPS>[0m docker ps --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}'
+[0mNAMES                IMAGE                  STATUS[0m
+[0mtspp-control-plane   kindest/node:v1.37.0   Up 39 seconds[0m
+[0mtspp-worker2         kindest/node:v1.37.0   Up 39 seconds[0m
+[0mtspp-worker          kindest/node:v1.37.0   Up 39 seconds[0m

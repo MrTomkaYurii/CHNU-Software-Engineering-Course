@@ -1,0 +1,9 @@
+PS> kubectl apply -f k8s/00-namespace.yaml
+namespace/shop created
+PS> kubectl -n shop run web --image=nginx:alpine
+Error from server (Forbidden): pods "web" is forbidden: violates PodSecurity "restricted:lat
+est": allowPrivilegeEscalation != false (container "web" must set securityContext.allowPrivi
+legeEscalation=false), unrestricted capabilities (container "web" must set securityContext.c
+apabilities.drop=["ALL"]), runAsNonRoot != true (pod or container "web" must set securityCon
+text.runAsNonRoot=true), seccompProfile (pod or container "web" must set securityContext.sec
+compProfile.type to "RuntimeDefault" or "Localhost")

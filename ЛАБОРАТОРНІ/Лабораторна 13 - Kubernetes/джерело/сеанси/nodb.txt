@@ -1,0 +1,13 @@
+PS> kubectl -n shop scale statefulset/db --replicas=0
+statefulset.apps/db scaled
+PS> kubectl -n shop get pods
+NAME                   READY   STATUS    RESTARTS   AGE
+api-788c7c8c88-9wdrl   0/1     Running   0          31s
+api-788c7c8c88-knbv8   0/1     Running   0          31s
+PS> kubectl -n shop describe endpointslices -l kubernetes.io/service-name=api | Select-String 'Addresses:|Ready:'
+  - Addresses:  10.244.2.6
+      Ready:    false
+  - Addresses:  10.244.1.4
+      Ready:    false
+PS> curl.exe -s -o NUL -w '%{http_code}' http://localhost:5090/
+503

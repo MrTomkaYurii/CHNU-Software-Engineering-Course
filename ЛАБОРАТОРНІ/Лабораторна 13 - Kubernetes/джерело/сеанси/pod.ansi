@@ -1,0 +1,9 @@
+[1;34mPS>[0m kubectl run web --image=nginx:alpine
+[0mpod/web created[0m
+[1;34mPS>[0m kubectl get pods
+[0mNAME   READY   STATUS    RESTARTS   AGE[0m
+[0mweb    1/1     Running   0          3s[0m
+[1;34mPS>[0m kubectl exec web -- hostname
+[0mweb[0m
+[1;34mPS>[0m kubectl logs web --tail 1
+[0m2026/12/29 06:12:53 [notice] 1#1: start worker process 27[0m

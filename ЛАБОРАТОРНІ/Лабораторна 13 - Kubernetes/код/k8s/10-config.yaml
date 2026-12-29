@@ -1,0 +1,9 @@
+# Звичайні налаштування. Паролів тут немає: вони в Secret.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: shop-config
+  namespace: shop
+data:
+  ASPNETCORE_ENVIRONMENT: Production      # у Development працює сторінка навчального банку
+  Database__Provider: Postgres

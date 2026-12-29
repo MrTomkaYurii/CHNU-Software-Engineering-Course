@@ -1,0 +1,63 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: db
+spec:
+  selector:
+    matchLabels: { app: db }
+  template:
+    metadata:
+      labels: { app: db }
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:alpine
+          env:
+            - { name: POSTGRES_USER, value: shop }
+            - { name: POSTGRES_PASSWORD, value: Qwerty123 }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: db
+spec:
+  type: NodePort
+  selector: { app: db }
+  ports:
+    - { port: 5432, nodePort: 30432 }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+spec:
+  replicas: 1
+  strategy: { type: Recreate }
+  selector:
+    matchLabels: { app: api }
+  template:
+    metadata:
+      labels: { app: api }
+    spec:
+      containers:
+        - name: api
+          image: shop-api:latest
+          securityContext:
+            runAsUser: 0
+            privileged: true
+          env:
+            - { name: ASPNETCORE_ENVIRONMENT, value: Development }
+            - { name: Database__Provider, value: Postgres }
+            - { name: Database__ConnectionString, value: Host=db;Database=shop;Username=shop;Password=Qwerty123 }
+          livenessProbe:
+            httpGet: { path: /health/ready, port: 8080 }
+            periodSeconds: 5
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api
+spec:
+  selector: { app: api }
+  ports:
+    - { port: 80, targetPort: 8080 }

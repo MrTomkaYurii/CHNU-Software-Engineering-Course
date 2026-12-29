@@ -1,0 +1,8 @@
+PS> kubectl describe pod web
+Events:
+  Type    Reason     Age   From               Message
+  Normal  Scheduled  4s    default-scheduler  Successfully assigned default/web to tspp-worker2
+  Normal  Pulling    3s    kubelet            spec.containers{web}: Pulling image "nginx:alpine"
+  Normal  Pulled     1s    kubelet            spec.containers{web}: Successfully pulled image "nginx:alpine" in 2.482s
+  Normal  Created    1s    kubelet            spec.containers{web}: Container created
+  Normal  Started    1s    kubelet            spec.containers{web}: Container started

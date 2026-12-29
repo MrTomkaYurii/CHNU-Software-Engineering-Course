@@ -1,0 +1,2 @@
+[1;34mPS>[0m (Invoke-WebRequest http://localhost:8088 -UseBasicParsing).StatusCode
+[0m200[0m

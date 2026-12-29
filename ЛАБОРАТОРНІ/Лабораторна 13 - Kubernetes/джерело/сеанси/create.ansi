@@ -1,0 +1,15 @@
+[1;34mPS>[0m kind create cluster --config cluster/cluster.yaml
+[0mCreating cluster "tspp" ...[0m
+[0m [0m[32m✓[0m Ensuring node image (kindest/node:v1.37.0) 🖼[0m
+[0m [0m[32m✓[0m Preparing nodes 📦 📦 📦[0m
+[0m [0m[32m✓[0m Writing configuration 📜[0m
+[0m [0m[32m✓[0m Starting control-plane 🕹[0m
+[0m [0m[32m✓[0m Installing CNI 🔌[0m
+[0m [0m[32m✓[0m Installing StorageClass 💾[0m
+[0m [0m[32m✓[0m Joining worker nodes 🚜[0m
+[0mSet kubectl context to "kind-tspp"[0m
+[0mYou can now use your cluster with:[0m
+[0m
+[0mkubectl cluster-info --context kind-tspp[0m
+[0m
+[0mHave a question, bug, or feature request? Let us know! https://kind.sigs.k8s.io/#community 🙂[0m

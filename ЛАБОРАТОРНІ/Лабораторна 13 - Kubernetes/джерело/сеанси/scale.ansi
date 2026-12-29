@@ -1,0 +1,3 @@
+[1;34mPS>[0m kubectl apply -f k8s/30-api.yaml
+[0mservice/api unchanged[0m
+[0mdeployment.apps/api configured[0m

@@ -1,0 +1,26 @@
+PS> kubectl -n shop set image deployment/api api=shop-api:9.9
+deployment.apps/api image updated
+PS> kubectl -n shop get pods -l app=api
+NAME                   READY   STATUS         RESTARTS   AGE
+api-6dffd68bf5-rxx97   0/1     ErrImagePull   0          6s
+api-9b868cd6c-bkzmp    1/1     Running        0          36s
+api-9b868cd6c-msr2n    1/1     Running        0          33s
+api-9b868cd6c-mx2nz    1/1     Running        0          29s
+PS> kubectl -n shop rollout status deployment/api --timeout=5s
+Waiting for deployment "api" rollout to finish: 1 out of 3 new replicas have been updated...
+error: timed out waiting for the condition
+PS> (Invoke-RestMethod http://localhost:5090/health/ready)
+Healthy
+PS> kubectl -n shop rollout undo deployment/api
+Warning: resource deployments/api was previously managed with 'kubectl apply'. Rolling back
+will not update the kubectl.kubernetes.io/last-applied-configuration annotation, which may c
+ause unexpected behavior on future 'kubectl apply' operations. Consider using 'kubectl apply
+' with your previous configuration file instead.
+deployment.apps/api rolled back
+PS> kubectl -n shop rollout status deployment/api
+deployment "api" successfully rolled out
+PS> kubectl -n shop get pods -l app=api
+NAME                  READY   STATUS    RESTARTS   AGE
+api-9b868cd6c-bkzmp   1/1     Running   0          42s
+api-9b868cd6c-msr2n   1/1     Running   0          39s
+api-9b868cd6c-mx2nz   1/1     Running   0          35s

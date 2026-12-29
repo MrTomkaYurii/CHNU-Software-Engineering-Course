@@ -1,0 +1,3 @@
+PS> kubectl apply -f k8s/30-api.yaml
+service/api unchanged
+deployment.apps/api configured

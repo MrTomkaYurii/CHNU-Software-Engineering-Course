@@ -1,0 +1,16 @@
+PS> kubectl apply -f cluster/traefik.yaml
+namespace/traefik created
+serviceaccount/traefik created
+clusterrole.rbac.authorization.k8s.io/traefik created
+clusterrolebinding.rbac.authorization.k8s.io/traefik created
+ingressclass.networking.k8s.io/traefik created
+service/traefik created
+deployment.apps/traefik created
+PS> kubectl -n traefik rollout status deployment/traefik
+Waiting for deployment "traefik" rollout to finish: 0 of 1 updated replicas are available...
+deployment "traefik" successfully rolled out
+PS> kubectl apply -f k8s/40-ingress.yaml
+ingress.networking.k8s.io/shop created
+PS> kubectl -n shop get ingress
+NAME   CLASS     HOSTS   ADDRESS   PORTS   AGE
+shop   traefik   *                 80      0s
