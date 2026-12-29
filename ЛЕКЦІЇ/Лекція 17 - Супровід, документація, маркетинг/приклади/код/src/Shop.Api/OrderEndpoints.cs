@@ -20,7 +20,7 @@ public static class OrderEndpoints
     public static IEnumerable<Goods> Catalog(OrderBook book) => book.Goods;
 
     /// <summary>Оформити замовлення</summary>
-    /// <remarks>Товар відкладають на 24 години. Код видачі надходить окремим повідомленням.</remarks>
+    /// <remarks>Товар відкладають на 30 хвилин. Код видачі дають після оплати.</remarks>
     /// <response code="201">Замовлення створено, адреса в заголовку Location.</response>
     /// <response code="400">Немає такого товару або кількість поза межами 1–20.</response>
     public static async Task<Results<Created<OrderView>, BadRequest<string>>> CreateAsync(
