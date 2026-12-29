@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="500" height="300" xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:se="http://svg-edit.googlecode.com">
+ <!-- Created with SVG-edit - http://svg-edit.googlecode.com/ -->
+ <defs>
+  <marker id="se_marker_end_svg_12" markerUnits="strokeWidth" orient="auto" viewBox="0 0 100 100" markerWidth="5" markerHeight="5" refX="50" refY="50">
+   <path id="svg_1" d="m100,50l-100,40l30,-40l-30,-40l100,40z" fill="#000000" stroke="#000000" stroke-width="10"/>
+  </marker>
+  <marker id="se_marker_end_svg_13" markerUnits="strokeWidth" orient="auto" viewBox="0 0 100 100" markerWidth="5" markerHeight="5" refX="50" refY="50">
+   <path id="svg_21" d="m100,50l-100,40l30,-40l-30,-40l100,40z" fill="#000000" stroke="#000000" stroke-width="10"/>
+  </marker>
+  <marker id="se_marker_end_svg_14" markerUnits="strokeWidth" orient="auto" viewBox="0 0 100 100" markerWidth="5" markerHeight="5" refX="50" refY="50">
+   <path id="svg_22" d="m100,50l-100,40l30,-40l-30,-40l100,40z" fill="#000000" stroke="#000000" stroke-width="10"/>
+  </marker>
+  <marker id="se_marker_start_svg_15" markerUnits="strokeWidth" orient="auto" viewBox="0 0 100 100" markerWidth="5" markerHeight="5" refX="50" refY="50">
+   <path id="svg_23" d="m0,50l100,40l-30,-40l30,-40l-100,40z" fill="#000000" stroke="#000000" stroke-width="10"/>
+  </marker>
+  <marker id="se_marker_start_svg_17" markerUnits="strokeWidth" orient="auto" viewBox="0 0 100 100" markerWidth="5" markerHeight="5" refX="50" refY="50">
+   <path id="svg_25" d="m0,50l100,40l-30,-40l30,-40l-100,40z" fill="#000000" stroke="#000000" stroke-width="10"/>
+  </marker>
+  <marker id="se_marker_start_svg_18" markerUnits="strokeWidth" orient="auto" viewBox="0 0 100 100" markerWidth="5" markerHeight="5" refX="50" refY="50">
+   <path id="svg_26" d="m0,50l100,40l-30,-40l30,-40l-100,40z" fill="#000000" stroke="#000000" stroke-width="10"/>
+  </marker>
+  <marker id="se_marker_start_svg_19" markerUnits="strokeWidth" orient="auto" viewBox="0 0 100 100" markerWidth="5" markerHeight="5" refX="50" refY="50">
+   <path id="svg_27" d="m0,50l100,40l-30,-40l30,-40l-100,40z" fill="#000000" stroke="#000000" stroke-width="10"/>
+  </marker>
+  <marker id="se_marker_start_svg_16" markerUnits="strokeWidth" orient="auto" viewBox="0 0 100 100" markerWidth="5" markerHeight="5" refX="50" refY="50">
+   <path id="svg_24" d="m0,50l100,40l-30,-40l30,-40l-100,40z" fill="#000000" stroke="#000000" stroke-width="10"/>
+  </marker>
+  <marker refY="50" refX="50" markerHeight="5" markerWidth="5" viewBox="0 0 100 100" se_type="leftarrow" orient="auto" markerUnits="strokeWidth" id="se_marker_start_svg_90">
+   <path stroke-width="10" stroke="#000000" fill="#000000" d="m0,50l100,40l-30,-40l30,-40z"/>
+  </marker>
+  <marker refY="50" refX="50" markerHeight="5" markerWidth="5" viewBox="0 0 100 100" se_type="leftarrow" orient="auto" markerUnits="strokeWidth" id="se_marker_start_svg_91">
+   <path stroke-width="10" stroke="#000000" fill="#000000" d="m0,50l100,40l-30,-40l30,-40z"/>
+  </marker>
+  <marker refY="50" refX="50" markerHeight="5" markerWidth="5" viewBox="0 0 100 100" se_type="leftarrow" orient="auto" markerUnits="strokeWidth" id="se_marker_start_svg_92">
+   <path stroke-width="10" stroke="#000000" fill="#000000" d="m0,50l100,40l-30,-40l30,-40z"/>
+  </marker>
+  <marker refY="50" refX="50" markerHeight="5" markerWidth="5" viewBox="0 0 100 100" se_type="leftarrow" orient="auto" markerUnits="strokeWidth" id="se_marker_start_svg_93">
+   <path stroke-width="10" stroke="#000000" fill="#000000" d="m0,50l100,40l-30,-40l30,-40z"/>
+  </marker>
+  <marker refY="50" refX="50" markerHeight="5" markerWidth="5" viewBox="0 0 100 100" se_type="leftarrow" orient="auto" markerUnits="strokeWidth" id="se_marker_start_svg_94">
+   <path stroke-width="10" stroke="#000000" fill="#000000" d="m0,50l100,40l-30,-40l30,-40z"/>
+  </marker>
+ </defs>
+ <g>
+  <title>Layer 1</title>
+  <polyline marker-start="url(#se_marker_start_svg_94)" se:connector="svg_84 svg_85" fill="none" stroke-width="2" stroke="#000000" points="423,219.75 437.5,219.75 452,219.75" id="svg_94"/>
+  <polyline marker-start="url(#se_marker_start_svg_93)" se:connector="svg_83 svg_84" fill="none" stroke-width="2" stroke="#000000" points="361.5,219.75 377.75,219.75 394,219.75" id="svg_93"/>
+  <polyline marker-start="url(#se_marker_start_svg_92)" se:connector="svg_82 svg_83" fill="none" stroke-width="2" stroke="#000000" points="300.5,219.75 316.5,219.75 332.5,219.75" id="svg_92"/>
+  <polyline marker-start="url(#se_marker_start_svg_91)" se:connector="svg_44 svg_82" fill="none" stroke-width="2" stroke="#000000" points="229.9,151.75 251.971,179.75 274.041,207.75" id="svg_91"/>
+  <polyline marker-start="url(#se_marker_start_svg_90)" se:connector="svg_6 svg_82" fill="none" stroke-width="2" stroke="#000000" points="224.636,96.75 251.196,152.25 277.757,207.75" id="svg_90"/>
+  <polyline se:connector="svg_10 svg_11" id="svg_19" points="295,134.75 309.5,134.75 324,134.75" stroke="#000000" stroke-width="2" fill="none" marker-start="url(#se_marker_start_svg_19)"/>
+  <polyline se:connector="svg_9 svg_10" id="svg_18" points="233.5,134.75 249.75,134.75 266,134.75" stroke="#000000" stroke-width="2" fill="none" marker-start="url(#se_marker_start_svg_18)"/>
+  <polyline se:connector="svg_8 svg_9" id="svg_17" points="172.5,134.75 188.5,134.75 204.5,134.75" stroke="#000000" stroke-width="2" fill="none" marker-start="url(#se_marker_start_svg_17)"/>
+  <polyline se:connector="svg_4 svg_8" id="svg_16" points="111,94.9533 127.25,109.486 143.5,124.018" stroke="#000000" stroke-width="2" fill="none" marker-start="url(#se_marker_start_svg_16)"/>
+  <polyline se:connector="svg_6 svg_7" id="svg_15" points="233.5,79.75 248,79.75 262.5,79.75" stroke="#000000" stroke-width="2" fill="none" marker-start="url(#se_marker_start_svg_15)"/>
+  <polyline se:connector="svg_6 svg_5" id="svg_14" points="204.5,79.75 188.25,79.75 172,79.75" stroke="#000000" stroke-width="2" fill="none" marker-end="url(#se_marker_end_svg_14)"/>
+  <polyline se:connector="svg_5 svg_4" id="svg_13" points="143,79.75 127,79.75 111,79.75" stroke="#000000" stroke-width="2" fill="none" marker-end="url(#se_marker_end_svg_13)"/>
+  <polyline se:connector="svg_4 svg_2" id="svg_12" points="82,79.75 65.75,79.75 49.5,79.75" stroke="#000000" stroke-width="2" fill="none" marker-end="url(#se_marker_end_svg_12)"/>
+  <ellipse fill="#000000" stroke="#000000" stroke-width="2" fill-opacity="0" cx="32.5" cy="79.75" id="svg_2" rx="11" ry="11"/>
+  <ellipse fill="#000000" stroke="#000000" stroke-width="2" fill-opacity="0" cx="100.5" cy="203.5" id="svg_3" rx="1"/>
+  <ellipse fill="#000000" stroke="#000000" stroke-width="2" fill-opacity="0" cx="94" cy="79.75" rx="11" ry="11" id="svg_4"/>
+  <ellipse fill="#000000" stroke="#000000" stroke-width="2" fill-opacity="0" cx="155" cy="79.75" rx="11" ry="11" id="svg_5"/>
+  <ellipse fill="#000000" stroke="#000000" stroke-width="2" fill-opacity="0" cx="216.5" cy="79.75" rx="11" ry="11" id="svg_6"/>
+  <ellipse fill="#000000" stroke="#000000" stroke-width="2" fill-opacity="0" cx="274.5" cy="79.75" rx="11" ry="11" id="svg_7"/>
+  <ellipse fill="#000000" stroke="#000000" stroke-width="2" fill-opacity="0" cx="155.5" cy="134.75" rx="11" ry="11" id="svg_8"/>
+  <ellipse fill="#000000" stroke="#000000" stroke-width="2" fill-opacity="0" cx="216.5" cy="134.75" rx="11" ry="11" id="svg_9"/>
+  <ellipse fill="#000000" stroke="#000000" stroke-width="2" fill-opacity="0" cx="278" cy="134.75" rx="11" ry="11" id="svg_10"/>
+  <ellipse fill="#000000" stroke="#000000" stroke-width="2" fill-opacity="0" cx="336" cy="134.75" rx="11" ry="11" id="svg_11"/>
+  <text fill="#000000" stroke="#000000" stroke-width="0" stroke-dasharray="null" stroke-linejoin="null" stroke-linecap="null" x="96" y="57" id="svg_20" font-size="24" font-family="sans serif" text-anchor="middle" xml:space="preserve">A</text>
+  <text id="svg_28" fill="#000000" stroke="#000000" stroke-width="0" stroke-dasharray="null" stroke-linejoin="null" stroke-linecap="null" x="155" y="57" font-size="24" font-family="sans serif" text-anchor="middle" xml:space="preserve">B</text>
+  <text style="cursor: move;" id="svg_29" fill="#000000" stroke="#000000" stroke-width="0" stroke-dasharray="null" stroke-linejoin="null" stroke-linecap="null" x="219" y="57" font-size="24" font-family="sans serif" text-anchor="middle" xml:space="preserve">C</text>
+  <text id="svg_30" fill="#000000" stroke="#000000" stroke-width="0" stroke-dasharray="null" stroke-linejoin="null" stroke-linecap="null" x="273" y="57" font-size="24" font-family="sans serif" text-anchor="middle" xml:space="preserve">D</text>
+  <text style="cursor: move;" id="svg_31" fill="#000000" stroke="#000000" stroke-width="0" stroke-dasharray="null" stroke-linejoin="null" stroke-linecap="null" x="155" y="181" font-size="24" font-family="sans serif" text-anchor="middle" xml:space="preserve">W</text>
+  <text style="cursor: move;" id="svg_32" fill="#000000" stroke="#000000" stroke-width="0" stroke-dasharray="null" stroke-linejoin="null" stroke-linecap="null" x="220" y="181" font-size="24" font-family="sans serif" text-anchor="middle" xml:space="preserve">X</text>
+  <text style="cursor: move;" id="svg_33" fill="#000000" stroke="#000000" stroke-width="0" stroke-dasharray="null" stroke-linejoin="null" stroke-linecap="null" x="282" y="181" font-size="24" font-family="sans serif" text-anchor="middle" xml:space="preserve">Y</text>
+  <text id="svg_34" fill="#000000" stroke="#000000" stroke-width="0" stroke-dasharray="null" stroke-linejoin="null" stroke-linecap="null" x="334" y="181" font-size="24" font-family="sans serif" text-anchor="middle" xml:space="preserve">Z</text>
+  <ellipse id="svg_43" fill="#000000" stroke="#000000" stroke-width="2" fill-opacity="0" cx="155.5" cy="134.75" rx="11" ry="11"/>
+  <ellipse id="svg_44" fill="#000000" stroke="#000000" stroke-width="2" fill-opacity="0" cx="216.5" cy="134.75" rx="11" ry="11"/>
+  <ellipse id="svg_45" fill="#000000" stroke="#000000" stroke-width="2" fill-opacity="0" cx="278" cy="134.75" rx="11" ry="11"/>
+  <ellipse id="svg_46" fill="#000000" stroke="#000000" stroke-width="2" fill-opacity="0" cx="336" cy="134.75" rx="11" ry="11"/>
+  <text id="svg_47" fill="#000000" stroke="#000000" stroke-width="0" stroke-dasharray="null" stroke-linejoin="null" stroke-linecap="null" x="155" y="181" font-size="24" font-family="sans serif" text-anchor="middle" xml:space="preserve">W</text>
+  <text id="svg_48" style="cursor: move;" fill="#000000" stroke="#000000" stroke-width="0" stroke-dasharray="null" stroke-linejoin="null" stroke-linecap="null" x="220" y="181" font-size="24" font-family="sans serif" text-anchor="middle" xml:space="preserve">X</text>
+  <text id="svg_49" style="cursor: move;" fill="#000000" stroke="#000000" stroke-width="0" stroke-dasharray="null" stroke-linejoin="null" stroke-linecap="null" x="282" y="181" font-size="24" font-family="sans serif" text-anchor="middle" xml:space="preserve">Y</text>
+  <text id="svg_50" fill="#000000" stroke="#000000" stroke-width="0" stroke-dasharray="null" stroke-linejoin="null" stroke-linecap="null" x="334" y="181" font-size="24" font-family="sans serif" text-anchor="middle" xml:space="preserve">Z</text>
+  <ellipse id="svg_74" fill="#000000" stroke="#000000" stroke-width="2" fill-opacity="0" cx="283.5" cy="219.75" rx="11" ry="11"/>
+  <ellipse id="svg_75" fill="#000000" stroke="#000000" stroke-width="2" fill-opacity="0" cx="344.5" cy="219.75" rx="11" ry="11"/>
+  <ellipse id="svg_76" fill="#000000" stroke="#000000" stroke-width="2" fill-opacity="0" cx="406" cy="219.75" rx="11" ry="11"/>
+  <ellipse id="svg_77" fill="#000000" stroke="#000000" stroke-width="2" fill-opacity="0" cx="464" cy="219.75" rx="11" ry="11"/>
+  <text style="cursor: move;" id="svg_78" fill="#000000" stroke="#000000" stroke-width="0" stroke-dasharray="null" stroke-linejoin="null" stroke-linecap="null" x="283" y="266" font-size="24" font-family="sans serif" text-anchor="middle" xml:space="preserve">I</text>
+  <text style="cursor: move;" id="svg_79" fill="#000000" stroke="#000000" stroke-width="0" stroke-dasharray="null" stroke-linejoin="null" stroke-linecap="null" x="348" y="266" font-size="24" font-family="sans serif" text-anchor="middle" xml:space="preserve">J</text>
+  <text style="cursor: move;" id="svg_80" fill="#000000" stroke="#000000" stroke-width="0" stroke-dasharray="null" stroke-linejoin="null" stroke-linecap="null" x="410" y="266" font-size="24" font-family="sans serif" text-anchor="middle" xml:space="preserve">K</text>
+  <text style="cursor: move;" id="svg_81" fill="#000000" stroke="#000000" stroke-width="0" stroke-dasharray="null" stroke-linejoin="null" stroke-linecap="null" x="462" y="265" font-size="24" font-family="sans serif" text-anchor="middle" xml:space="preserve">L</text>
+  <ellipse id="svg_82" fill="#000000" stroke="#000000" stroke-width="2" fill-opacity="0" cx="283.5" cy="219.75" rx="11" ry="11"/>
+  <ellipse id="svg_83" fill="#000000" stroke="#000000" stroke-width="2" fill-opacity="0" cx="344.5" cy="219.75" rx="11" ry="11"/>
+  <ellipse id="svg_84" fill="#000000" stroke="#000000" stroke-width="2" fill-opacity="0" cx="406" cy="219.75" rx="11" ry="11"/>
+  <ellipse id="svg_85" fill="#000000" stroke="#000000" stroke-width="2" fill-opacity="0" cx="464" cy="219.75" rx="11" ry="11"/>
+ </g>
+</svg>
