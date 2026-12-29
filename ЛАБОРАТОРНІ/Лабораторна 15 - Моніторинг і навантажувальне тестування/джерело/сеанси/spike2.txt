@@ -1,0 +1,48 @@
+PS> docker compose run --rm -e NAME=spike-after k6 run spike.js
+[+] run 4/4
+ ✔ Container shop-api-1               Running                                                                               0.0s
+ ✔ Container shop-db-1                Healthy                                                                               0.0s
+ ✔ Container shop-prometheus-1        Running                                                                               0.0s
+ ✔ Container shop-k6-run-c568e31fa3d6 Created                                                                               0.0s
+
+         /\      Grafana   /‾‾/
+    /\  /  \     |\  __   /  /
+   /  \/    \    | |/ /  /   ‾‾\
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/
+
+
+     execution: local
+        script: spike.js
+        output: opentelemetry (http/protobuf, http://prometheus:9090/api/v1/otlp/v1/metrics)
+
+     scenarios: (100.00%) 1 scenario, 400 max VUs, 4m0s max duration (incl. graceful stop):
+              * sale: Up to 50.00 iterations/s for 3m30s over 5 stages (maxVUs: 50-400, gracefulStop: 30s)
+
+
+ початок   покупців   відкрито    95 % до   помилок
+     0 с         50         49     0.02 с     0.0 %
+    10 с         50         50     0.02 с     0.0 %
+    20 с         50         50     0.03 с     0.0 %
+    30 с        500        478     0.04 с     0.0 %
+    40 с        500        500     0.05 с     0.0 %
+    50 с        500        500     0.05 с     0.0 %
+    60 с        500        500     0.05 с     0.0 %
+    70 с        500        500     0.04 с     0.0 %
+    80 с        500        477     0.04 с     0.0 %
+    90 с         50         50     0.02 с     0.0 %
+   100 с         50         50     0.03 с     0.0 %
+   110 с         50         50     0.02 с     0.0 %
+   120 с         50         50     0.03 с     0.0 %
+   130 с         50         50     0.02 с     0.0 %
+   140 с         50         50     0.02 с     0.0 %
+   150 с         50         50     0.02 с     0.0 %
+   160 с         50         50     0.02 с     0.0 %
+   170 с         50         50     0.02 с     0.0 %
+   180 с         50         50     0.02 с     0.0 %
+   190 с         50         50     0.02 с     0.0 %
+   200 с         50         51     0.02 с     0.0 %
+Після розпродажу вимогу знову виконано за 0 с. Нових покупців не вистачило рук прийняти: 0
+
+running (3m30.0s), 000/050 VUs, 3705 complete and 0 interrupted iterations
+sale ✓ [======================================] 000/050 VUs  3m30s  05.00 iters/s

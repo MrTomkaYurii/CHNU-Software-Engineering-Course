@@ -1,0 +1,8 @@
+[1;34mPS>[0m docker compose ps --format "table {{.Service}}\t{{.Status}}\t{{.Ports}}"
+[0mSERVICE        STATUS                   PORTS[0m
+[0malertmanager   Up 4 seconds             127.0.0.1:9093->9093/tcp[0m
+[0mapi            Up 3 seconds (healthy)   0.0.0.0:5080->8080/tcp[0m
+[0mdb             Up 4 seconds (healthy)   5432/tcp[0m
+[0mgrafana        Up 4 seconds             127.0.0.1:3000->3000/tcp[0m
+[0mmailpit        Up 4 seconds (healthy)   1025/tcp, 1110/tcp, 127.0.0.1:8025->8025/tcp[0m
+[0mprometheus     Up 4 seconds             127.0.0.1:9090->9090/tcp[0m

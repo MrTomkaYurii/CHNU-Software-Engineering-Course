@@ -1,0 +1,6 @@
+[1;34mPS>[0m 1..30 | ForEach-Object { curl.exe -s -o page.json -w "%{time_total}`n" "http://localhost:5080/api/catalog?storeId=1" } | Select-Object -Last 5
+[0m0.001749[0m
+[0m0.001887[0m
+[0m0.001884[0m
+[0m0.001706[0m
+[0m0.001814[0m

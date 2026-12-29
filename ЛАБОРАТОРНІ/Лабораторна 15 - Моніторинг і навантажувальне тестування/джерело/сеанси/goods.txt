@@ -1,0 +1,11 @@
+PS> docker compose exec db psql -U shop -f /data/goods.sql
+BEGIN
+INSERT 0 3994
+INSERT 0 7988
+INSERT 0 104000
+COMMIT
+ANALYZE
+ товарів | записів історії цін
+---------+---------------------
+    4000 |              104000
+(1 row)

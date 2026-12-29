@@ -1,0 +1,49 @@
+[1;34mPS>[0m docker compose run --rm -e NAME=stress-after k6 run stress.js
+[0m[+] run 4/4[0m
+[0m [0m[32m✔[0m Container shop-prometheus-1        [0m[32mRunning[0m                                                                               [0m[34m0.0s[0m
+[0m [0m[32m✔[0m Container shop-api-1               [0m[32mRunning[0m                                                                               [0m[34m0.0s[0m
+[0m [0m[32m✔[0m Container shop-db-1                [0m[32mHealthy[0m                                                                               [0m[34m0.0s[0m
+[0m [0m[32m✔[0m Container shop-k6-run-21ec624746d1 [0m[32mCreated[0m                                                                               [0m[34m0.0s[0m
+[0m
+[0m[33m         /\      Grafana   /‾‾/[0m
+[0m[33m    /\  /  \     |\  __   /  /[0m
+[0m[33m   /  \/    \    | |/ /  /   ‾‾\[0m
+[0m[33m  /          \   |   (  |  (‾)  |[0m
+[0m[33m / __________ \  |_|\_\  \_____/[0m
+[0m
+[0m
+[0m     execution: [0m[36mlocal[0m
+[0m        script: [0m[36mstress.js[0m
+[0m        output: [0m[36mopentelemetry (http/protobuf, http://prometheus:9090/api/v1/otlp/v1/metrics)[0m
+[0m
+[0m     scenarios: [0m[36m(100.00%) 8 scenarios, 300 max VUs, 4m0s max duration (incl. graceful stop):[0m
+[0m              * s10: 1.00 iterations/s for 30s (maxVUs: 20-300)[0m
+[0m              * s20: 2.00 iterations/s for 30s (maxVUs: 20-300, startTime: 30s)[0m
+[0m              * s40: 4.00 iterations/s for 30s (maxVUs: 20-300, startTime: 1m0s)[0m
+[0m              * s80: 8.00 iterations/s for 30s (maxVUs: 20-300, startTime: 1m30s)[0m
+[0m              * s160: 16.00 iterations/s for 30s (maxVUs: 20-300, startTime: 2m0s)[0m
+[0m              * s320: 32.00 iterations/s for 30s (maxVUs: 20-300, startTime: 2m30s)[0m
+[0m              * s640: 64.00 iterations/s for 30s (maxVUs: 20-300, startTime: 3m0s)[0m
+[0m              * s1280: 128.00 iterations/s for 30s (maxVUs: 20-300, startTime: 3m30s)[0m
+[0m
+[0m
+[0m покупців   сторінок/с   відкрито   половина до    95 % до   помилок   НФВ-1[0m
+[0m       10            1         30        0.01 с     0.02 с     0.0 %     так[0m
+[0m       20            2         60        0.01 с     0.02 с     0.0 %     так[0m
+[0m       40            4        120        0.01 с     0.02 с     0.0 %     так[0m
+[0m       80            8        240        0.01 с     0.02 с     0.0 %     так[0m
+[0m      160           16        480        0.01 с     0.02 с     0.0 %     так[0m
+[0m      320           32        960        0.01 с     0.04 с     0.0 %     так[0m
+[0m      640           64       1920        0.01 с     0.05 с     0.0 %     так[0m
+[0m     1280          128       3837        0.03 с     0.08 с     0.0 %     так[0m
+[0mОстання сходинка, де вимогу виконано: 1280[0m
+[0m
+[0mrunning (4m00.0s), 000/020 VUs, 7647 complete and 9 interrupted iterations[0m
+[0ms10   [0m[32m✓[0m [======================================] 001/020 VUs  30s  1.00 iters/s[0m
+[0ms20   [0m[32m✓[0m [======================================] 001/020 VUs  30s  2.00 iters/s[0m
+[0ms40   [0m[32m✓[0m [======================================] 001/020 VUs  30s  4.00 iters/s[0m
+[0ms80   [0m[32m✓[0m [======================================] 001/020 VUs  30s  8.00 iters/s[0m
+[0ms160  [0m[32m✓[0m [======================================] 000/020 VUs  30s  16.00 iters/s[0m
+[0ms320  [0m[32m✓[0m [======================================] 001/020 VUs  30s  32.00 iters/s[0m
+[0ms640  [0m[32m✓[0m [======================================] 000/020 VUs  30s  64.00 iters/s[0m
+[0ms1280 [0m[32m✓[0m [======================================] 004/020 VUs  30s  128.00 iters/s[0m

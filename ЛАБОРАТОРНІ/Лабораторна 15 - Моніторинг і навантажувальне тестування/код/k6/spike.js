@@ -39,13 +39,13 @@ export function handleSummary(data) {
     pages: values(data, `page_open{at:${w}}`).count || 0, p95: values(data, `page_open{at:${w}}`)['p(95)'],
     failed: values(data, `page_failed{at:${w}}`).rate || 0,
   }));
-  const bad = s => s.pages > 0 && (s.p95 > LIMIT || s.failed >= 0.01);
+  const bad = s => s.pages === 0 || s.p95 > LIMIT || s.failed >= 0.01;       // нуль сторінок це теж погано
   const lastBad = list.filter(s => s.at >= BEFORE && bad(s)).pop();
   const recovery = lastBad ? Math.max(0, lastBad.at + WINDOW - BEFORE - HIGH) : 0;
   const never = lastBad && lastBad.at === TOTAL - WINDOW;
   let text = row([['початок', 8], ['покупців', 9], ['відкрито', 9], ['95 % до', 9], ['помилок', 8], ['', 0]]);
   for (const s of list) text += row([[`${s.at} с`, 8], [s.users, 9], [s.pages, 9], [ms(s.p95), 9], [percent(s.failed), 8], [bad(s) ? ' довше за 2 с або помилки' : '', 0]]);
   text += never ? 'До кінця прогону система не одужала.'
-    : `Після розпродажу вимогу знову виконано за ${recovery} с. Нових покупців не вистачило рук прийняти: ${values(data, 'dropped_iterations').count || 0}`;
+    : `Після розпродажу вимогу знову виконано за ${recovery} с. Покупців, на яких k6 не вистачило віртуальних: ${values(data, 'dropped_iterations').count || 0}`;
   return report(data, text, { kind: 'spike', users: USERS, spike: SPIKE, recovery: never ? null : recovery, windows: list });
 }

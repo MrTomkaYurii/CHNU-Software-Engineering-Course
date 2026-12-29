@@ -107,7 +107,7 @@ def make(src, out, cls=Lab, topdf=True):
 
 if __name__ == '__main__':
     if '--figs' in sys.argv:
-        for f in ('figs', 'screens'): subprocess.run([sys.executable, f'{D}/figs/{f}.py'], check=True, stderr=subprocess.DEVNULL)
+        subprocess.run([sys.executable, f'{D}/figs/figs.py'], check=True, stderr=subprocess.DEVNULL)
     src = expand('\n'.join(open(f, encoding='utf-8').read() for f in sorted(glob.glob(glob.escape(D) + '/text/0*.md'))))
     x, n = make(src, os.path.join(LAB, NAME))
     for w in x.warn: print('!', w)

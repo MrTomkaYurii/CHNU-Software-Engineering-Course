@@ -1,0 +1,1 @@
+PS> docker compose logs api | Select-String "501234567", "smoke@example.com"

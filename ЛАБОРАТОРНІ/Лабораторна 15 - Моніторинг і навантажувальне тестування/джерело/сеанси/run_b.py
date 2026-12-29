@@ -5,7 +5,7 @@ import os, shutil, subprocess, sys
 from runner import session, drop
 K = os.path.join(os.path.dirname(os.path.realpath(__file__)), '..', '..', 'код'); S = '/tspp/shop'
 WARM = '! for i in $(seq 1 12); do curl -s -o /dev/null "http://localhost:5080/api/catalog?storeId=1"; done; sleep 6'
-ONE = '> 1..5 | ForEach-Object { curl.exe -s -o page.json -w "%{time_total}`n" "http://localhost:5080/api/catalog?storeId=1" }'
+ONE = '> 1..30 | ForEach-Object { curl.exe -s -o page.json -w "%{time_total}`n" "http://localhost:5080/api/catalog?storeId=1" } | Select-Object -Last 5'
 P = {}
 P['up'] = lambda: session('up', '''
 > docker compose up -d --build --wait
@@ -34,5 +34,16 @@ P['errors'] = lambda: session('errors', '''
 > $log | Where-Object LogLevel -eq Error | ForEach-Object { ($_.Exception -split "`n")[0] } | Group-Object | Select-Object Count, Name
 ''', width=128, keep=True)
 P['promtool'] = lambda: session('promtool', '> docker compose exec prometheus promtool test rules /etc/prometheus/tests.yml')
+STATE = '> (irm http://localhost:9090/api/v1/alerts).data.alerts | ForEach-Object { "$($_.labels.alertname) $($_.state)" }'
+P['down'] = lambda: session('down', f'''
+> docker compose stop api; Get-Date -Format "HH:mm:ss"
+! sleep 12
+# через 15 секунд
+{STATE}
+! sleep 24
+# через 45 секунд
+{STATE}
+> (irm http://localhost:8025/api/v1/messages).messages | Select-Object -First 1 Subject, @{{ n = "Час"; e = {{ ([datetime]$_.Created).ToLocalTime().ToString("HH:mm:ss") }} }}
+''', width=110)
 if __name__ == '__main__':
     for x in sys.argv[1:] or P: P[x]()

@@ -1,0 +1,6 @@
+PS> 1..30 | ForEach-Object { curl.exe -s -o page.json -w "%{time_total}`n" "http://localhost:5080/api/catalog?storeId=1" } | Select-Object -Last 5
+0.001749
+0.001887
+0.001884
+0.001706
+0.001814

@@ -1,0 +1,49 @@
+PS> docker compose run --rm -e NAME=stress-after k6 run stress.js
+[+] run 4/4
+ ✔ Container shop-prometheus-1        Running                                                                               0.0s
+ ✔ Container shop-api-1               Running                                                                               0.0s
+ ✔ Container shop-db-1                Healthy                                                                               0.0s
+ ✔ Container shop-k6-run-21ec624746d1 Created                                                                               0.0s
+
+         /\      Grafana   /‾‾/
+    /\  /  \     |\  __   /  /
+   /  \/    \    | |/ /  /   ‾‾\
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/
+
+
+     execution: local
+        script: stress.js
+        output: opentelemetry (http/protobuf, http://prometheus:9090/api/v1/otlp/v1/metrics)
+
+     scenarios: (100.00%) 8 scenarios, 300 max VUs, 4m0s max duration (incl. graceful stop):
+              * s10: 1.00 iterations/s for 30s (maxVUs: 20-300)
+              * s20: 2.00 iterations/s for 30s (maxVUs: 20-300, startTime: 30s)
+              * s40: 4.00 iterations/s for 30s (maxVUs: 20-300, startTime: 1m0s)
+              * s80: 8.00 iterations/s for 30s (maxVUs: 20-300, startTime: 1m30s)
+              * s160: 16.00 iterations/s for 30s (maxVUs: 20-300, startTime: 2m0s)
+              * s320: 32.00 iterations/s for 30s (maxVUs: 20-300, startTime: 2m30s)
+              * s640: 64.00 iterations/s for 30s (maxVUs: 20-300, startTime: 3m0s)
+              * s1280: 128.00 iterations/s for 30s (maxVUs: 20-300, startTime: 3m30s)
+
+
+ покупців   сторінок/с   відкрито   половина до    95 % до   помилок   НФВ-1
+       10            1         30        0.01 с     0.02 с     0.0 %     так
+       20            2         60        0.01 с     0.02 с     0.0 %     так
+       40            4        120        0.01 с     0.02 с     0.0 %     так
+       80            8        240        0.01 с     0.02 с     0.0 %     так
+      160           16        480        0.01 с     0.02 с     0.0 %     так
+      320           32        960        0.01 с     0.04 с     0.0 %     так
+      640           64       1920        0.01 с     0.05 с     0.0 %     так
+     1280          128       3837        0.03 с     0.08 с     0.0 %     так
+Остання сходинка, де вимогу виконано: 1280
+
+running (4m00.0s), 000/020 VUs, 7647 complete and 9 interrupted iterations
+s10   ✓ [======================================] 001/020 VUs  30s  1.00 iters/s
+s20   ✓ [======================================] 001/020 VUs  30s  2.00 iters/s
+s40   ✓ [======================================] 001/020 VUs  30s  4.00 iters/s
+s80   ✓ [======================================] 001/020 VUs  30s  8.00 iters/s
+s160  ✓ [======================================] 000/020 VUs  30s  16.00 iters/s
+s320  ✓ [======================================] 001/020 VUs  30s  32.00 iters/s
+s640  ✓ [======================================] 000/020 VUs  30s  64.00 iters/s
+s1280 ✓ [======================================] 004/020 VUs  30s  128.00 iters/s

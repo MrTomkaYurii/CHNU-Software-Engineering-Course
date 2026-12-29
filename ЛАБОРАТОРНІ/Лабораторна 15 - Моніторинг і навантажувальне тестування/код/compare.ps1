@@ -1,6 +1,6 @@
 ﻿# Порівнює прогони k6: читає файли з теки results і друкує їх поруч.
 #   ./compare.ps1                       усі прогони звичайного навантаження
-#   ./compare.ps1 before-*, after-*     лише названі; можна з зірочкою
+#   ./compare.ps1 before* after*        лише названі; можна з зірочкою
 # Якщо Windows не дозволяє запускати сценарії:
 #   powershell -ExecutionPolicy Bypass -File compare.ps1
 param([Parameter(ValueFromRemainingArguments)][string[]]$Names = @("*"))
