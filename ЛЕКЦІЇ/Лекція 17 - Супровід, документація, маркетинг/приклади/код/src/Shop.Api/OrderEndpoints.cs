@@ -37,7 +37,7 @@ public static class OrderEndpoints
     public static Results<Ok<OrderView>, NotFound> Find(int number, OrderBook book) =>
         book.Find(number) is { } order ? TypedResults.Ok(order) : TypedResults.NotFound();
 
-    /// <summary>Знайти замовлення (стара відповідь, без суми)</summary>
+    /// <summary>Знайти замовлення (стара відповідь)</summary>
     public static Results<Ok<string>, NotFound> FindOld(int number, OrderBook book) =>
         book.Find(number) is { } order ? TypedResults.Ok(order.Status) : TypedResults.NotFound();
 
