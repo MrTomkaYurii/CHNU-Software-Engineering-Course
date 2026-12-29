@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="src/Steps/Steps.csproj" />
+  <Project Path="src/Patterns/Patterns.csproj" />
+  <Project Path="src/Metrics/Metrics.csproj" />
+  <Project Path="tests/Steps.Tests/Steps.Tests.csproj" />
+  <Project Path="tests/Patterns.Tests/Patterns.Tests.csproj" />
+</Solution>

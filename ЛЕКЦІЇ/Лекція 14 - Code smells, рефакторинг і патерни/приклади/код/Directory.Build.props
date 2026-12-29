@@ -1,0 +1,11 @@
+<Project>
+  <!-- проміжні файли збірки йдуть у тимчасову теку, щоб тека лекції лишалася чистою -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RollForward>LatestMajor</RollForward>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <BaseIntermediateOutputPath>$([System.IO.Path]::GetTempPath())tspp-lecture14/$(MSBuildProjectName)/obj/</BaseIntermediateOutputPath>
+    <BaseOutputPath>$([System.IO.Path]::GetTempPath())tspp-lecture14/$(MSBuildProjectName)/bin/</BaseOutputPath>
+  </PropertyGroup>
+</Project>
