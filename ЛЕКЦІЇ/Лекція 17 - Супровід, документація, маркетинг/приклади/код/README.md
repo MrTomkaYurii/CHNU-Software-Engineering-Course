@@ -9,4 +9,5 @@
 | `monitoring` | Prometheus, Jaeger, Grafana, покупці k6; правила сповіщень |
 | `docs` | Документація кейсу: навчання, інструкції, довідник, пояснення, чергування, рішення, супровід |
 | `tools` | Програми з одного файлу: `dotnet run tools/economics.cs` |
+| `data` | Залишки з двох систем для `tools/reconcile.cs` |
 | `.github/workflows/docs.yml` | Перевірка документації у конвеєрі; з цієї теки GitHub її не запускає |
