@@ -37,6 +37,8 @@ static class Reliability
         return (lo + hi) / 2;
     }
 
+    static TimeSpan Seconds(double hours) => TimeSpan.FromSeconds(Math.Round(hours * 3600));   // до цілої секунди
+
     public static void Metrics()
     {
         double a = Availability(400, 2);
@@ -44,7 +46,7 @@ static class Reliability
         Console.WriteLine($"R(24 год) = {R(24, 1 / 400.0):F4};  R(400 год) = {R(400, 1 / 400.0):F4}  (доживе до свого MTTF лише кожен третій)");
         Console.WriteLine("\nДоступність   простій за рік      за місяць (30 діб)");
         foreach (var x in new[] { .99, .995, .999, .9999, .99999 })
-            Console.WriteLine($"{x * 100,8:0.###} %   {TimeSpan.FromHours((1 - x) * 8760),-16:d\\ \\д\\ hh\\:mm\\:ss}   {TimeSpan.FromHours((1 - x) * 720):hh\\:mm\\:ss}");
+            Console.WriteLine($"{x * 100,8:0.###} %   {Seconds((1 - x) * 8760),-16:d\\ \\д\\ hh\\:mm\\:ss}   {Seconds((1 - x) * 720):hh\\:mm\\:ss}");
         double web = .999, db = .998, bankA = .995;
         Console.WriteLine($"\nСайт, база, банк послідовно:   {Series(web, db, bankA):P2}");
         Console.WriteLine($"Два сервери сайту паралельно:  {Series(Parallel(web, web), db, bankA):P2}   виграш мізерний");

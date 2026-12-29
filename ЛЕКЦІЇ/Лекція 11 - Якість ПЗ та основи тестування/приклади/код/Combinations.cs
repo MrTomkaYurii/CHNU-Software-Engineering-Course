@@ -11,7 +11,7 @@ static class Combinations
     {
         Console.WriteLine("сплачено  видано  понад 14 днів   дія");
         foreach (var p in new[] { true, false }) foreach (var i in new[] { true, false }) foreach (var l in new[] { true, false })
-            Console.WriteLine($"{(p ? "так" : "ні"),-9} {(i ? "так" : "ні"),-7} {(l ? "так" : "ні"),-15} {Decide(p, i, l)}");
+            Console.WriteLine($"{(p ? "так" : "ні"),-9} {(i ? "так" : "ні"),-7} {(!i ? "н/з" : l ? "так" : "ні"),-15} {Decide(p, i, l)}");
     }
 
     // --- попарне покриття: жадібний відбір ---
