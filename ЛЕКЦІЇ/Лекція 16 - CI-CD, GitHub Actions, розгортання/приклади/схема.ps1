@@ -1,6 +1,6 @@
 ﻿. "$PSScriptRoot\спільне.ps1"; Need-Docker
 docker rm -f tspp16-schema *> $null
-docker run -d --name tspp16-schema -e POSTGRES_PASSWORD=dev-only-1 postgres:17-alpine | Out-Null
+docker run -d --name tspp16-schema -e POSTGRES_PASSWORD=dev-only-1 postgres:18-alpine | Out-Null
 do { Start-Sleep 1; docker exec tspp16-schema psql -h localhost -U postgres -c 'select 1' *> $null } while ($LASTEXITCODE -ne 0)
 function Run-File($file) { Get-Content "db\$file" -Raw -Encoding utf8 | docker exec -i tspp16-schema psql -U postgres -q -v ON_ERROR_STOP=1 }
 function Try-Version($name, $column) {

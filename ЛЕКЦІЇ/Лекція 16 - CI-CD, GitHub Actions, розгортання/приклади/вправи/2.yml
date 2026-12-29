@@ -1,0 +1,11 @@
+name: Вправа 2
+on:
+  push:
+    branches: [main]
+jobs:
+  publish:
+    if: github.ref == 'main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: ./publish.sh

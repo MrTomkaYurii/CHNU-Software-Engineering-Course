@@ -8,6 +8,7 @@ spec:
     repoURL: https://github.com/MrTomkaYurii/CHNU-Software-Engineering-Course.git
     targetRevision: demo/16-pipeline
     path: chart
+    helm: { parameters: [{ name: registry, value: kramnytsia/ }] }     # навчальні образи з локального кластера
   destination: { server: https://kubernetes.default.svc, namespace: shop-gitops }
   syncPolicy:
     automated: { prune: true, selfHeal: true }     # прибирати зайве, виправляти ручні зміни

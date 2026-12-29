@@ -8,7 +8,7 @@ if ($LASTEXITCODE -ne 0) {
     kubectl -n argocd rollout status statefulset/argocd-application-controller --timeout=240s | Select-Object -Last 1
 }
 function Status { kubectl -n argocd get application shop --no-headers -o custom-columns='SYNC:.status.sync.status,HEALTH:.status.health.status,REV:.status.sync.revision' }
-Title 'Кажемо йому, де лежить опис'; kubectl apply -f gitops\application.yaml
+Title 'Кажемо йому, де лежить опис'; kubectl apply -f gitops\settings.yaml -f gitops\application.yaml
 for ($i = 0; $i -lt 60 -and "$(Status)" -notmatch 'Synced\s+Healthy'; $i++) { Start-Sleep 4 }
 Status; kubectl -n shop-gitops get deploy
 Title 'Змінюємо кластер руками: пʼять копій замість однієї, і видаляємо Service'

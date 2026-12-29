@@ -18,6 +18,6 @@ RUN dotnet publish src/$PROJECT -c Release -o /out --no-restore -p:UseAppHost=fa
 FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled
 WORKDIR /app
 COPY --from=build /out .
-USER app
+USER $APP_UID
 EXPOSE 8080
 ENTRYPOINT ["dotnet", "app.dll"]

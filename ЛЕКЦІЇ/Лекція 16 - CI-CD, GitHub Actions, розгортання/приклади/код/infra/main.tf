@@ -16,7 +16,7 @@ resource "docker_network" "shop" { name = "tspp16-shop" }
 resource "docker_volume" "data" { name = "tspp16-data" }
 
 resource "docker_image" "postgres" {
-  name         = "postgres:17-alpine"
+  name         = "postgres:18-alpine"
   keep_locally = true
 }
 
@@ -30,7 +30,7 @@ resource "docker_container" "db" {
   networks_advanced { name = docker_network.shop.name }
   volumes {
     volume_name    = docker_volume.data.name
-    container_path = "/var/lib/postgresql/data"
+    container_path = "/var/lib/postgresql"
   }
 }
 

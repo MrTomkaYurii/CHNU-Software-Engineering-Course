@@ -1,0 +1,9 @@
+name: Вправа 3
+on: push
+jobs:
+  version:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Обчислити версію
+        run: echo "number=1.$GITHUB_RUN_NUMBER.0" >> "$GITHUB_OUTPUT"
+      - run: echo "Версія ${{ steps.version.outputs.number }}"

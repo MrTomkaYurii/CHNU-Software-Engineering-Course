@@ -22,3 +22,5 @@ function Ask($count, $url, $hostName = 'live', $pause = 0) {
     $loop = "for i in `$(seq $count); do curl -s -o /dev/null -m 2 -H 'Host: $hostName' -w '%header{x-version} %{http_code}\n' $url; sleep $pause; done | sort | uniq -c"
     kubectl exec asker '--' sh -c $loop
 }
+# Лишити з виводу програми тільки рядки, що відповідають виразу.
+filter Lines($pattern) { $line = "$_".Trim(); if ($line -cmatch $pattern) { "  $line" } }

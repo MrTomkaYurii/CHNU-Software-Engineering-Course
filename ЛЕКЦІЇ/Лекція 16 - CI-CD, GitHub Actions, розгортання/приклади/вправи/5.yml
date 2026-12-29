@@ -1,0 +1,13 @@
+name: Вправа 5
+on: pull_request_target
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          allow-unsafe-pr-checkout: true
+      - run: echo "Перевіряємо ${{ github.event.pull_request.title }}"
+      - run: dotnet test
+        env: { DEPLOY_KEY: "${{ secrets.DEPLOY_KEY }}" }

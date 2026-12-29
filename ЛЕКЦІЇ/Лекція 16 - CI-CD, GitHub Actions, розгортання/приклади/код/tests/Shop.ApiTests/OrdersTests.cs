@@ -10,7 +10,7 @@ namespace Shop.ApiTests;
 /// Справжні PostgreSQL і RabbitMQ в контейнерах, одні на весь клас.
 public class ShopFixture : IAsyncLifetime
 {
-    private readonly PostgreSqlContainer database = new PostgreSqlBuilder("postgres:17-alpine").Build();
+    private readonly PostgreSqlContainer database = new PostgreSqlBuilder("postgres:18-alpine").Build();
     private readonly RabbitMqContainer broker = new RabbitMqBuilder("rabbitmq:4-alpine").Build();
     private WebApplicationFactory<Program>? factory;
     public HttpClient Client { get; private set; } = null!;

@@ -9,10 +9,10 @@ function Step($name, [scriptblock]$action) {
 Step 'Пакети' { dotnet restore Shop.slnx --locked-mode -v q }
 Step 'Оформлення' { dotnet format Shop.slnx --verify-no-changes --no-restore }
 Step 'Збірка' { dotnet build Shop.slnx -c Release --no-restore -v q --nologo }
-Step 'Тести' { dotnet test Shop.slnx -c Release --no-build --nologo -v q --collect 'XPlat Code Coverage' --results-directory $reports | Select-String 'Passed!|Failed' }
+Step 'Тести' { dotnet test Shop.slnx -c Release --no-build --nologo -v q --collect 'XPlat Code Coverage' --results-directory $reports | Lines 'Passed!|Failed' }
 Step 'Покриття' {
     dotnet tool restore | Out-Null
-    dotnet reportgenerator "-reports:$reports/**/coverage.cobertura.xml" "-targetdir:$reports/coverage" '-reporttypes:TextSummary' '-assemblyfilters:+Shop.*;-*Tests' minimumCoverageThresholds:lineCoverage=80 | Select-String 'below'
-    Get-Content "$reports/coverage/Summary.txt" | Select-String 'Line coverage|Branch coverage'
+    dotnet reportgenerator "-reports:$reports/**/coverage.cobertura.xml" "-targetdir:$reports/coverage" '-reporttypes:TextSummary' '-assemblyfilters:+Shop.*;-*Tests' minimumCoverageThresholds:lineCoverage=80 | Lines 'below'
+    Get-Content "$reports/coverage/Summary.txt" | Lines '(Line|Branch) coverage'
 }
 Step 'Файли конвеєра' { docker run --rm -v "${PWD}:/repo" -w /repo rhysd/actionlint:1.7.12 -color=false .github/workflows/ci.yml; if ($LASTEXITCODE -eq 0) { 'помилок немає' } }

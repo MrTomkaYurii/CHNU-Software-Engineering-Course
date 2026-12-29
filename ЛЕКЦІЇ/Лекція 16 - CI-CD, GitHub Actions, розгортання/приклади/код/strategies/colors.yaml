@@ -10,7 +10,7 @@ spec:
     spec:
       containers:
         - name: api
-          image: shop-api:1.0
+          image: kramnytsia/shop-api:1.0
           env:
             - { name: Shop__Version, value: "1.0" }
             - { name: Shop__FailRate, value: "0" }
@@ -34,7 +34,7 @@ spec:
     spec:
       containers:
         - name: api
-          image: shop-api:1.1
+          image: kramnytsia/shop-api:1.1
           env:
             - { name: Shop__Version, value: "1.1" }
             - { name: Shop__FailRate, value: "0" }

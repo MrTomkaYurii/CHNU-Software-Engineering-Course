@@ -1,0 +1,13 @@
+name: Вправа 1
+on: push
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: dotnet build Shop.slnx -c Release
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: dotnet test Shop.slnx -c Release --no-build

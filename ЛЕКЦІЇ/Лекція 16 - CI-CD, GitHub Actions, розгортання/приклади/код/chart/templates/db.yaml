@@ -18,15 +18,14 @@ spec:
     spec:
       containers:
         - name: postgres
-          image: postgres:17-alpine
+          image: postgres:18-alpine
           ports: [{ containerPort: 5432 }]
           env:
             - { name: POSTGRES_DB, value: shop }
             - { name: POSTGRES_USER, value: shop }
             - name: POSTGRES_PASSWORD
               valueFrom: { secretKeyRef: { name: shop-secret, key: db-password } }
-            - { name: PGDATA, value: /var/lib/postgresql/data/pg }
-          volumeMounts: [{ name: data, mountPath: /var/lib/postgresql/data }]
+          volumeMounts: [{ name: data, mountPath: /var/lib/postgresql }]
           readinessProbe:
             exec: { command: [pg_isready, -U, shop, -d, shop] }
             periodSeconds: 5
