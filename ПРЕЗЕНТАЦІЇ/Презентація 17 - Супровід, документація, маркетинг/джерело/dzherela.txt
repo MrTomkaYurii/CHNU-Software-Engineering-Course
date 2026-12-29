@@ -1,0 +1,48 @@
+[1] ISO/IEC/IEEE 14764:2022. Software engineering. Software life cycle processes. Maintenance. URL: https://www.iso.org/standard/80710.html. В Україні: ДСТУ ISO/IEC/IEEE 14764:2025.
+[2] Lehman M. M., Ramil J. F., Wernick P. D., Perry D. E., Turski W. M. Metrics and Laws of Software Evolution: The Nineties View. Proc. 4th Int. Software Metrics Symposium, 1997.
+[3] Schach S. R., Jin B., Yu L., Heller G. Z., Offutt J. Determining the Distribution of Maintenance Categories: Survey versus Measurement. Empirical Software Engineering. 2003. Vol. 8. P. 351–365.
+[4] U.S. GAO. Agencies Need to Plan for Modernizing Legacy Systems. GAO-25-107795, 17.07.2025. URL: https://www.gao.gov/products/gao-25-107795.
+[5] Fowler M. Strangler Fig. Редакція від 22.08.2024. URL: https://martinfowler.com/bliki/StranglerFigApplication.html.
+[6] Microsoft. .NET Support Policy. URL: https://dotnet.microsoft.com/platform/support/policy/dotnet-core.
+[7] RFC 9745. The Deprecation HTTP Response Header Field, 2025; RFC 8594. The Sunset HTTP Header Field, 2019. URL: https://www.rfc-editor.org/rfc/rfc9745.
+[8] Beyer B., Jones C., Petoff J., Murphy N. R. Site Reliability Engineering. O'Reilly, 2016. URL: https://sre.google/sre-book/table-of-contents/.
+[9] OpenTelemetry Documentation. URL: https://opentelemetry.io/docs/.
+[10] GitLab. Postmortem of database outage of January 31. 2017. URL: https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/.
+[11] U.S. House of Representatives, Committee on Oversight and Government Reform. The Equifax Data Breach. Majority Staff Report, 2018.
+[12] Financial Conduct Authority. TSB fined £48.65m for operational resilience failings. 20.12.2022. URL: https://www.fca.org.uk/news/press-releases/tsb-fined-48m-operational-resilience-failings.
+[13] Procida D. Diátaxis. URL: https://diataxis.fr/.
+[14] ISO/IEC/IEEE 26514:2022. Design and development of information for users; ISO/IEC/IEEE 15289:2019. Content of life-cycle information items.
+[15] Про авторське право і суміжні права: Закон України від 01.12.2022 № 2811-IX. URL: https://zakon.rada.gov.ua/laws/show/2811-20.
+[16] Про захист персональних даних: Закон України від 01.06.2010 № 2297-VI. URL: https://zakon.rada.gov.ua/laws/show/2297-17.
+[17] Free Software Foundation. License List. URL: https://www.gnu.org/licenses/license-list.html.
+[18] ISO/IEC/IEEE 41062:2024. Software acquisition; ISO/IEC 25051:2014. Requirements for quality of Ready to Use Software Product (RUSP) and instructions for testing.
+[19] Federal Trade Commission. FTC v. Amazon.com, Inc. (ROSCA). Справа 2123050, скарга 21.06.2023, угода 25.09.2025. URL: https://www.ftc.gov/.
+[20] Houston D. Dropbox: Startup Lessons Learned, 2010. Слайди на slideshare.net.
+[21] METR. We are Changing our Developer Productivity Experiment Design. 24.02.2026. URL: https://metr.org/blog/2026-02-24-uplift-update/.
+[22] Feathers M. Working Effectively with Legacy Code. Prentice Hall, 2004.
+[23] PeopleCert. ITIL (Version 5). 2026.
+[24] Лекція 17 курсу «Технологія створення програмних продуктів» (ЧНУ), приклади до неї та повторні запуски дослідів 29.12.2026.
+[25] ISO/IEC 25010:2023. Systems and software Quality Requirements and Evaluation (SQuaRE). Product quality model.
+[26] Swanson E. B. The Dimensions of Maintenance. ICSE, 1976; Lientz B. P., Swanson E. B., Tompkins G. E. Characteristics of Application Software Maintenance. CACM. 1978. Vol. 21, no. 6. P. 466–471.
+[27] Microsoft Learn. Code metrics: maintainability index. URL: https://learn.microsoft.com/visualstudio/code-quality/code-metrics-maintainability-index-range-and-meaning.
+[28] Avelino G., Passos L., Hora A., Valente M. T. A Novel Approach for Estimating Truck Factors. ICPC, 2016. arXiv:1604.06766.
+[29] Beyer B. et al. The Site Reliability Workbook. Alerting on SLOs. O'Reilly, 2018. URL: https://sre.google/workbook/alerting-on-slos/.
+[30] Регламент (ЄС) 2024/2847 (Cyber Resilience Act). URL: https://eur-lex.europa.eu/eli/reg/2024/2847/oj.
+[31] PostgreSQL Global Development Group. Versioning Policy. URL: https://www.postgresql.org/support/versioning/.
+[32] OpenAPI Specification. URL: https://spec.openapis.org/oas/; Microsoft Learn. OpenAPI support in ASP.NET Core.
+[33] DORA. Capabilities: Documentation quality. URL: https://dora.dev/capabilities/documentation-quality/.
+[34] Nielsen J. Why You Only Need to Test with 5 Users. 2000. URL: https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/.
+[35] Nygard M. Documenting Architecture Decisions. 2011. URL: https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions.
+[36] Keep a Changelog. URL: https://keepachangelog.com/; Semantic Versioning 2.0.0. URL: https://semver.org/.
+[37] W3C. Web Content Accessibility Guidelines (WCAG) 2.2. URL: https://www.w3.org/TR/WCAG22/.
+[38] Osterwalder A. et al. Value Proposition Design. Wiley, 2014; Moore G. Crossing the Chasm. HarperBusiness, 1991.
+[39] Redis Returns to Open Source under AGPL License. InfoQ, 24.05.2025. URL: https://www.infoq.com/.
+[40] Bogard J. AutoMapper and MediatR Commercial Editions Launch Today. 02.07.2025. URL: https://www.jimmybogard.com/.
+[41] SPDX License List. URL: https://spdx.org/licenses/; Open Source Initiative. URL: https://opensource.org/licenses.
+[42] Верховна Рада України. Картка законопроєкту № 8153 «Про захист персональних даних».
+[43] Chikofsky E. J., Cross J. H. Reverse Engineering and Design Recovery: A Taxonomy. IEEE Software. 1990. Vol. 7, no. 1. P. 13–17.
+[44] Kazman R., Woods S. G., Carrière S. J. Requirements for Integrating Software Architecture and Reengineering Models: CORUM II. WCRE, 1998.
+[45] Lins M., Mayrhofer R., Roland M., Hofer D., Schwaighofer M. On the critical path to implant backdoors and the effectiveness of potential mitigation techniques: Early learnings from XZ. arXiv:2404.08987, 2024.
+[46] McClure D. Startup Metrics for Pirates: AARRR. 2007.
+[47] Brignull H. Deceptive Patterns. URL: https://www.deceptive.design/.
+[48] Python Software Foundation. Sunsetting Python 2. URL: https://www.python.org/doc/sunset-python-2/.
