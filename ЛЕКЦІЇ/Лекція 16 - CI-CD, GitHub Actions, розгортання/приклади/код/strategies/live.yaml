@@ -1,0 +1,7 @@
+# Синьо-зелене: одна адреса, селектор указує на працюючий колір. Перемикання змінює одне слово.
+apiVersion: v1
+kind: Service
+metadata: { name: live }
+spec:
+  selector: { app: shop, color: blue }
+  ports: [{ port: 80, targetPort: 8080 }]

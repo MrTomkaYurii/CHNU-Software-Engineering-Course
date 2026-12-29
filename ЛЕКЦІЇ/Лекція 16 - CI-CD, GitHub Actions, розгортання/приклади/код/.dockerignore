@@ -1,0 +1,15 @@
+**/bin
+**/obj
+.git
+.github
+.config
+tests
+unsafe
+chart
+db
+strategies
+infra
+gitops
+*.md
+compose*.yaml
+.env
