@@ -1,0 +1,34 @@
+@startuml
+!include _style.inc
+title Оформлення замовлення
+actor "Покупець" as p
+participant ":OrdersController" as c
+participant ":OrderService" as s
+participant ":ICartStore" as k
+participant ":IStock" as st
+participant ":IOrderRepository" as r
+participant ":IPaymentGateway" as b
+p -> c : Submit(форма)
+activate c
+c -> s : PlaceOrder(кошик, магазин, одержувач)
+activate s
+s -> k : Lines(cartId)
+create participant "order:Order" as o
+s -> o : <<create>>
+loop кожен рядок кошика
+  s -> o : AddItem(товар, ціна)
+end
+s -> st : TryReserve(номер, рядки, до)
+alt товару бракує
+  s --> c : нестачі
+else усе є
+  s -> r : Save(order)
+  s -> o : Total()
+  s -> b : Start(номер, сума)
+  b --> s : адреса сторінки
+  s --> c : номер, адреса
+end
+deactivate s
+c --> p : перехід або повідомлення
+deactivate c
+@enduml
