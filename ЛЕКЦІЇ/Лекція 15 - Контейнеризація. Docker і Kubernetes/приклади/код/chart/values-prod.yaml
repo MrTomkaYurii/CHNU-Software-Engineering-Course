@@ -1,0 +1,6 @@
+# Лише відмінності від values.yaml.
+greeting: Вітаємо!
+api: { replicas: 3, memory: 256Mi }
+worker: { replicas: 2 }
+autoscaling: { enabled: true }
+db: { storage: 5Gi }

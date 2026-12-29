@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata: { name: shop-config, namespace: shop }
+data:
+  Shop__Greeting: "Вітаємо в крамниці"
+---
+apiVersion: v1
+kind: Secret
+metadata: { name: shop-secret, namespace: shop }
+type: Opaque
+stringData:                     # Kubernetes сам перетворить на base64. Навчальні значення; справжні до git не потрапляють.
+  db-password: dev-only-1
+  broker-password: dev-only-2
+  ConnectionStrings__Shop: Host=db;Database=shop;Username=shop;Password=dev-only-1
+  Broker__Url: amqp://shop:dev-only-2@broker
