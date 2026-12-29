@@ -41,7 +41,7 @@
 [41] gRPC Documentation. Core concepts, architecture and lifecycle. URL: https://grpc.io/docs/what-is-grpc/core-concepts/.
 [42] RabbitMQ Documentation. AMQP 0-9-1 Model Explained. URL: https://www.rabbitmq.com/tutorials/amqp-concepts.
 [43] Saltzer J. H., Schroeder M. D. The Protection of Information in Computer Systems. Proceedings of the IEEE. 1975. Vol. 63, no. 9. P. 1278–1308.
-[44] IEEE Std 1016-2009. IEEE Standard for Information Technology – Systems Design – Software Design Descriptions. New York : IEEE, 2009.
+[44] IEEE Std 1016-2009. IEEE Standard for Information Technology – Systems Design – Software Design Descriptions. New York : IEEE, 2009 (неактивний з 2020 року).
 [45] Erl T. Service-Oriented Architecture: Concepts, Technology, and Design. Upper Saddle River : Prentice Hall, 2005.
 [46] Foote B., Yoder J. Big Ball of Mud. Pattern Languages of Program Design 4. Boston : Addison-Wesley, 2000.
 [47] Lamport L. Time, Clocks, and the Ordering of Events in a Distributed System. Communications of the ACM. 1978. Vol. 21, no. 7. P. 558–565.
@@ -53,3 +53,4 @@
 [53] Dijkstra E. W. The Structure of the "THE"-Multiprogramming System. Communications of the ACM. 1968. Vol. 11, no. 5. P. 341–346.
 [54] Brooker M. Exponential Backoff And Jitter. AWS Architecture Blog, 2015. URL: https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/.
 [55] ISO/IEC/IEEE 42010:2011. Systems and software engineering – Architecture description. Geneva : ISO, 2011.
+[56] In the Matter of Knight Capital Americas LLC : order, release no. 34-70694. U.S. Securities and Exchange Commission, 16.10.2013.
