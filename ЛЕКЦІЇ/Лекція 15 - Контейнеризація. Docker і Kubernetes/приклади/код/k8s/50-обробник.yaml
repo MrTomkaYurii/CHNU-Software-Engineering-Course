@@ -10,7 +10,7 @@ spec:
       securityContext: { runAsNonRoot: true, runAsUser: 1654, seccompProfile: { type: RuntimeDefault } }
       containers:
         - name: worker
-          image: shop-worker:1.0
+          image: kramnytsia/shop-worker:1.0
           envFrom: [{ secretRef: { name: shop-secret } }]
           startupProbe:
             httpGet: { path: /health/live, port: 8080 }

@@ -46,7 +46,7 @@ f.arrow((6.9, 1.25), (10.1, 1.6), GREEN, 2.2); f.text(8.55, 2.3, 'COPY\n--from=b
 
 # Зберігання
 f = F(16.5, 7.2); f.box(.2, 3.9, 16.1, 3.1, '', 'b', dash=True); f.text(8.25, 6.65, 'Контейнер', 11.2, True)
-for x, t, s, c, b in ((.6, '/var/lib/postgresql/data', 'том\n(volume)', 'g', 'Тека Docker на хості:\nкерує Docker'), (6.0, '/src', 'прив’язаний каталог\n(bind mount)', 'o', 'Ваша тека, наприклад\nC:\\projects\\shop'), (11.4, '/tmp', 'tmpfs', 'n', 'Оперативна пам’ять:\nзникає разом із контейнером')):
+for x, t, s, c, b in ((.6, '/var/lib/postgresql', 'том\n(volume)', 'g', 'Тека Docker на хості:\nкерує Docker'), (6.0, '/src', 'прив’язаний каталог\n(bind mount)', 'o', 'Ваша тека, наприклад\nC:\\projects\\shop'), (11.4, '/tmp', 'tmpfs', 'n', 'Оперативна пам’ять:\nзникає разом із контейнером')):
     f.box(x, 4.3, 4.5, 1.1, '', 'w'); mono(f, x + 2.25, 4.85, t, 9.4, 'center'); f.box(x, .3, 4.5, 1.7, b, c, 10); f.arrow((x + 2.25, 4.3), (x + 2.25, 2.0), INK, 1.5); f.text(x + 2.45, 3.1, s, 10, True, ha='left')
 f.text(8.25, 5.95, 'усе інше пишеться в тонкий шар і гине з контейнером', 9.8, color=GR); f.save('zberihannia')
 
@@ -58,7 +58,7 @@ f.arrow((.0, 5.6), (3.3, 5.6), OR, 2); f.text(1.7, 5.95, 'localhost:8080', 9.4, 
 
 # Compose
 f = F(16.5, 7.4)
-for x, y, w, t, c in ((.2, 3.0, 2.6, 'покупець', 'n'), (4.4, 3.0, 3.4, 'api\nshop-api:1.0', 'N'), (10.0, 5.2, 3.6, 'broker\nrabbitmq:4', 'o'), (10.0, .7, 3.6, 'db\npostgres:17', 'g'), (4.4, 5.8, 3.4, 'worker\nshop-worker:1.0', 'N'), (4.4, .2, 3.4, 'adminer\nпрофіль tools', 'n')): f.box(x, y, w, 1.4, t, c, 10.4, True)
+for x, y, w, t, c in ((.2, 3.0, 2.6, 'покупець', 'n'), (4.4, 3.0, 3.4, 'api\nkramnytsia/\nshop-api:1.0', 'N'), (10.0, 5.2, 3.6, 'broker\nrabbitmq:4', 'o'), (10.0, .7, 3.6, 'db\npostgres:18', 'g'), (4.4, 5.8, 3.4, 'worker\nkramnytsia/\nshop-worker:1.0', 'N'), (4.4, .2, 3.4, 'adminer\nпрофіль tools', 'n')): f.box(x, y, w, 1.4, t, c, 10.4, True)
 f.arrow((2.8, 3.7), (4.4, 3.7), OR, 1.6); f.text(3.6, 4.0, ':8080', 9.4, color=OR); f.arrow((7.8, 4.1), (10.0, 5.5), INK, 1.4); f.text(9.1, 4.2, 'номер\nзамовлення', 9, color=GR, ha='left'); f.arrow((7.8, 3.3), (10.0, 1.9), INK, 1.4); f.text(9.35, 2.95, 'SQL', 9.4, color=GR)
 f.arrow((10.0, 6.3), (7.8, 6.6), INK, 1.4); f.text(8.9, 6.75, 'забирає', 9.4, color=GR); f.arrow((7.8, .9), (10.0, 1.1), INK, 1.2, True); f.box(14.6, .7, 1.8, 1.4, 'том\ndb-data', 'g', 9.8, dash=True); f.line([13.6, 14.6], [1.4, 1.4], GREEN, 1.6)
 f.text(15.3, 5.9, 'старт після\nhealthcheck\nbroker і db', 9.6, color=GR); f.save('compose')
@@ -108,9 +108,9 @@ for x, w, t, c in ((.2, 3.4, 'Хто:\nкористувач trainee', 'b'), (4.7
 f.arrow((4.7, 2.65), (3.6, 2.65), INK, 1.4); f.arrow((8.1, 2.65), (9.2, 2.65), INK, 1.4); f.arrow((12.2, 2.9), (13.0, 3.6), GREEN, 1.5); f.box(13.0, 2.9, 3.3, 1.6, 'pods, logs, events:\nget, list, watch', 'g', 9.8); f.box(13.0, .5, 3.3, 1.6, 'delete, secrets:\nне названо, отже\nзаборонено', 'o', 9.8); f.save('rbac')
 
 # Helm
-f = F(16.5, 6.6); f.box(.2, 3.5, 5.0, 2.8, '', 'b'); f.text(2.7, 5.95, 'chart: шаблон', 10.8, True); mono(f, .45, 4.7, 'replicas: {{ .Values.\n  api.replicas }}\nimage: shop-api:\n  {{ .Values.version }}', 9)
+f = F(16.5, 6.6); f.box(.2, 3.5, 5.0, 2.8, '', 'b'); f.text(2.7, 5.95, 'chart: шаблон', 10.8, True); mono(f, .45, 4.7, 'replicas: {{ .Values.\n  api.replicas }}\nimage: kramnytsia/\n  shop-api:{{ … }}', 9)
 f.box(.2, .3, 5.0, 2.8, '', 'o'); f.text(2.7, 2.75, 'values-prod.yaml', 10.8, True); mono(f, .45, 1.6, 'api:\n  replicas: 3', 9.4); f.box(6.7, 2.4, 2.6, 1.6, 'helm\nupgrade', 'N', 11, True); f.arrow((5.2, 4.6), (6.7, 3.6), INK, 1.5); f.arrow((5.2, 1.8), (6.7, 2.8), INK, 1.5)
-f.box(10.8, 3.5, 5.5, 2.8, '', 'g'); f.text(13.55, 5.95, 'маніфести в кластері', 10.8, True); mono(f, 11.05, 4.8, 'replicas: 3\nimage: shop-api:1.0', 9.4); f.box(10.8, .3, 5.5, 2.8, '', 'n'); f.text(13.55, 2.75, 'історія випуску (release)', 10.8, True); mono(f, 11.05, 1.5, '2 superseded\n3 failed\n4 deployed: Rollback to 2', 9.4); f.arrow((9.3, 3.6), (10.8, 4.6), INK, 1.5); f.arrow((9.3, 2.8), (10.8, 1.8), INK, 1.5); f.save('helm')
+f.box(10.8, 3.5, 5.5, 2.8, '', 'g'); f.text(13.55, 5.95, 'маніфести в кластері', 10.8, True); mono(f, 11.05, 4.8, 'replicas: 3\nimage: kramnytsia/\n  shop-api:1.0', 9.4); f.box(10.8, .3, 5.5, 2.8, '', 'n'); f.text(13.55, 2.75, 'історія випуску (release)', 10.8, True); mono(f, 11.05, 1.5, '2 superseded\n3 failed\n4 deployed: Rollback to 2', 9.4); f.arrow((9.3, 3.6), (10.8, 4.6), INK, 1.5); f.arrow((9.3, 2.8), (10.8, 1.8), INK, 1.5); f.save('helm')
 
 # Об'єкти кейсу
 f = F(17, 9.2); f.box(3.2, .2, 13.6, 8.8, '', 'n', dash=True); f.text(3.5, 8.65, 'простір імен shop', 10.4, True, GR, ha='left'); f.box(.1, 6.3, 2.4, 1.2, 'клієнт', 'n', 10.4)

@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# Один файл для обох програм:  docker build --build-arg PROJECT=Shop.Worker -t shop-worker:1.0 .
+# Один файл для обох програм:  docker build --build-arg PROJECT=Shop.Worker -t kramnytsia/shop-worker:1.0 .
 
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 ARG PROJECT=Shop.Api
@@ -18,6 +18,6 @@ RUN dotnet publish src/$PROJECT -c Release -o /out --no-restore -p:UseAppHost=fa
 FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled
 WORKDIR /app
 COPY --from=build /out .
-USER app
+USER $APP_UID
 EXPOSE 8080
 ENTRYPOINT ["dotnet", "app.dll"]

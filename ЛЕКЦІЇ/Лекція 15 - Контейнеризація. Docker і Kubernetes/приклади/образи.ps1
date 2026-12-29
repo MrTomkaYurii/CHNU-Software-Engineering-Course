@@ -17,10 +17,10 @@ function Measure-Build($file, $tag, [switch]$cold) {
 }
 
 $versions = @(
-    @{ Name = '1 наївний';        File = 'docker/1-наївний.Dockerfile';    Tag = 'shop-api:v1' },
-    @{ Name = '2 порядок і кеш';  File = 'docker/2-кеш.Dockerfile';        Tag = 'shop-api:v2' },
-    @{ Name = '3 два етапи';      File = 'docker/3-два-етапи.Dockerfile';  Tag = 'shop-api:v3' },
-    @{ Name = '4 малий без root'; File = 'Dockerfile';                     Tag = 'shop-api:v4' })
+    @{ Name = '1 наївний';        File = 'docker/1-наївний.Dockerfile';    Tag = 'kramnytsia/shop-api:v1' },
+    @{ Name = '2 порядок і кеш';  File = 'docker/2-кеш.Dockerfile';        Tag = 'kramnytsia/shop-api:v2' },
+    @{ Name = '3 два етапи';      File = 'docker/3-два-етапи.Dockerfile';  Tag = 'kramnytsia/shop-api:v3' },
+    @{ Name = '4 малий без root'; File = 'Dockerfile';                     Tag = 'kramnytsia/shop-api:v4' })
 
 $rows = foreach ($v in $versions) {
     $first = Measure-Build $v.File $v.Tag -cold

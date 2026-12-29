@@ -23,7 +23,7 @@ spec:
         seccompProfile: { type: RuntimeDefault }
       containers:
         - name: api
-          image: shop-api:1.0
+          image: kramnytsia/shop-api:1.0
           ports: [{ containerPort: 8080 }]
           env:
             - { name: Shop__Version, value: "1.0" }

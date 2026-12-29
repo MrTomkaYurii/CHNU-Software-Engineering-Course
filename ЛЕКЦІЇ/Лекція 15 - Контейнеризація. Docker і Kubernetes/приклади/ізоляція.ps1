@@ -1,7 +1,7 @@
 ﻿. "$PSScriptRoot\спільне.ps1"; Need-Docker
 Title 'Ядро одне на всіх, а дистрибутиви різні'
 docker run --rm alpine:3.22 sh -c 'uname -r; grep PRETTY /etc/os-release'
-docker run --rm postgres:17-alpine sh -c 'uname -r; hostname'
+docker run --rm postgres:18-alpine sh -c 'uname -r; hostname'
 Title 'Той самий процес зсередини й ззовні'
 docker run -d --name lec15 alpine:3.22 sleep 300 | Out-Null
 docker exec lec15 ps
