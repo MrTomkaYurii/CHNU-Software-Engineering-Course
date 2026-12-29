@@ -1,0 +1,44 @@
+[1] External Technical Root Cause Analysis: Channel File 291. CrowdStrike, 06.08.2024.
+[2] Garvin D. A. What Does «Product Quality» Really Mean? Sloan Management Review. 1984. Vol. 26, no. 1. P. 25–43.
+[3] The Economic Impacts of Inadequate Infrastructure for Software Testing. Planning Report 02-3. NIST, 2002.
+[4] Krasner H. The Cost of Poor Software Quality in the US: A 2022 Report. CISQ, 2022.
+[5] ISO/IEC 25010:2023. Systems and software engineering. SQuaRE. Product quality model. Geneva : ISO, 2023.
+[6] Adams E. N. Optimizing Preventive Service of Software Products. IBM Journal of Research and Development. 1984. Vol. 28, no. 1. P. 2–14.
+[7] Beyer B., Jones C., Petoff J., Murphy N. R. Site Reliability Engineering. Sebastopol : O'Reilly, 2016. URL: https://sre.google/sre-book/table-of-contents/.
+[8] Jelinski Z., Moranda P. Software Reliability Research. Statistical Computer Performance Evaluation. New York : Academic Press, 1972. P. 465–484.
+[9] Goel A. L., Okumoto K. Time-Dependent Error-Detection Rate Model for Software Reliability. IEEE Transactions on Reliability. 1979. Vol. R-28, no. 3. P. 206–211.
+[10] Musa J. D., Iannino A., Okumoto K. Software Reliability: Measurement, Prediction, Application. New York : McGraw-Hill, 1987.
+[11] Parameter Estimation of Jelinski-Moranda Model Based on Weighted Nonlinear Least Squares and Heteroscedasticity. arXiv:1503.00094, 2015.
+[12] Knight J. C., Leveson N. G. An Experimental Evaluation of the Assumption of Independence in Multiversion Programming. IEEE TSE. 1986. Vol. SE-12, no. 1. P. 96–109.
+[13] Garman J. R. The «Bug» Heard 'Round the World. ACM SIGSOFT Software Engineering Notes. 1981. Vol. 6, no. 5. P. 3–10.
+[14] Burke D. All Circuits are Busy Now: The 1990 AT&T Long Distance Network Collapse. California Polytechnic State University, 1995.
+[15] The Netflix Simian Army. Netflix Technology Blog, 19.07.2011.
+[16] IEEE Std 1012-2024. IEEE Standard for System, Software, and Hardware Verification and Validation. New York : IEEE, 2025 (замінив 1012-2016).
+[17] Fagan M. E. Design and Code Inspections to Reduce Errors in Program Development. IBM Systems Journal. 1976. Vol. 15, no. 3. P. 182–211.
+[18] Dijkstra E. W. Notes on Structured Programming (EWD249). Technological University Eindhoven, 1970.
+[19] Gelperin D., Hetzel B. The Growth of Software Testing. Communications of the ACM. 1988. Vol. 31, no. 6. P. 687–695.
+[20] Myers G. J., Sandler C., Badgett T. The Art of Software Testing. 3rd ed. Hoboken : Wiley, 2011.
+[21] Certified Tester Foundation Level Syllabus v4.0.1. ISTQB, 2024. URL: https://www.istqb.org.
+[22] CVE-2014-0160 : National Vulnerability Database. NIST, 2014. URL: https://nvd.nist.gov/vuln/detail/CVE-2014-0160.
+[23] OWASP Top 10:2025. OWASP Foundation. URL: https://owasp.org/Top10/2025/.
+[24] Kuhn D. R., Wallace D. R., Gallo A. M. Software Fault Interactions and Implications for Software Testing. IEEE TSE. 2004. Vol. 30, no. 6. P. 418–421.
+[25] McCabe T. J. A Complexity Measure. IEEE Transactions on Software Engineering. 1976. Vol. SE-2, no. 4. P. 308–320.
+[26] ISO/IEC/IEEE 29119-3:2021. Software testing. Part 3: Test documentation. Geneva : ISO, 2021.
+[27] Chillarege R. et al. Orthogonal Defect Classification: A Concept for In-Process Measurements. IEEE TSE. 1992. Vol. 18, no. 11. P. 943–956.
+[28] ISO 9001:2026. Quality management systems. Requirements. Geneva : ISO, 2026; ISO 9000:2026. Fundamentals and vocabulary. Geneva : ISO, 2026.
+[29] IEEE Std 730-2026. IEEE Standard for Software Quality Assurance Processes. New York : IEEE, 2026.
+[30] McCall J. A., Richards P. K., Walters G. F. Factors in Software Quality. RADC-TR-77-369. Griffiss AFB, 1977.
+[31] ISO/IEC 5055:2021. Automated source code quality measures. Geneva : ISO, 2021; ISO/IEC 25019:2023. Quality-in-use model. Geneva : ISO, 2023.
+[32] Crosby P. B. Quality Is Free. New York : McGraw-Hill, 1979.
+[33] Reason J. Human error: models and management. BMJ. 2000. Vol. 320. P. 768–770.
+[34] Randell B. System Structure for Software Fault Tolerance. IEEE Transactions on Software Engineering. 1975. Vol. SE-1, no. 2. P. 220–232.
+[35] Jones C. Software Defect Removal Efficiency. Software Productivity Research, 2011.
+[36] Interactions Involved in Software Failures: Empirical Data. NIST, проєкт ACTS.
+[37] ISO/IEC/IEEE 29119-4:2021. Software testing. Part 4: Test techniques. Geneva : ISO, 2021.
+[38] Cohn M. Succeeding with Agile. Boston : Addison-Wesley, 2009; Dodds K. C. The Testing Trophy and Testing Classifications. 2021.
+[39] Crispin L., Gregory J. Agile Testing. Boston : Addison-Wesley, 2009 (квадранти за Б. Маріком, 2003).
+[40] Nielsen J. Why You Only Need to Test with 5 Users. Nielsen Norman Group, 18.03.2000; WCAG 2.2. W3C Recommendation, 05.10.2023.
+[41] ISO/IEC 20246:2017. Software and systems engineering. Work product reviews. Geneva : ISO, 2017.
+[42] Приклади до лекції 11: десять демонстрацій C# і «Система замовлень» (вимоги з лекції 5). Сховище курсу, гілка lecture/11-quality-testing.
+[43] CMMI Model V3.0. ISACA, 2023; ISO/IEC 33020:2019. Process measurement framework. Geneva : ISO, 2019; TMMi Framework. TMMi Foundation.
+[44] Shewhart W. A. Economic Control of Quality of Manufactured Product. New York : Van Nostrand, 1931.
