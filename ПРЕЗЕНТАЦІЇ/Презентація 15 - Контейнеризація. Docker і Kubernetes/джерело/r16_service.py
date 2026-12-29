@@ -58,7 +58,7 @@ $ kubectl scale sts/db --replicas=1        # база повернулася
     for i, (a, b, w, c) in enumerate((("api", "Service", 1.8, 'orange'), ("shop", "простір імен", 2.0, 'blue'), ("svc", "вид", 1.6, 'gray'), ("cluster.local", "домен кластера", 3.6, 'gray'))):
         s.box(x, 1.55, w, .8, a, 24, c + 'L', c, 'navy', True, 'rect'); s.text(x, 2.4, w, .35, b, 16, 'gray', align='c'); x += w
         if i < 3: s.text(x, 1.55, .5, .8, ".", 30, 'navy', True, 'c', 'm'); x += .5
-    s.table([["Звідки кличуть", "Досить написати"], ["Той самий простір імен", "`http://api`"], ["Інший простір", "`http://api.shop`"], ["Будь-звідки, точно", "`http://api.shop.svc.cluster.local`"]], [2.3, 4.3], y=3.0, w=6.4, h=1.95, pt=16.5, bold1=False)
+    s.table([["Звідки кличуть", "Досить написати"], ["Той самий простір імен", "`api`"], ["Інший простір", "`api.shop`"], ["Будь-звідки, точно", "`api.shop.svc.cluster.local`"]], [2.3, 4.3], y=3.0, w=6.4, h=1.95, pt=16.5, bold1=False)
     s.win(7.15, 3.0, 5.63, """$ kubectl run t --rm -it \\
     --image=busybox:1.37 -- sh
 / # nslookup api.shop.svc.cluster.local
