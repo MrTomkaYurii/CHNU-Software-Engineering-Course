@@ -15,15 +15,6 @@ def build(d):
         На прикладі праворуч: total читають і змінюють, phone лише читають. Отже, phone параметр, а total результат.""",
         "Дві змінні на виході означають, що фрагмент не готовий", '[1]', "Механіка; доля змінних; приклад")
     s.stack(X0, Y0, 5.6, 3.55, [N("Створіть метод. Назвіть за тим, **що** робить, а не **як**. Не вигадали назви? Межі вибрано невдало.", "**Скопіюйте** фрагмент.", "Знайдіть змінні й визначте їхню долю.", "Замініть фрагмент викликом, запустіть **тести**.", "Пошукайте такі самі фрагменти деінде.", head="Механіка")], maxpt=18.5)
-    s.pair("""decimal bonus = 0;
-foreach (var l in o.Lines)
-!    if (l.IsTea) bonus += l.Cost * rate;
-total -= bonus;""", """total -= TeaBonus(o.Lines, rate);
-
-!static decimal TeaBonus(
-!    IEnumerable<OrderLine> lines, decimal rate)
-    => lines.Where(l => l.IsTea)
-            .Sum(l => l.Cost * rate);""", "Фрагмент", "Метод", x=6.45, w=6.33, h=1.95, pt=14, k=.46, gap=.2) if False else None
     s.cs(6.45, Y0, 6.33, 1.6, """decimal bonus = 0;
 foreach (var l in o.Lines)
 !    if (l.IsTea) bonus += l.Cost * rate;
