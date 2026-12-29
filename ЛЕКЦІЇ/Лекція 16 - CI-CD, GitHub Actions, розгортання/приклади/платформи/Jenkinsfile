@@ -6,9 +6,9 @@ pipeline {
       agent { docker { image 'mcr.microsoft.com/dotnet/sdk:10.0' } }
       environment { HOME = '/tmp' }
       steps {
-        sh 'dotnet test tests/Shop.UnitTests --logger trx --results-directory reports'
+        sh 'dotnet test tests/Shop.UnitTests --logger trx --results-directory out'
       }
-      post { always { archiveArtifacts artifacts: 'reports/**' } }
+      post { always { archiveArtifacts artifacts: 'out/**' } }
     }
     stage('Deploy') {
       agent any

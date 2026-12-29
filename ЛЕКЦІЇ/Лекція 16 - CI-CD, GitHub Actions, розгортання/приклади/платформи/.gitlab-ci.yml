@@ -10,10 +10,10 @@ test:
   stage: test
   image: mcr.microsoft.com/dotnet/sdk:10.0
   script:
-    - dotnet test tests/Shop.UnitTests --logger trx --results-directory reports
+    - dotnet test tests/Shop.UnitTests --logger trx --results-directory out
   artifacts:
     when: always
-    paths: [reports]
+    paths: [out]
     expire_in: 7 days
 
 deploy:
