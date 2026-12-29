@@ -10,7 +10,7 @@ control "Зафіксувати ціни" as k3
 control "Зарезервувати товар" as k4
 entity "Кошик" as e1
 entity "Рядок замовлення" as e2
-entity "Залишок" as e3
+entity "Резерв" as e3
 boundary "Повідомлення «Бракує товару»" as m #FBE6D9
 p -- s
 s -- k1

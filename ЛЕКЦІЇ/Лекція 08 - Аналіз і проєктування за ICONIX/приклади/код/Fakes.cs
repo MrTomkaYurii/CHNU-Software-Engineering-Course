@@ -37,8 +37,9 @@ public class MemoryOrders : IOrderRepository
 }
 public class FakeBank : IPaymentGateway
 {
+    public List<(string Number, decimal Amount)> Started = [];
     public List<string> Refunds = [];
-    public string Start(string number, decimal amount) => $"https://bank.example/pay/{number}";
+    public string Start(string number, decimal amount) { Started.Add((number, amount)); return $"https://bank.example/pay/{number}"; }
     public void Refund(string op, decimal amount) => Refunds.Add(op);
 }
 public class Outbox : INotifier { public List<string> Sent = []; public void Send(Recipient to, string text) => Sent.Add(text); }
