@@ -1,6 +1,6 @@
 [1] Guide to the Software Engineering Body of Knowledge (SWEBOK Guide). Version 4.0. IEEE Computer Society, 2024.
 [2] CVE-2014-1266 : National Vulnerability Database. NIST, 2014. URL: https://nvd.nist.gov/vuln/detail/CVE-2014-1266.
-[3] IEEE Std 828-2012. IEEE Standard for Configuration Management in Systems and Software Engineering. New York : IEEE, 2012.
+[3] IEEE Std 828-2012. IEEE Standard for Configuration Management in Systems and Software Engineering. New York : IEEE, 2012. Неактивний з 30.03.2023.
 [4] Git : історія створення. Wikipedia. URL: https://en.wikipedia.org/wiki/Git.
 [5] Harry B. The largest Git repo on the planet. Microsoft DevBlogs, 24.05.2017. URL: https://devblogs.microsoft.com/bharry/the-largest-git-repo-on-the-planet/.
 [6] Stevens M. et al. The First Collision for Full SHA-1. CRYPTO 2017. URL: https://shattered.io.
@@ -40,3 +40,4 @@
 [40] Rochkind M. J. The Source Code Control System. IEEE Transactions on Software Engineering. 1975. Vol. SE-1, no. 4. P. 364–370.
 [41] Tichy W. F. Design, Implementation, and Evaluation of a Revision Control System. Proceedings of ICSE. 1982. P. 58–67.
 [42] Лекція 10 курсу «Технологія створення програмних продуктів» і демонстрації d01–d13; власні досліди з Git 2.43 для цієї презентації. ЧНУ, 2026.
+[43] Corbet J. Looking forward to Git 2.56 — and 3.0. LWN.net, 18.09.2026. URL: https://lwn.net/Articles/1094575/.
