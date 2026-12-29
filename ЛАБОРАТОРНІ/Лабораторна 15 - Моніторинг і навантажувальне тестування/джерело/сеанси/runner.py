@@ -34,7 +34,7 @@ def screen(cmd, cwd, width):
     while out and not re.sub(r'\x1b\[[0-9;]*m', '', out[-1]).strip(): out.pop()
     return out[1:] if out and not re.sub(r'\x1b\[[0-9;]*m', '', out[0]).strip() else out, os.waitstatus_to_exitcode(code)
 
-def session(name, text, cwd='/tspp/shop', width=W, keep=False):
+def session(name, text, cwd=os.environ.get('SHOP', '/tspp/shop'), width=W, keep=False):
     past = []                      # keep: повторює попередні присвоєння, бо кожна команда це новий PowerShell
     out = []
     for ln in text.strip('\n').split('\n'):

@@ -3,7 +3,7 @@
 python run_a.py [частина…]   знімки панелі робить shot.mjs, шлях до нього в змінній SHOT"""
 import os, re, subprocess, sys, time
 from runner import session
-S = '/tspp/shop'; SHOT = os.environ.get('SHOT'); PIC = os.environ.get('PIC', '/tmp')
+S = os.environ.get('SHOP', '/tspp/shop'); SHOT = os.environ.get('SHOT'); PIC = os.environ.get('PIC', '/tmp')
 def tag(v):
     p = S + '/.env'; s = open(p, encoding='utf-8').read(); open(p, 'w', encoding='utf-8').write(re.sub(r'(?m)^SHOP_TAG=.*', 'SHOP_TAG=' + v, s))
     subprocess.run('docker compose up -d --wait', shell=True, cwd=S, capture_output=True, check=True); time.sleep(5)

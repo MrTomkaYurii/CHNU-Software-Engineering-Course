@@ -3,7 +3,7 @@
 У Linux команда curl.exe має бути посиланням на curl."""
 import os, shutil, subprocess, sys
 from runner import session, drop
-K = os.path.join(os.path.dirname(os.path.realpath(__file__)), '..', '..', 'код'); S = '/tspp/shop'
+K = os.path.join(os.path.dirname(os.path.realpath(__file__)), '..', '..', 'код'); S = os.environ.get('SHOP', '/tspp/shop')
 WARM = '! for i in $(seq 1 12); do curl -s -o /dev/null "http://localhost:5080/api/catalog?storeId=1"; done; sleep 6'
 ONE = '> 1..30 | ForEach-Object { curl.exe -s -o page.json -w "%{time_total}`n" "http://localhost:5080/api/catalog?storeId=1" } | Select-Object -Last 5'
 P = {}
