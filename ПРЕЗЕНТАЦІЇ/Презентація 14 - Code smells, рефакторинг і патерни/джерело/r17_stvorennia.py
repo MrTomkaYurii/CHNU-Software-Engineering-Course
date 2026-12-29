@@ -132,9 +132,9 @@ public class Checkout(ICountryKit kit)
 !        kit.Money().Show(net + kit.Tax().For(net));
 }
 
-new Checkout(new UkraineKit()).Total(100)
+new Checkout(new UkraineKit()).Total(100);
 //  120,00 грн
-new Checkout(new PolandKit()).Total(100)
+new Checkout(new PolandKit()).Total(100);
 //  123,00 zł""", "Checkout не знає жодної країни", 'good', 15)
 
     s = d.slide("Куди Abstract Factory росте легко, а куди важко",

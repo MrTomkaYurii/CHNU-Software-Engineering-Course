@@ -81,7 +81,7 @@ if (q < 1 || q > 99) return "ПОМИЛКА: …";""", """// конструкт�
 public Money(decimal amount)
 {
 !    if (amount < 0) throw new DomainException(…);
-!    if (Round(amount, 2) != amount) throw …;
+!    if (decimal.Round(amount, 2) != amount) throw …;
     Amount = amount;
 }""", "Рядок: перевіряє той, хто згадав", "Об'єкт: хибного не існує (ЛР 8)", y=4.8, h=1.97, pt=14.5)
 

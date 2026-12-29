@@ -173,11 +173,11 @@ UPDATE orders SET paid_at = … WHERE paid_at IS NULL;
     s.box(X0, 4.12, k - .05, .45, "✓", 15, 'greenL', 'green', 'green', True, 'rect', m=0); s.box(X0 + k, 4.12, 8 * k - .05, .45, "не збирається", 15, 'orangeL', 'orange', 'orange', True, 'rect'); s.box(X0 + 9 * k, 4.12, k - .05, .45, "?", 17, 'white', 'orange', 'orange', True, 'rect', m=0)
     s.stack(8.0, 2.75, 4.78, 1.85, [C('warn', "Спокуса", "«Напишу новий клас начисто й перемкну все одразу». Це вже **переписування**: без проміжних зелених станів.")], maxpt=17.5)
     s.pair("""// клієнт знає про помічника
-!order.Customer.Address.ToString()
+!var text = order.Customer.Address.ToString();
 
 // Customer
 public Address Address { get; }""", """// клієнт питає в замовлення
-!order.ShipTo
+!var text = order.ShipTo;
 
 // Order
 public string ShipTo => Customer.Address.ToString();""", "Приховати делегування: до", "Після: помічника не видно", y=4.85, h=1.92, pt=15.5)
