@@ -1,0 +1,17 @@
+PS> Set-Content page.html '<h1>TSPP, lab 12</h1>'
+PS> docker cp page.html web:/usr/share/nginx/html/index.html
+Successfully copied 22B (transferred 2.05kB) to web:/usr/share/nginx/html/index.html
+PS> (Invoke-WebRequest http://localhost:8088 -UseBasicParsing).Content
+<h1>TSPP, lab 12</h1>
+PS> docker stop web
+web
+PS> docker start web
+web
+PS> (Invoke-WebRequest http://localhost:8088 -UseBasicParsing).Content
+<h1>TSPP, lab 12</h1>
+PS> docker rm -f web
+web
+PS> docker run -d --name web -p 8088:80 nginx:alpine
+eb984b8aa8053f037b79046104172995838e1c301aba779e06d2fbcfc765916a
+PS> (Invoke-WebRequest http://localhost:8088 -UseBasicParsing).Content -match 'TSPP'
+False

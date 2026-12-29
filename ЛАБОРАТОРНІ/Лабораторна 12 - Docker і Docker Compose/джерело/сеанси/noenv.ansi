@@ -1,0 +1,5 @@
+[1;34mPS>[0m docker compose up -d
+[0merror while interpolating services.api.environment.Bank__CallbackKey: required variable BANK_CALLBACK_KEY is missing a value: задайте у файлі .env[0m
+[0merror while interpolating services.api.environment.Database__ConnectionString: required variable DB_PASSWORD is missing a value: задайте у файлі .env[0m
+[0merror while interpolating services.api.environment.Jwt__Key: required variable JWT_KEY is missing a value: задайте у файлі .env, щонайменше 32 символи[0m
+[0merror while interpolating services.db.environment.POSTGRES_PASSWORD: required variable DB_PASSWORD is missing a value: задайте у файлі .env[0m

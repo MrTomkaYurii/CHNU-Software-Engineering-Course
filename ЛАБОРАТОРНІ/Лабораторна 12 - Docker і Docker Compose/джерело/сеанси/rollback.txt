@@ -1,0 +1,14 @@
+PS> docker compose up -d --wait
+[+] up 2/2
+ ✔ Container shop-db-1  Healthy                                                                                                                                                                                                             0.9s
+ ✔ Container shop-api-1 Healthy                                                                                                                                                                                                             2.9s
+PS> (Invoke-WebRequest http://localhost:5080 -UseBasicParsing).Content -match 'замовлень 1.1'
+False
+PS> ./smoke.ps1
+Готовність             Healthy
+Каталог                6 товарів
+Оформлено              Z-0002, 75.25 грн
+Оплата                 Accepted
+Зібрано                код видачі 9590
+Стан                   Issued
+Усе гаразд.

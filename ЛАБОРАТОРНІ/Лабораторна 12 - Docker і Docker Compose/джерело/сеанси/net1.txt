@@ -1,0 +1,9 @@
+PS> docker network create shop-net
+1d1d2599e40020e04c9eb0b21cb5dd2bde1b768e4334e7cbed665b440430993f
+PS> docker volume create shop-data
+shop-data
+PS> docker run -d --name db --network shop-net -v shop-data:/var/lib/postgresql -e POSTGRES_DB=shop -e POSTGRES_USER=shop -e POSTGRES_PASSWORD=try-only postgres:18-alpine
+b34a9bed411808e7861b11df2c6bdf97b593f163aa117785304faa9c01c51af0
+PS> docker logs db --tail 2
+2026-12-27 03:28:28.281 UTC [68] LOG:  database system was shut down at 2026-12-27 03:28:28 UTC
+2026-12-27 03:28:28.284 UTC [1] LOG:  database system is ready to accept connections

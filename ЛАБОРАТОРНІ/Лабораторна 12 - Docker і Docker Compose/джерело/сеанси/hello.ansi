@@ -1,0 +1,28 @@
+[1;34mPS>[0m docker run hello-world
+[0mUnable to find image 'hello-world:latest' locally[0m
+[0mlatest: Pulling from library/hello-world[0m
+[0m4f55086f7dd0: Pull complete[0m
+[0md5e71e642bf5: Download complete[0m
+[0mDigest: sha256:8c1bdbe92e92a6c632bd8ece95b3547a40c7607df1e44fd91f649a030a4abdd1[0m
+[0mStatus: Downloaded newer image for hello-world:latest[0m
+[0m
+[0mHello from Docker![0m
+[0mThis message shows that your installation appears to be working correctly.[0m
+[0m
+[0mTo generate this message, Docker took the following steps:[0m
+[0m 1. The Docker client contacted the Docker daemon.[0m
+[0m 2. The Docker daemon pulled the "hello-world" image from the Docker Hub.[0m
+[0m    (amd64)[0m
+[0m 3. The Docker daemon created a new container from that image which runs the[0m
+[0m    executable that produces the output you are currently reading.[0m
+[0m 4. The Docker daemon streamed that output to the Docker client, which sent it[0m
+[0m    to your terminal.[0m
+[0m
+[0mTo try something more ambitious, you can run an Ubuntu container with:[0m
+[0m $ docker run -it ubuntu bash[0m
+[0m
+[0mShare images, automate workflows, and more with a free Docker ID:[0m
+[0m https://hub.docker.com/[0m
+[0m
+[0mFor more examples and ideas, visit:[0m
+[0m https://docs.docker.com/get-started/[0m

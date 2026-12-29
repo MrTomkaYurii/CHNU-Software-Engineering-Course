@@ -1,0 +1,27 @@
+PS> docker run -d --name registry -p 5001:5000 registry:3
+50100e750ad4387d9d01c9aa96ff9f2f8bd42d703d012ca0b9cca2416d097d80
+PS> docker tag shop-api:1.0 localhost:5001/shop-api:1.0
+PS> docker push localhost:5001/shop-api:1.0
+The push refers to repository [localhost:5001/shop-api]
+881fc932939e: Pushed
+f26b690fb2df: Pushed
+8b8979463384: Pushed
+6f82a0846c58: Pushed
+674978717d92: Pushed
+402a5917e968: Pushed
+44136fa355b3: Pushed
+d4167d29b80a: Pushed
+3aa14b4fd3b4: Pushed
+e71f05fc16a3: Pushed
+1.0: digest: sha256:a4da3ac85918f14ee5f7b2d758fba13e1a6b084fde761d7f5978d94e9c8b29d8 size: 856
+PS> docker rmi localhost:5001/shop-api:1.0
+Untagged: localhost:5001/shop-api:1.0
+PS> docker pull localhost:5001/shop-api:1.0
+1.0: Pulling from shop-api
+Digest: sha256:a4da3ac85918f14ee5f7b2d758fba13e1a6b084fde761d7f5978d94e9c8b29d8
+Status: Downloaded newer image for localhost:5001/shop-api:1.0
+localhost:5001/shop-api:1.0
+PS> docker rmi localhost:5001/shop-api:1.0
+Untagged: localhost:5001/shop-api:1.0
+PS> docker rm -f registry
+registry

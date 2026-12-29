@@ -1,0 +1,15 @@
+[1;34mPS>[0m ./smoke.ps1
+[0mГотовність             Healthy[0m
+[0mКаталог                6 товарів[0m
+[0mОформлено              Z-0001, 75.25 грн[0m
+[0mОплата                 Accepted[0m
+[0mЗібрано                код видачі 7969[0m
+[0mСтан                   Issued[0m
+[0mУсе гаразд.[0m
+[1;34mPS>[0m docker compose logs api --tail 6
+[0m[36mapi-1  | [0minfo: Microsoft.Hosting.Lifetime[0][0m
+[0m[36mapi-1  | [0m      Content root path: /app[0m
+[0m[36mapi-1  | [0minfo: Shop.Infrastructure.External.LogNotifier[0][0m
+[0m[36mapi-1  | [0m      Лист покупцеві: 43 символів[0m
+[0m[36mapi-1  | [0minfo: Shop.Infrastructure.External.LogNotifier[0][0m
+[0m[36mapi-1  | [0m      Лист покупцеві: 30 символів[0m

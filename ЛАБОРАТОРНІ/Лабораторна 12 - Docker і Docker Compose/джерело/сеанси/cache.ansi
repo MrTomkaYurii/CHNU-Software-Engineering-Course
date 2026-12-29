@@ -1,0 +1,33 @@
+[1;34mPS>[0m docker build -t shop-api:1.0 .
+[0m[+] Building 9.0s (19/19) FINISHED                                                   docker:default[0m
+[0m[34m => [internal] load build definition from Dockerfile                                           0.0s[0m
+[0m[34m => => transferring dockerfile: 1.62kB                                                         0.0s[0m
+[0m[34m => [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0-alpine-extra             0.0s[0m
+[0m[34m => [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0                             0.0s[0m
+[0m[34m => [internal] load .dockerignore                                                              0.0s[0m
+[0m[34m => => transferring context: 259B                                                              0.0s[0m
+[0m[34m => [build  1/10] FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:54d003cc93bee0507b4282ecd24e8  0.0s[0m
+[0m[34m => => resolve mcr.microsoft.com/dotnet/sdk:10.0@sha256:54d003cc93bee0507b4282ecd24e8ea0da833  0.0s[0m
+[0m[34m => [final 1/3] FROM mcr.microsoft.com/dotnet/aspnet:10.0-alpine-extra@sha256:84b15b63c785252  0.0s[0m
+[0m[34m => => resolve mcr.microsoft.com/dotnet/aspnet:10.0-alpine-extra@sha256:84b15b63c7852525262cc  0.0s[0m
+[0m[34m => [internal] load build context                                                              0.0s[0m
+[0m[34m => => transferring context: 8.33kB                                                            0.0s[0m
+[0m[34m => CACHED [build  2/10] WORKDIR /src                                                          0.0s[0m
+[0m[34m => CACHED [build  3/10] COPY Directory.Build.props ./                                         0.0s[0m
+[0m[34m => CACHED [build  4/10] COPY src/Shop.Domain/Shop.Domain.csproj src/Shop.Domain/              0.0s[0m
+[0m[34m => CACHED [build  5/10] COPY src/Shop.Application/Shop.Application.csproj src/Shop.Applicati  0.0s[0m
+[0m[34m => CACHED [build  6/10] COPY src/Shop.Infrastructure/Shop.Infrastructure.csproj src/Shop.Inf  0.0s[0m
+[0m[34m => CACHED [build  7/10] COPY src/Shop.Api/Shop.Api.csproj src/Shop.Api/                       0.0s[0m
+[0m[34m => CACHED [build  8/10] RUN dotnet restore src/Shop.Api                                       0.0s[0m
+[0m[34m => [build  9/10] COPY src/ src/                                                               0.0s[0m
+[0m[34m => [build 10/10] RUN dotnet publish src/Shop.Api -c Release -o /app --no-restore              6.1s[0m
+[0m[34m => CACHED [final 2/3] WORKDIR /app                                                            0.0s[0m
+[0m[34m => [final 3/3] COPY --from=build /app ./                                                      0.0s[0m
+[0m[34m => exporting to image                                                                         2.3s[0m
+[0m[34m => => exporting layers                                                                        1.9s[0m
+[0m[34m => => exporting manifest sha256:62dbdc4e28fa8acf64eada36b7a3630ef0de485f8aedc8faa08080fc9fde  0.0s[0m
+[0m[34m => => exporting config sha256:5724b52c2fb83613ed4f75908b5444d278700c9279d2b713b3b7b09f3604ba  0.0s[0m
+[0m[34m => => exporting attestation manifest sha256:f09757e9319598756ec6af8e62c16d7c9d6e08eb52094ff9  0.0s[0m
+[0m[34m => => exporting manifest list sha256:75d98638656337167c6317411fd21be2762776540ff2de42de5e9ca  0.0s[0m
+[0m[34m => => naming to docker.io/library/shop-api:1.0                                                0.0s[0m
+[0m[34m => => unpacking to docker.io/library/shop-api:1.0                                             0.3s[0m

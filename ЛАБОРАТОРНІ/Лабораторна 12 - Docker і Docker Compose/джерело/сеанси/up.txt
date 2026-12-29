@@ -1,0 +1,13 @@
+PS> docker compose config --services
+db
+api
+PS> docker compose up -d --wait
+[+] up 4/4
+ ✔ Network shop_default Created                                                                                                   0.0s
+ ✔ Volume shop_db-data  Created                                                                                                   0.0s
+ ✔ Container shop-db-1  Healthy                                                                                                   2.4s
+ ✔ Container shop-api-1 Healthy                                                                                                   6.4s
+PS> docker compose ps
+NAME         IMAGE                COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+shop-api-1   shop-api:1.0         "dotnet Shop.Api.dll"    api       6 seconds ago   Up 5 seconds (healthy)   0.0.0.0:5080->8080/tcp
+shop-db-1    postgres:18-alpine   "docker-entrypoint.s…"   db        6 seconds ago   Up 6 seconds (healthy)   5432/tcp

@@ -1,0 +1,4 @@
+PS> docker build -t shop-api:naive .
+[+] Building 29.4s (10/10) FINISHED                                                  docker:default
+ => [3/5] COPY . .                                                                             0.0s
+ => [4/5] RUN dotnet publish src/Shop.Api -c Release -o /app                                  17.7s

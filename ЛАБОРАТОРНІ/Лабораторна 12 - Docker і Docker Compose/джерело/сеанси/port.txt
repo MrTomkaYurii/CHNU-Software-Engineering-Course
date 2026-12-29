@@ -1,0 +1,13 @@
+PS> docker run -d --name web2 -p 8088:80 nginx:alpine
+84ac8d6d46e3f5b937a5e0064e3bd38083209626b8868d625fee5c12c6f02bac
+docker: Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint web2 (20c3be6b820879d5072c0659dfc5d7bd182b2b4b917d0bf44a24b9272a625a55): Bind for 0.0.0.0:8088 failed: port is already allocated
+
+Run 'docker run --help' for more information
+PS> docker ps -a --format 'table {{.Names}}\t{{.Status}}\t{{.Ports}}'
+NAMES              STATUS                      PORTS
+web2               Created
+web                Up 17 seconds               0.0.0.0:8088->80/tcp
+distracted_gauss   Exited (0) 23 seconds ago
+PS> docker rm -f web web2
+web
+web2

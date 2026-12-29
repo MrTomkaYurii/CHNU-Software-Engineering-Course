@@ -1,0 +1,9 @@
+PS> docker run -d --name web -p 8088:80 nginx:alpine
+a738cda83cc126f69fee42ecd6ca01c7fd99c075d518a895725f414510147041
+PS> docker ps --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}'
+NAMES     IMAGE          STATUS                  PORTS
+web       nginx:alpine   Up Less than a second   0.0.0.0:8088->80/tcp
+PS> (Invoke-WebRequest http://localhost:8088 -UseBasicParsing).StatusCode
+200
+PS> docker logs web --tail 1
+172.17.0.1 - - [27/Dec/2026:03:24:33 +0000] "GET / HTTP/1.1" 200 896 "-" "Mozilla/5.0 (Linux; Ubuntu 24.04.5 LTS; ) PowerShell/7.6.11" "-"

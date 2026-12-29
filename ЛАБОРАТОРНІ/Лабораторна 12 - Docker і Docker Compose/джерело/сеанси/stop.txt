@@ -1,0 +1,17 @@
+PS> docker compose stop db
+[+] stop 1/1
+ ✔ Container shop-db-1 Stopped                                                                              0.1s
+PS> docker compose ps --format 'table {{.Name}}\t{{.Status}}\t{{.Ports}}'
+NAME         STATUS                      PORTS
+shop-api-1   Up 49 seconds (unhealthy)   0.0.0.0:5080->8080/tcp
+PS> (Invoke-WebRequest http://localhost:5080/health/live -UseBasicParsing).StatusCode
+200
+PS> (Invoke-WebRequest http://localhost:5080/health/ready -UseBasicParsing).StatusCode
+Invoke-WebRequest: Unhealthy
+PS> docker compose start db --wait
+[+] start 1/1
+ ✔ Container shop-db-1 Healthy                                                                              1.7s
+PS> docker compose ps --format 'table {{.Name}}\t{{.Status}}\t{{.Ports}}'
+NAME         STATUS                        PORTS
+shop-api-1   Up About a minute (healthy)   0.0.0.0:5080->8080/tcp
+shop-db-1    Up 14 seconds (healthy)       5432/tcp

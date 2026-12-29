@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Npgsql.DependencyInjection" Version="10.0.4" />
+  </ItemGroup>
+  <!-- Під'єднайте ядро вашої теми з частини Б лабораторної 8:
+  <ItemGroup>
+    <ProjectReference Include="..\ВашаНазва.Application\ВашаНазва.Application.csproj" />
+  </ItemGroup> -->
+</Project>

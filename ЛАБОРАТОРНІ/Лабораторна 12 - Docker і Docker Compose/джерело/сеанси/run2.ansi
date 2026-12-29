@@ -1,0 +1,10 @@
+[1;34mPS>[0m docker run -d --name shop -p 5080:8080 -e Jwt__Key=try-only-try-only-try-only-try-only-2026 shop-api:1.0
+[0ma062669b0a68bd946596367c6046b4be701382423e8a710ce36baf23727398c0[0m
+[1;34mPS>[0m docker ps -a --format 'table {{.Names}}\t{{.Status}}\t{{.Ports}}'
+[0mNAMES              STATUS                       PORTS[0m
+[0mshop               Exited (139) 2 seconds ago[0m
+[0mdistracted_gauss   Exited (0) 3 minutes ago[0m
+[1;34mPS>[0m docker logs shop
+[0mUnhandled exception. Microsoft.Data.Sqlite.SqliteException (0x80004005): SQLite Error 14: 'unable to open database file'.[0m
+[1;34mPS>[0m docker rm shop
+[0mshop[0m

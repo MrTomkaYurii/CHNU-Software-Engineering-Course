@@ -1,0 +1,14 @@
+PS> docker compose down -v
+[+] down 4/4
+ ✔ Container shop-api-1 Removed                                                                                                                                                                                                             0.2s
+ ✔ Container shop-db-1  Removed                                                                                                                                                                                                             0.1s
+ ✔ Volume shop_db-data  Removed                                                                                                                                                                                                             0.1s
+ ✔ Network shop_default Removed                                                                                                                                                                                                             0.2s
+PS> docker compose up -d --wait
+[+] up 4/4
+ ✔ Network shop_default Created                                                                                                                                                                                                             0.0s
+ ✔ Volume shop_db-data  Created                                                                                                                                                                                                             0.0s
+ ✔ Container shop-db-1  Healthy                                                                                                                                                                                                             2.4s
+ ✔ Container shop-api-1 Healthy                                                                                                                                                                                                             6.4s
+PS> (Invoke-RestMethod "http://localhost:5080/api/orders/Z-0001?phone=%2B380501234567").state
+Invoke-RestMethod: {"type":"https://tools.ietf.org/html/rfc9110#section-15.5.5","title":"Не знайдено","status":404,"detail":"Замовлення «Z-0001» не знайдено","traceId":"00-29044cb66ac33fd96a0b524cdc73ffd9-2e186d904fa04167-00"}

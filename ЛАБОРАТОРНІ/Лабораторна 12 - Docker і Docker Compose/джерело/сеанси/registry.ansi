@@ -1,0 +1,27 @@
+[1;34mPS>[0m docker run -d --name registry -p 5001:5000 registry:3
+[0m50100e750ad4387d9d01c9aa96ff9f2f8bd42d703d012ca0b9cca2416d097d80[0m
+[1;34mPS>[0m docker tag shop-api:1.0 localhost:5001/shop-api:1.0
+[1;34mPS>[0m docker push localhost:5001/shop-api:1.0
+[0mThe push refers to repository [localhost:5001/shop-api][0m
+[0m881fc932939e: Pushed[0m
+[0mf26b690fb2df: Pushed[0m
+[0m8b8979463384: Pushed[0m
+[0m6f82a0846c58: Pushed[0m
+[0m674978717d92: Pushed[0m
+[0m402a5917e968: Pushed[0m
+[0m44136fa355b3: Pushed[0m
+[0md4167d29b80a: Pushed[0m
+[0m3aa14b4fd3b4: Pushed[0m
+[0me71f05fc16a3: Pushed[0m
+[0m1.0: digest: sha256:a4da3ac85918f14ee5f7b2d758fba13e1a6b084fde761d7f5978d94e9c8b29d8 size: 856[0m
+[1;34mPS>[0m docker rmi localhost:5001/shop-api:1.0
+[0mUntagged: localhost:5001/shop-api:1.0[0m
+[1;34mPS>[0m docker pull localhost:5001/shop-api:1.0
+[0m1.0: Pulling from shop-api[0m
+[0mDigest: sha256:a4da3ac85918f14ee5f7b2d758fba13e1a6b084fde761d7f5978d94e9c8b29d8[0m
+[0mStatus: Downloaded newer image for localhost:5001/shop-api:1.0[0m
+[0mlocalhost:5001/shop-api:1.0[0m
+[1;34mPS>[0m docker rmi localhost:5001/shop-api:1.0
+[0mUntagged: localhost:5001/shop-api:1.0[0m
+[1;34mPS>[0m docker rm -f registry
+[0mregistry[0m
