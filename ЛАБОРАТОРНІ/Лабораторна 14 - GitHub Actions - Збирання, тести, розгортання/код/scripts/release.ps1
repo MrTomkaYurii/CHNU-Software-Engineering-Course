@@ -1,4 +1,4 @@
-<# Записує в гілку production, яка версія має працювати: маніфести цієї версії та її образ.
+﻿<# Записує в гілку production, яка версія має працювати: маніфести цієї версії та її образ.
    Кластера не торкається. Зміну забирає сценарій agent.ps1 на комп'ютері з кластером.
    ./scripts/release.ps1 -Image ghcr.io/ваш-логін/shop-api -Version 1.7.0 #>
 param(
@@ -12,7 +12,8 @@ if ($Version -notmatch '^\d+\.\d+\.\d+$') { throw "Версія має вигл�
 docker pull --quiet "${Image}:$Version"
 if ($LASTEXITCODE) { throw "У реєстрі немає ${Image}:$Version" }
 $exact = docker inspect --format '{{index .RepoDigests 0}}' "${Image}:$Version"
-$labels = docker inspect --format '{{json .Config.Labels}}' "${Image}:$Version" | ConvertFrom-Json
+$labels = docker inspect --format '{{json .Config.Labels}}' "${Image}:$Version" |
+    ConvertFrom-Json
 $commit = $labels.'org.opencontainers.image.revision'
 $digest = $exact.Split('@')[1]
 if (-not $commit) { throw 'В образі не записано, з якого коміту його зібрано' }
@@ -32,7 +33,8 @@ try {
     if ($LASTEXITCODE) { throw "Коміту $commit немає в цій копії репозиторію" }
     $file = Join-Path $work 'k8s/30-api.yaml'
     $text = [IO.File]::ReadAllText($file)
-    [IO.File]::WriteAllText($file, ($text -replace '(image: )\S*shop-api\S*', "`${1}${Image}:$Version@$digest"))
+    $text = $text -replace '(image: )\S*shop-api\S*', "`${1}${Image}:$Version@$digest"
+    [IO.File]::WriteAllText($file, $text)
     git -C $work add --all
     git -C $work diff --cached --quiet
     if (-not $LASTEXITCODE) { Write-Host "У $Branch уже записано $Version"; return }

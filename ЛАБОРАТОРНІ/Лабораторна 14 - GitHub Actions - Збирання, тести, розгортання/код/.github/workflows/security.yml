@@ -1,4 +1,4 @@
-# Перевірки безпеки. Окремо від CI: частину корисно запускати за розкладом навіть без змін у коді.
+# Перевірки безпеки. Окремо від CI: їх корисно запускати за розкладом і без змін у коді.
 name: Безпека
 on:
   pull_request:
@@ -39,7 +39,7 @@ jobs:
     name: CodeQL, ${{ matrix.language }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
-    permissions: { contents: read, security-events: write }                # записати знахідки
+    permissions: { contents: read, security-events: write }     # записати знахідки
     strategy:
       fail-fast: false
       matrix:

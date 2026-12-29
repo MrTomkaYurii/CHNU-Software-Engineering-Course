@@ -12,7 +12,7 @@ S = {
 ''',
 'nu1004': '''
 ! cd /tmp/try14; git checkout -q -- .; dotnet restore -v q >/dev/null; git add -A; git -c user.name=t -c user.email=t@t commit -qm y; sed -i 's/Extensions" Version="12.2.0"/Extensions" Version="12.1.1"/' src/Shop.Application/Shop.Application.csproj; git diff --stat | grep -q csproj
->> dotnet restore --locked-mode ~ NU1004|error
+>> dotnet restore --locked-mode ~ src/Shop.Application/.*NU1004|failed
 ! cd /tmp/try14; git checkout -q -- .
 ''',
 'redtest': '''
@@ -34,4 +34,4 @@ S = {
 > docker inspect shop-api:1.9.0 --format '{{json .Config.Labels}}'
 ''',
 }
-for n in sys.argv[1:]: session(n, S[n], C)
+for n in sys.argv[1:]: session(n, S[n], C, 400 if n == 'nu1004' else 128)

@@ -1,4 +1,4 @@
-<# Застосовує маніфести до кластера, чекає готовності, а в разі невдачі повертає попередню версію.
+﻿<# Застосовує маніфести, чекає готовності, а в разі невдачі повертає попередню версію.
    ./scripts/deploy.ps1                                         теку k8s як є
    ./scripts/deploy.ps1 -Image shop-api:1.7.0                   з іншим образом
    Код завершення не нуль, якщо нова версія не запрацювала. #>
@@ -17,12 +17,13 @@ if ($Image) {                                    # образ міняємо в 
     Copy-Item $Manifests $copy -Recurse -Force
     foreach ($file in Get-ChildItem $copy -Filter *.yaml) {
         $text = [IO.File]::ReadAllText($file.FullName)
-        [IO.File]::WriteAllText($file.FullName, ($text -replace '(image: )\S*shop-api\S*', "`${1}$Image"))
+        $text = $text -replace '(image: )\S*shop-api\S*', "`${1}$Image"
+        [IO.File]::WriteAllText($file.FullName, $text)
     }
     $Manifests = $copy
 }
 
-$how = if (Test-Path "$Manifests/kustomization.yaml") { '-k' } else { '-f' }     # завдання 2 лабораторної 13
+$how = if (Test-Path "$Manifests/kustomization.yaml") { '-k' } else { '-f' }   # Kustomize?
 k apply $how $Manifests
 if ($LASTEXITCODE) { throw 'Маніфести не застосовано' }
 k rollout status statefulset/db "--timeout=${Timeout}s"
@@ -31,7 +32,8 @@ if (-not $LASTEXITCODE) { k rollout status deployment/api "--timeout=${Timeout}s
 if ($LASTEXITCODE) {
     Write-Host 'Нова версія не стала готовою. Ось чому:' -ForegroundColor Red
     k get pods
-    $sick = k get pods -l app=api --sort-by=.metadata.creationTimestamp -o name | Select-Object -Last 1
+    $sick = k get pods -l app=api --sort-by=.metadata.creationTimestamp -o name |
+        Select-Object -Last 1                    # наймолодша копія
     k events --for $sick --types=Warning
     k logs $sick --tail 15                       # немає журналу: контейнер навіть не стартував
     k rollout undo deployment/api                # для першого розгортання повертати нема чого

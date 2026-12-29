@@ -22,7 +22,7 @@ class Lab(G.Doc):
     HEAD = 'Лабораторна робота 14. GitHub Actions: збирання, тести, розгортання'; SUB = 'Блок Г. Випуск і супровід. Лекція 16'; pages = None
     def cover(s, subject):
         s.head = s.HEAD; s.d.core_properties.title = s.head; s.d.sections[0].header.paragraphs[0].text = 'ТСПП · ' + s.head
-        s.d.styles['Код'].font.size = G.Pt(8.5)
+        s.d.styles['Код'].font.size = G.Pt(8)
         f = s.mk('Назва файлу'); s.font(f, 10.5, True, color=G.NAVY); s.par(f, 8, 3, 0, 0, G.AL.LEFT, True)
         super().cover(subject)
     def runs(s, p, t):

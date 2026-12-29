@@ -78,8 +78,8 @@ for x, t, c, S, res, rc in ((.1, 'Звичайне завдання після �
 f.save('gate')
 
 # 6 дві невдачі, два повернення
-f = F(17, 8.6)
-for y, t, c, S in ((4.55, 'Нова версія не стає готовою', 'o', [('agent.ps1\nзастосував 1.8.0', 'w'), ('За 120 с жодної\nготової нової копії', 'O'), ('rollout undo:\nстарі копії не\nпереставали працювати', 'G'), ('Виправити причину,\nповторити', 'B')]),
+f = F(17, 8.9)
+for y, t, c, S in ((4.6, 'Нова версія не стає готовою', 'o', [('agent.ps1\nзастосував 1.8.0', 'w'), ('За 120 с жодної\nготової нової копії', 'O'), ('rollout undo:\nстарі копії не\nпереставали працювати', 'G'), ('Виправити причину,\nповторити', 'B')]),
                    (.15, 'Нова версія готова, але погана', 'p', [('agent.ps1\nзастосував 1.9.0', 'w'), ('Усі перевірки зелені,\nскаржаться покупці', 'P'), ('Людина: Run workflow,\nверсія 1.8.0,\nдозвіл', 'G'), ('git revert у main,\nінакше наступне злиття\nповерне ваду', 'B')])):
     f.box(.1, y, 16.8, 4.2, '', c, r=.08); f.text(.4, y + 3.75, t, 11, True, NAVY, ha='left')
     for i, (s, k) in enumerate(S):
@@ -92,6 +92,6 @@ def place(n, what, see, h=6.2):
     f = F(16, h); f.box(.15, .15, 15.7, h - .3, '', 'n', dash=True, r=.1); f.text(8, h - .85, f'МІСЦЕ ДЛЯ ЗНІМКА {n}', 13, True, NAVY); f.text(8, h - 1.75, what, 11, True); f.text(8, (h - 2.2) / 2 + .1, see, 10.5, color=GR); f.save(f'znimok{n}')
 place(1, 'Запит із червоним завданням «Дозвіл на злиття»', 'Видно: перелік перевірок під запитом, червоні рядки tests і gate,\nнапис Merging is blocked, кнопка злиття неактивна.')
 place(2, 'Settings → Environments → production', 'Видно: Required reviewers з логіном, знятий прапорець\nAllow administrators to bypass, гілка main\nу розділі Deployment branches and tags.')
-place(3, 'Запуск CI, який чекає на дозвіл', 'Видно: граф завдань, жовтий стан Waiting біля\n«Робоче середовище» і відкрите вікно Review deployments\nз кнопками Reject та Approve and deploy.')
-place(4, 'Пакет shop-api на GitHub', 'Видно: сторінку Packages → shop-api, тег 1.N.0, позначку Public,\nпосилання на репозиторій.')
+place(4, 'Запуск CI, який чекає на дозвіл', 'Видно: граф завдань, жовтий стан Waiting біля\n«Робоче середовище» і відкрите вікно Review deployments\nз кнопками Reject та Approve and deploy.')
+place(3, 'Пакет shop-api на GitHub', 'Видно: сторінку Packages → shop-api, тег 1.N.0, позначку Public,\nпосилання на репозиторій.')
 print('\n'.join(L.BAD) or 'рисунки без зауважень')
