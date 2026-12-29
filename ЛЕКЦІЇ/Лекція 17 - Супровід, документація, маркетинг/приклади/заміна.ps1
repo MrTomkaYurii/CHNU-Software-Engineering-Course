@@ -25,3 +25,5 @@ try {
     Use-Step 1; Show 1
 }
 finally { Stop-Apps }
+Title 'Звірка залишків після перенесення: стара система, нова система'
+dotnet run tools/reconcile.cs '--' data/залишки-стара.csv data/залишки-нова.csv; "код виходу $LASTEXITCODE"
