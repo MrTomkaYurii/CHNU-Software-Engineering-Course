@@ -1,0 +1,12 @@
+PS C:\tspp\shop> dotnet test tests/Shop.UiTests --filter "OrderTests" --logger "console;verbosity=normal"
+VSTest version 18.0.2 (x64)
+Starting test execution, please wait...
+  Passed OrderTests.Order_MoreThanInStock_NamesShortage [2 s]
+  Passed OrderTests.Payment_RejectedThenApproved_OrderIsPaid [1 s]
+  Passed OrderTests.Order_CancelledByBuyer_ShowsCancelledAndNoPayment [1 s]
+  Passed OrderTests.Order_WrongPhone_ExplainsAndKeepsCart [971 ms]
+  Passed OrderTests.Order_PaidInBank_ShowsPickupCode [1 s]
+Test Run Successful.
+Total tests: 5
+     Passed: 5
+ Total time: 11.8094 Seconds
