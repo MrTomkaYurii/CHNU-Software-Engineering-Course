@@ -13,6 +13,7 @@ $runs = foreach ($file in Get-ChildItem $Results -Recurse -Filter *.trx) {
             Test     = $r.testName -replace '^Shop\.UiTests\.|\(_: \d+\)$', ''   # повтори разом
             Browser  = $browser
             Passed   = $r.outcome -eq 'Passed'
+            Started  = "$($r.startTime)"
             Seconds  = [TimeSpan]::Parse($r.duration).TotalSeconds
             Message  = "$($r.Output.ErrorInfo.Message)"
             Place    = if ("$($r.Output.ErrorInfo.StackTrace)" -match '(\w+Tests\.cs):line (\d+)') {
@@ -67,13 +68,15 @@ Add '</tr>'
 foreach ($group in $runs | Group-Object Test | Sort-Object Name) {
     Add "<tr><td>$(Html $group.Name)</td>"
     foreach ($b in $browsers) {
-        $mine = @($group.Group | Where-Object Browser -eq $b)
+        $mine = @($group.Group | Where-Object Browser -eq $b | Sort-Object Started)
         $lost = @($mine | Where-Object { -not $_.Passed }).Count
+        $first = if ($lost -and $mine[0].Passed -eq $false) { ', зокрема найперший' }
         $time = ($mine | Measure-Object Seconds -Average).Average
         if (-not $mine) { Add '<td></td>' }
         elseif ($mine.Count -gt 1) {
             $kind = if ($lost) { 'bad' } else { 'ok' }
-            Add ("<td class='{0}'>упав {1} із {2}, по {3:n1} с</td>" -f $kind, $lost, $mine.Count, $time)
+            Add ("<td class='{0}'>упав {1} із {2}{4}, по {3:n1} с</td>" -f
+                $kind, $lost, $mine.Count, $time, $first)
         }
         elseif ($lost) { Add ("<td class='bad'>упав, {0:n1} с</td>" -f $time) }
         else { Add ("<td class='ok'>пройшов, {0:n1} с</td>" -f $time) }
