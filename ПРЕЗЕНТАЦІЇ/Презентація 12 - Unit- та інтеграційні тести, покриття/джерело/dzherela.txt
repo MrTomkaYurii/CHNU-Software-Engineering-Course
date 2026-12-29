@@ -1,0 +1,38 @@
+[1] Freeman S., Pryce N. Growing Object-Oriented Software, Guided by Tests. Boston : Addison-Wesley, 2009. 384 p.
+[2] Feathers M. Working Effectively with Legacy Code. Upper Saddle River : Prentice Hall, 2004. 456 p.
+[3] Nagappan N., Maximilien E. M., Bhat T., Williams L. Realizing Quality Improvement Through Test Driven Development. Empirical Software Engineering. 2008. Vol. 13, no. 3. P. 289–302.
+[4] Khorikov V. Unit Testing: Principles, Practices, and Patterns. Shelter Island : Manning, 2020. 304 p.
+[5] Moq: SponsorLink. Обговорення в репозиторії devlooped/moq, серпень 2023. URL: https://github.com/devlooped/moq/issues/1372.
+[6] Meszaros G. xUnit Test Patterns: Refactoring Test Code. Upper Saddle River : Addison-Wesley, 2007. 883 p.
+[7] Fowler M. Mocks Aren't Stubs. 2007. URL: https://martinfowler.com/articles/mocksArentStubs.html.
+[8] Testing against your production database system; Choosing a testing strategy. EF Core documentation. URL: https://learn.microsoft.com/ef/core/testing/.
+[9] Yuan D. et al. Simple Testing Can Prevent Most Critical Failures. 11th USENIX Symposium on Operating Systems Design and Implementation (OSDI 14). 2014. P. 249–265.
+[10] Miller J. C., Maloney C. J. Systematic Mistake Analysis of Digital Computer Programs. Communications of the ACM. 1963. Vol. 6, no. 2. P. 58–63.
+[11] How SQLite Is Tested. URL: https://www.sqlite.org/testing.html.
+[12] Arguelles C., Ivanković M., Bender A. Code Coverage Best Practices. Google Testing Blog, 2020. URL: https://testing.googleblog.com/2020/08/code-coverage-best-practices.html.
+[13] Inozemtseva L., Holmes R. Coverage Is Not Strongly Correlated with Test Suite Effectiveness. Proc. 36th ICSE. New York : ACM, 2014. P. 435–445.
+[14] DeMillo R. A., Lipton R. J., Sayward F. G. Hints on Test Data Selection: Help for the Practicing Programmer. Computer. 1978. Vol. 11, no. 4. P. 34–41.
+[15] Just R. et al. Are Mutants a Valid Substitute for Real Faults in Software Testing? Proc. 22nd ACM SIGSOFT FSE. New York : ACM, 2014. P. 654–665.
+[16] Petrović G., Ivanković M. State of Mutation Testing at Google. Proc. 40th ICSE: Software Engineering in Practice. New York : ACM, 2018. P. 163–171.
+[17] Beck K. Test-Driven Development: By Example. Boston : Addison-Wesley, 2002. 240 p.
+[18] North D. Introducing BDD. 2006. URL: https://dannorth.net/introducing-bdd/.
+[19] Micco J. Flaky Tests at Google and How We Mitigate Them. Google Testing Blog, 2016. URL: https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html.
+[20] Fucci D. et al. A Dissection of the Test-Driven Development Process. IEEE Transactions on Software Engineering. 2017. Vol. 43, no. 7. P. 597–614.
+[21] Fowler M. Is TDD Dead? 2014. URL: https://martinfowler.com/articles/is-tdd-dead/.
+[22] Winters T., Manshreck T., Wright H. Software Engineering at Google. Sebastopol : O'Reilly, 2020. Ch. 11. URL: https://abseil.io/resources/swe-book/html/ch11.html.
+[23] Claessen K., Hughes J. QuickCheck: A Lightweight Tool for Random Testing of Haskell Programs. Proc. 5th ACM SIGPLAN ICFP. New York : ACM, 2000. P. 268–279.
+[24] Arts T., Hughes J., Norell U., Svensson H. Testing AUTOSAR Software with QuickCheck. 2015 IEEE Eighth ICST Workshops. 2015. P. 1–4.
+[25] Приклади до лекції 12: застосунок Orders. Репозиторій курсу, гілка lecture/12-unit-integration-tests, тека «приклади».
+[26] xUnit.net documentation. URL: https://xunit.net/.
+[27] Integration tests in ASP.NET Core. Microsoft. URL: https://learn.microsoft.com/aspnet/core/test/integration-tests.
+[28] Nottingham M., Wilde E., Dalal S. Problem Details for HTTP APIs. RFC 9457. IETF, 2023. URL: https://www.rfc-editor.org/rfc/rfc9457.
+[29] Breaking changes in .NET 11. Microsoft. URL: https://learn.microsoft.com/dotnet/core/compatibility/11.
+[30] Testcontainers for .NET. URL: https://dotnet.testcontainers.org/.
+[31] Newman: command-line collection runner for Postman. URL: https://github.com/postmanlabs/newman.
+[32] Stryker.NET. URL: https://stryker-mutator.io/docs/stryker-net/introduction/.
+[33] Larman C., Basili V. R. Iterative and Incremental Development: A Brief History. Computer. 2003. Vol. 36, no. 6. P. 47–56.
+[34] Лабораторні роботи 8 і 9 курсу. Репозиторій курсу, гілки lab/08-unit-tests та lab/09-integration-tests-coverage.
+[35] ISTQB Certified Tester Foundation Level Syllabus. Version 4.0.1. 2024. URL: https://istqb.org/.
+[36] Moq: Quickstart. URL: https://github.com/devlooped/moq/wiki/Quickstart.
+[37] NSubstitute: documentation. URL: https://nsubstitute.github.io/help.html.
+[38] Умови пакетів FluentAssertions, AwesomeAssertions, AutoMapper, MediatR, Shouldly на сторінках NuGet. URL: https://www.nuget.org/.
