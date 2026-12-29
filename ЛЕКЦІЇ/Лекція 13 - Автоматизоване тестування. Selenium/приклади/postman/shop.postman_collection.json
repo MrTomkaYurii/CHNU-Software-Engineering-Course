@@ -1,0 +1,250 @@
+{
+  "info": {
+    "name": "Крамниця: порядок скриптів і схема",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "site",
+      "value": "http://127.0.0.1:5600"
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "console.log(\"1 перед: колекція\");"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "console.log(\"4 після: колекція\");",
+          "pm.test(\"швидше за 500 мс\", () => pm.expect(pm.response.responseTime).to.be.below(500));"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "Замовлення",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "console.log(\"2 перед: тека\");"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "console.log(\"5 після: тека\");"
+            ]
+          }
+        }
+      ],
+      "item": [
+        {
+          "name": "Покласти чай",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log(\"3 перед: запит\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log(\"6 після: запит\");",
+                  "pm.test(\"код 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{site}}/api/cart/add/TEA",
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "Оформити",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"код 200\", () => pm.response.to.have.status(200));",
+                  "const schema = {",
+                  "  type: \"object\",",
+                  "  required: [\"number\", \"phone\", \"state\", \"total\"],",
+                  "  properties: { number: { type: \"string\", pattern: \"^A-[0-9]+$\" }, total: { type: \"number\", minimum: 0 },",
+                  "                state: { enum: [\"Оформлене\", \"Оплачене\", \"Скасоване\"] } }",
+                  "};",
+                  "pm.test(\"будова відповіді\", () => pm.response.to.have.jsonSchema(schema));",
+                  "pm.test(\"сума 200\", () => pm.expect(pm.response.json().total).to.eql(200));",
+                  "pm.collectionVariables.set(\"number\", pm.response.json().number);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{site}}/api/orders",
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"phone\": \"+380501234567\", \"storeId\": 1, \"payment\": \"cash\", \"gift\": false }"
+            }
+          }
+        },
+        {
+          "name": "Хибний телефон",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"код 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"пояснення\", () => pm.expect(pm.response.json().error).to.include(\"+380\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{site}}/api/orders",
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"phone\": \"123\", \"storeId\": 1, \"payment\": \"cash\", \"gift\": false }"
+            }
+          }
+        },
+        {
+          "name": "Порожній кошик",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"код 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"пояснення\", () => pm.expect(pm.response.json().error).to.eql(\"Кошик порожній\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{site}}/api/orders",
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"phone\": \"+380501234567\", \"storeId\": 1, \"payment\": \"cash\", \"gift\": false }"
+            }
+          }
+        },
+        {
+          "name": "Скасувати",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"код 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{site}}/api/orders/{{number}}"
+          }
+        },
+        {
+          "name": "Перевірити стан",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"скасоване\", () => pm.expect(pm.response.json().find(o => o.number === pm.collectionVariables.get(\"number\")).state).to.eql(\"Скасоване\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{site}}/api/orders"
+          }
+        },
+        {
+          "name": "Скасувати чуже",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"код 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{site}}/api/orders/A-1"
+          }
+        }
+      ]
+    }
+  ]
+}

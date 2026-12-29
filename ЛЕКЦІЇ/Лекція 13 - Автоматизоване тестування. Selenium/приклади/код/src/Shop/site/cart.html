@@ -1,0 +1,39 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><title>Кошик</title><link rel="stylesheet" href="/site.css"></head>
+<body><header></header><main><h1>Кошик</h1>
+<table data-testid="cart"><thead><tr><th>Товар</th><th>Ціна</th><th>Кількість</th><th></th></tr></thead><tbody></tbody></table>
+<p>До сплати: <b data-testid="total">0</b> грн</p>
+<form novalidate>
+<label>Телефон <input id="phone" name="phone" placeholder="+380"></label>
+<label>Пункт видачі <select id="store" name="store"><option value="">Оберіть</option><option value="1">Чернівці, Головна 45</option><option value="2">Чернівці, Руська 12</option></select></label>
+<fieldset><legend>Оплата</legend><label><input type="radio" name="payment" value="cash" checked> Під час отримання</label><label><input type="radio" name="payment" value="card"> Карткою зараз</label></fieldset>
+<label><input type="checkbox" id="gift"> Подарункове пакування</label>
+<label>Файл із побажаннями <input type="file" id="file"></label><p data-testid="file-name"></p>
+<button type="submit" data-testid="place">Оформити</button>
+</form><p data-testid="message" role="status"></p><div id="pay"></div></main>
+<script src="/site.js"></script><script>
+async function draw() {
+  const c = await header();
+  $("tbody").innerHTML = c.lines.map(l => `<tr data-sku="${l.key}"><td>${l.name}</td><td>${l.price}</td><td><input type="number" min="1" max="99" value="${l.quantity}" style="width:80px" aria-label="Кількість ${l.name}"></td><td><button type="button" class="second">Прибрати</button></td></tr>`).join("");
+  $("[data-testid=total]").textContent = c.total;
+  document.querySelectorAll("tbody tr").forEach(r => {
+    r.querySelector("input").onchange = async e => { await post("/api/cart", { sku: r.dataset.sku, quantity: +e.target.value }); draw(); };
+    r.querySelector("button").onclick = async () => { await post("/api/cart", { sku: r.dataset.sku, quantity: 0 }); draw(); };
+  });
+}
+$("#file").onchange = e => $("[data-testid=file-name]").textContent = "Додано: " + e.target.files[0].name;
+const say = (t, c) => { const m = $("[data-testid=message]"); m.textContent = t; m.className = c; };
+async function place(payment) {
+  const r = await post("/api/orders", { phone: $("#phone").value, storeId: +$("#store").value, payment, gift: $("#gift").checked });
+  const o = await r.json();
+  if (!r.ok) return say(o.error, "error");
+  say(`Замовлення ${o.number} прийнято`, "ok"); $("#pay").innerHTML = ""; draw();
+}
+$("form").onsubmit = e => {
+  e.preventDefault();
+  if (!$("#store").value) return say("Оберіть пункт видачі", "error");
+  const payment = $("[name=payment]:checked").value;
+  if (payment === "card") { say("Підтвердьте оплату у вікні банку", ""); $("#pay").innerHTML = `<iframe name="bank" src="/bank"></iframe>`; } else place(payment);
+};
+addEventListener("message", e => { if (e.data === "paid") place("card"); });
+draw();
+</script></body></html>

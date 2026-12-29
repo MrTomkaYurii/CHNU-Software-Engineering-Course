@@ -1,0 +1,9 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><title>Мої замовлення</title><link rel="stylesheet" href="/site.css"></head>
+<body><header></header><main><h1>Мої замовлення</h1><table id="orders"><thead><tr><th>Номер</th><th>Телефон</th><th>Сума</th><th>Стан</th><th></th></tr></thead><tbody></tbody></table></main>
+<script src="/site.js"></script><script>
+async function draw() {
+  header(); const list = await get("/api/orders");
+  $("tbody").innerHTML = list.map(o => `<tr><td>${o.number}</td><td>${o.phone}</td><td>${o.total}</td><td>${o.state}</td><td>${o.state === "Скасоване" ? "" : `<button class="second">Скасувати</button>`}</td></tr>`).join("");
+  document.querySelectorAll("tbody button").forEach(b => b.onclick = async () => { const n = b.closest("tr").cells[0].textContent; if (confirm(`Скасувати замовлення ${n}?`)) { await fetch("/api/orders/" + n, { method: "DELETE" }); draw(); } });
+}
+draw();</script></body></html>
