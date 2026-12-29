@@ -1,5 +1,5 @@
 # Робоче середовище. Викликає ci.yml після публікації або людина:
-# Actions, «Розгортання», Run workflow, версія. Стара версія на цьому місці і є відкочуванням.
+# Actions, «Розгортання», Run workflow, версія. Стара версія на цьому місці і є відкатом.
 name: Розгортання
 on:
   workflow_call:
@@ -16,7 +16,7 @@ jobs:
     name: Робоче середовище
     runs-on: ubuntu-24.04
     timeout-minutes: 5
-    environment: production               # тут конвеєр чекає на погодження людини
+    environment: production               # тут конвеєр чекає на дозвіл людини
     concurrency:                          # двоє розгортань водночас не буває
       group: production
       cancel-in-progress: false
