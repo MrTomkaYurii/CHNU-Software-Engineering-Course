@@ -104,5 +104,5 @@ $ mount -t overlay overlay -o lowerdir=/box/lower,upperdir=/box/upper,\\
     s.rings(2.95, 4.05, [(2.4, "AppArmor / SELinux", 'grayL', 'gray'), (1.85, "seccomp", 'blueL', 'blue'), (1.32, "можливості", 'white', 'blue'), (.78, "процес", 'orangeL', 'orange')], 16)
     s.table([["Огорожа", "Що стримує", "Типово в Docker"], ["**Можливості** (capabilities)", "Частини прав root: час, модулі ядра, чужі процеси", "14 з кількох десятків"], ["**Seccomp**", "Небезпечні системні виклики", "Заборонено ≈ 44 з понад 300"], ["**AppArmor, SELinux**", "Доступ до файлів і дій, хоч би хто запустив", "Загальний профіль"]], [2.3, 3.5, 2.1], x=5.75, w=7.03, h=2.7, pt=17, bold1=False)
     s.win(5.75, 4.4, 7.03, """$ docker run --cap-drop ALL --read-only \\
-    --security-opt no-new-privileges shop-api:1.0""", None, pt=16)
+    --security-opt no-new-privileges kramnytsia/shop-api:1.0""", None, pt=16)
     s.stack(5.75, 5.4, 7.03, 1.37, [C('warn', "`--privileged`", "Знімає **всі** огорожі. Потрібен для Docker у Docker і подібного. Для звичайної програми шукайте іншу інструкцію.")], maxpt=17.5)

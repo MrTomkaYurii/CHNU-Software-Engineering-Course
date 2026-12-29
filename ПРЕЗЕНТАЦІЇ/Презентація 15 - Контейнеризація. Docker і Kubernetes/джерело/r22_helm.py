@@ -18,7 +18,7 @@ def build(d):
     s.win(X0, 2.8, 6.3, """spec:
 !  replicas: {{ .Values.api.replicas }}
   …
-!      image: shop-api:{{ .Values.version }}
+!      image: kramnytsia/shop-api:{{ .Values.version }}
   …
 !{{- if .Values.autoscaling.enabled }}
 kind: HorizontalPodAutoscaler
@@ -69,7 +69,7 @@ REVISION   STATUS       DESCRIPTION
     s.win(4.5, Y0, 8.28, """# prod/kustomization.yaml: поверх основи
 resources: [../base]
 !namespace: shop-prod
-!images:   [{ name: shop-api, newTag: "1.1" }]
+!images:   [{ name: kramnytsia/shop-api, newTag: "1.1" }]
 !replicas: [{ name: api, count: 5 }]
 
 $ kubectl apply -k prod/""", None, pt=17)

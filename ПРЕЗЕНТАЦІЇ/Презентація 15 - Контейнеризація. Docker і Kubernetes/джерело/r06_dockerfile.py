@@ -8,7 +8,7 @@ def build(d):
     s.win(8.0, 2.0, 4.78, """FROM aspnet:10.0
 WORKDIR /app
 COPY out .
-USER app
+USER $APP_UID
 ENTRYPOINT ["dotnet",
             "Shop.Api.dll"]""", None, pt=20)
 
@@ -20,7 +20,7 @@ ENTRYPOINT ["dotnet",
     s.win(X0, 1.8, 4.6, """FROM mcr.microsoft.com/dotnet/aspnet:10.0
 WORKDIR /app
 !COPY out .
-USER app
+USER $APP_UID
 EXPOSE 8080
 ENTRYPOINT ["dotnet", "Shop.Api.dll"]""", None, pt=14); s.text(X0, Y0, 4.6, .35, "Dockerfile", 18, 'navy', True)
     s.line(5.15, 2.6, 6.0, 2.6, 'navy', 2.5); s.text(4.95, 2.15, 1.3, .35, "`build`", 16, 'gray', align='c')
