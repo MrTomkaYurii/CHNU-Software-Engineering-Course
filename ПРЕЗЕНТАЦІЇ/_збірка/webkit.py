@@ -36,10 +36,10 @@ def bars(s, x, y, w, rows, span, unit=' с', lab=1.9, rh=.5, pt=15, mark=None):
     a, b, st = span; x0 = x + lab; k = (w - lab) / (b - a); px = lambda t: x0 + (t - a) * k; H_ = len(rows) * rh
     n = int(round((b - a) / st))
     for i in range(n + 1):
-        t = a + i * st; s.line(px(t), y, px(t), y + H_ + .06, 'line', 1, None); q = f'{t:g}'.replace('.', ','); s.text(px(t) - (.9 if i == n else .5), y + H_ + .08, 1.0, .28, q + (unit if i in (0, n) else ''), 14, 'gray', align='r' if i == n else 'c')
+        t = a + i * st; s.line(px(t), y, px(t), y + H_ + .06, 'line', 1, None); q = f'{t:g}'.replace('.', ','); s.text(px(t) - (1.0 if i == n else .5), y + H_ + .08, 1.0, .28, q + (unit if i in (0, n) else ''), 14, 'gray', align='r' if i == n else 'c')
     for i, (nm, bs) in enumerate(rows):
         yy = y + i * rh; s.text(x, yy, lab - .12, rh, nm, pt, 'navy', True, 'r', 'm')
-        for p, q, c, t in bs: s.box(px(p), yy + .07, (q - p) * k, rh - .14, t, pt - 1, c + 'L', c, 'ink', shape='rect', lw=1.25, m=.02, minpt=11)
+        for p, q, c, t in bs: s.box(px(p), yy + (g := .07 if rh > .45 else .03), (q - p) * k, rh - 2 * g, t, pt - 1, c + 'L', c, 'ink', shape='rect', lw=1.25, m=.02, minpt=11)
     if mark: s.line(px(mark[0]), y - .08, px(mark[0]), y + H_ + .06, 'green', 2, None, dash='dash'); s.text(px(mark[0]) - 1.6, y - .4, 3.2, .3, mark[1], 14, 'green', True, 'c')
     return px
 
