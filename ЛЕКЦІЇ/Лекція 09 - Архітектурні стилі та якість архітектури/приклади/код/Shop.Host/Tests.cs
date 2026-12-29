@@ -21,6 +21,7 @@ public static class Tests
         ("А-10  Запобіжник замикається після вдалої спроби", () => { var w = new World(); w.Bank.Down = true; for (int i = 0; i < 3; i++) w.Service.PlaceOrder(7, World.Olena, [new("B-200", "Лампа", 650m, 1)]); w.Bank.Down = false; w.Clock.Skip(31); w.Place(); Same(BreakerState.Closed, w.Breaker.State); }),
         ("А-11  Сага скасовує виконані кроки", () => { var (saga, stock, _) = Demos.OrderSaga(cardAccepted: false); Same(false, saga.Run()); Same(5, stock.Free); }),
         ("А-12  Архітектурні правила виконано", () => Same(0, ArchRules.Check(Demos.Graph().Edges).Count)),
+        ("А-13  Банк мовчить під час повернення: вимога чекає й виконується згодом", () => { var w = new World(); var n = w.Place(); w.Clock.Skip(1801); w.Service.CancelExpired(); w.Service.ConfirmPayment(n, Pay()); w.Bank.Down = true; w.Relay.RunOnce(); Same(0, w.Bank.Refunds.Count); Same(1, w.Db.Waiting); w.Bank.Down = false; w.Relay.RunOnce(); w.Relay.RunOnce(); Same(1, w.Bank.Refunds.Count); Same(0, w.Db.Waiting); }),
     ];
 
     public static int Run()

@@ -7,7 +7,7 @@ System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureIn
 [
     ("Резерв є, замовлення немає: одна транзакція", Demos.HalfDone), ("Два сервери скасовують те саме замовлення", Demos.TwoServers),
     ("Пошта лежить: таблиця вихідних подій", Demos.Outbox), ("Сага між двома сервісами", Demos.RunSaga), ("Запобіжник перед банком", Demos.Breaker),
-    ("Скільки коштує виклик через HTTP", Demos.CallPrice), ("Метрики пакетів Мартіна", Demos.Metrics), ("Архітектурні правила", Demos.Rules), ("Дванадцять тестів", () => Tests.Run()),
+    ("Скільки коштує виклик через HTTP", Demos.CallPrice), ("Метрики пакетів Мартіна", Demos.Metrics), ("Архітектурні правила", Demos.Rules), ("Тринадцять тестів", () => Tests.Run()),
 ];
 if (args.Length > 0 && int.TryParse(args[0], out int one) && one >= 1 && one <= demos.Length) { Show(one); return; }
 while (true)

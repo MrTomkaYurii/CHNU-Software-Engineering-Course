@@ -11,7 +11,7 @@ public class Bank : IBankApi
     public int Calls { get; private set; }
     public List<string> Refunds { get; } = [];
     public string CreatePayment(string orderNumber, decimal amount) { Calls++; if (Down) throw new TimeoutException("Банк мовчить 10 с"); return $"https://bank.example/pay/{orderNumber}"; }
-    public void Refund(string operationId, decimal amount) => Refunds.Add(operationId);
+    public void Refund(string operationId, decimal amount) { if (Down) throw new TimeoutException("Банк мовчить 10 с"); Refunds.Add(operationId); }
 }
 
 public class MailServer : IMailServer

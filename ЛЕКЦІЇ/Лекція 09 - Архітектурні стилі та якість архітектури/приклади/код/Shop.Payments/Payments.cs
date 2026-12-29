@@ -38,5 +38,10 @@ public class CardGateway(IBankApi api, CircuitBreaker breaker) : IPaymentGateway
 public class RefundHandler(IBankApi api) : IEventHandler
 {
     private readonly HashSet<string> done = [];
-    public void Handle(OrderEvent e) { if (e is RefundRequested r && done.Add(r.OperationId)) api.Refund(r.OperationId, r.Amount); }
+    public void Handle(OrderEvent e)
+    {
+        if (e is not RefundRequested r || done.Contains(r.OperationId)) return;
+        api.Refund(r.OperationId, r.Amount);                                          // може кинути TimeoutException
+        done.Add(r.OperationId);                                                      // лише після успіху
+    }
 }

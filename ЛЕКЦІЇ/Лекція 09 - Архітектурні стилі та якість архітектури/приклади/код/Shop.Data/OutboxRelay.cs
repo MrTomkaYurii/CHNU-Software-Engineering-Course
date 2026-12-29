@@ -16,7 +16,7 @@ public class OutboxRelay(Database db, IReadOnlyList<IEventHandler> handlers)
         {
             row.Attempts++; bool all = true;
             foreach (var h in handlers)
-                try { h.Handle(row.Body); } catch (IOException) { all = false; }       // один отримувач не затримує решту
+                try { h.Handle(row.Body); } catch (Exception x) when (x is IOException or TimeoutException) { all = false; }       // один отримувач не затримує решту
             if (!all) continue;                                                        // лишиться в таблиці до наступного разу
             if (CrashBeforeMark) { CrashBeforeMark = false; return sent; }
             lock (db.Gate) row.Sent = true;
