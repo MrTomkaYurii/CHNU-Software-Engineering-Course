@@ -1,14 +1,17 @@
 ﻿# Навантаження: кілька покупців безперервно просять каталог, а сценарій рахує відповіді.
 #   ./load.ps1                                    30 секунд на http://localhost:5090
 #   ./load.ps1 -Seconds 60 -Url http://localhost:5091
+#   ./load.ps1 -HostName biblioteka.localhost -Path /api/books      Ingress з окремим хостом
 # Якщо Windows не дозволяє запускати сценарії:
 #   powershell -ExecutionPolicy Bypass -File load.ps1
-param([string]$Url = "http://localhost:5090", [string]$Path = "/api/catalog?storeId=1", [int]$Seconds = 30, [int]$Buyers = 8)
+param([string]$Url = "http://localhost:5090", [string]$Path = "/api/catalog?storeId=1", [int]$Seconds = 30, [int]$Buyers = 8,
+      [string]$HostName = "")
 $ErrorActionPreference = "Stop"
 Add-Type -AssemblyName System.Net.Http
 [Net.ServicePointManager]::DefaultConnectionLimit = 100
 $client = [Net.Http.HttpClient]::new()
 $client.Timeout = [TimeSpan]::FromSeconds(5)
+if ($HostName) { $client.DefaultRequestHeaders.Host = $HostName }     # назва, за якою Ingress вибирає правило
 $client.DefaultRequestHeaders.ConnectionClose = $true        # щоразу нове з'єднання, як у різних покупців
 
 $codes = @{}; $total = 0; $bad = 0; $second = 0; $badThisSecond = 0; $sentThisSecond = 0

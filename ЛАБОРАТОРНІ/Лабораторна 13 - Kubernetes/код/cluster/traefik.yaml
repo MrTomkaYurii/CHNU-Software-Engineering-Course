@@ -66,7 +66,10 @@ spec:
             - { name: web, containerPort: 8000 }
             - { name: websecure, containerPort: 8443 }
             - { name: ping, containerPort: 8080 }
-          readinessProbe: { httpGet: { path: /ping, port: ping }, periodSeconds: 3 }
+          readinessProbe:                     # /ping відповідає раніше, ніж прочитано правила: дати 5 с, інакше буде 404
+            httpGet: { path: /ping, port: ping }
+            initialDelaySeconds: 5
+            periodSeconds: 3
           resources: { requests: { cpu: 50m, memory: 64Mi }, limits: { memory: 256Mi } }
           securityContext:
             runAsNonRoot: true
