@@ -6,6 +6,7 @@ on:
   schedule:
     - cron: "17 4 * * 1"                                 # щопонеділка о 04:17 за Гринвічем
 permissions: { contents: read }
+defaults: { run: { shell: bash } }                       # явний bash вмикає pipefail: помилка в каналі a | b не загубиться
 jobs:
   packages:
     name: Пакети з відомими вразливостями

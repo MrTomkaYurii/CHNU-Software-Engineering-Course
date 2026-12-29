@@ -10,6 +10,9 @@ on:
 permissions:
   contents: read
 
+defaults:
+  run: { shell: bash }                         # із pipefail: помилка в каналі a | b не загубиться
+
 concurrency:
   group: deploy-${{ inputs.environment }}      # у те саме середовище по одному
   cancel-in-progress: false                    # розпочате розгортання не обривають
