@@ -83,7 +83,7 @@ second:
     s.box(X0, 1.75, 2.3, .9, "відбиток\nlock-файла", 15.5, 'blueL', 'blue', 'navy', shape='rect', minpt=13); s.line(2.85, 2.2, 3.35, 2.2, 'navy', 2); s.box(3.35, 1.65, 1.9, 1.1, "точний\nключ є?", 15.5, 'white', 'navy', 'navy', shape='dia', lw=1.5); s.line(5.25, 2.2, 6.0, 2.2, 'green', 2); s.mlab(5.6, 1.98, "так", 14.5, 'green'); s.box(6.0, 1.75, 1.9, .9, "взяти, нічого\nне завантажувати", 15, 'greenL', 'green', 'navy', shape='rect', minpt=13)
     s.line(4.3, 2.75, 4.3, 3.2, 'navy', 2); s.mlab(4.58, 2.97, "ні", 14.5); s.box(3.35, 3.2, 1.9, 1.1, "схожий\nє?", 15.5, 'white', 'navy', 'navy', shape='dia', lw=1.5); s.line(5.25, 3.75, 6.0, 3.75, 'blue', 2); s.mlab(5.6, 3.53, "так", 14.5, 'blue'); s.box(6.0, 3.3, 1.9, .9, "взяти старий,\nдовантажити нове", 15, 'blueL', 'blue', 'navy', shape='rect', minpt=13)
     s.line(3.35, 3.75, 2.85, 3.75, 'orange', 2); s.mlab(3.1, 3.53, "ні", 14.5, 'orange'); s.box(X0, 3.3, 2.3, .9, "завантажити все", 15.5, 'orangeL', 'orange', 'navy', shape='rect')
-    s.yml(X0, 4.55, 7.35, """- uses: actions/cache@v5
+    s.yml(X0, 4.55, 7.35, """- uses: actions/cache@v6
   with:
     path: ~/.nuget/packages
 !    key: nuget-${{ hashFiles('**/packages.lock.json') }}
