@@ -4,6 +4,7 @@ sys.stdout.reconfigure(encoding='utf-8')
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, '..', 'генератор'))
 import figlib as L; from figlib import *; L.OUT = os.path.join(H, '..', '..', 'рисунки')
 import numpy as np
+plt.rcParams['font.family'] = ['Arial', 'DejaVu Sans']       # друга гарнітура лише для знаків ✓ і ✗
 def mono(f, x, y, t, size=9.8, ha='left', color=INK, bold=False): o = f.text(x, y, t, size, bold, color, ha=ha); o.set_family('Consolas'); return o
 
 # Рідкі й часті випуски
@@ -151,5 +152,77 @@ f.arrow((14.92, 7.2), (14.92, 5.5), INK, 1.6)
 for a in (4, 5, 6): f.arrow((P[a][0], 4.75), (P[a + 1][0] + 3.65, 4.75), INK, 1.6)
 f.box(4.5, .7, 7.95, 1.5, 'димовий тест упав: helm rollback, 5 с', 'o', 10.2, True); f.arrow((9.6, 4.0), (9.6, 2.2), OR, 1.6); f.arrow((6.3, 2.2), (6.3, 4.0), OR, 1.6)
 f.text(9.85, 3.1, 'не так', 9.6, color=OR, ha='left'); f.text(6.05, 3.1, 'попередня версія', 9.6, color=OR, ha='right'); f.text(8.5, 9.2, 'номер версії той самий на всьому шляху, образ не перезбирають', 10, color=GR); f.save('vid_komitu')
+# Смисловий конфлікт
+f = F(16.5, 6.6); f.box(.3, 2.7, 3.6, 1.4, 'спільний main\nкличе Total', 'n', 10); f.box(5.0, 4.6, 5.0, 1.6, 'Аня: Total стає Sum,\nусі виклики виправлено', 'b', 10); f.box(5.0, .6, 5.0, 1.6, 'Богдан: новий файл,\nу ньому Pricing.Total', 'p', 10); f.box(11.6, 2.5, 4.6, 1.8, 'Злиття: метод Sum,\nа кличуть Total', 'O', 10, True)
+f.arrow((3.9, 3.7), (5.0, 5.2)); f.arrow((3.9, 3.1), (5.0, 1.6)); f.arrow((10.0, 5.2), (11.6, 3.9)); f.arrow((10.0, 1.6), (11.6, 2.9))
+f.text(7.5, 4.25, 'тести зелені: 11 з 11', 9.6, color=GREEN); f.text(7.5, 2.55, 'тести зелені: 11 з 11', 9.6, color=GREEN); f.text(13.9, 4.75, 'Git: конфлікту немає', 9.6, color=GR); f.text(13.9, 2.1, 'збірка: error CS0117', 9.8, True, OR); f.save('smysl')
+
+# Застаріла перевірка
+def plot(w, h, xl, yl, xt, yt, xlab, ylab, xf=str, yf=str):
+    f = F(w, h); x0, y0, W, H = 1.7, 1.35, w - 2.2, h - 1.9; px = lambda v: x0 + (v - xl[0]) / (xl[1] - xl[0]) * W; py = lambda v: y0 + (v - yl[0]) / (yl[1] - yl[0]) * H
+    for v in yt: f.line([x0, x0 + W], [py(v)] * 2, '#D5DADF', .7); f.text(x0 - .15, py(v), yf(v), 9.4, ha='right')
+    for v in xt: f.text(px(v), y0 - .3, xf(v), 9.4)
+    f.line([x0, x0 + W], [y0, y0], INK, 1.2); f.text(x0 + W / 2, .35, xlab, 9.8, color=GR); f.text(x0, h - .22, ylab, 9.8, color=GR, ha='left'); return f, px, py
+f, px, py = plot(15, 7.4, (0, 60), (0, 1), range(0, 61, 10), (0, .25, .5, .75, 1), 'тривалість перевірки, хвилин', 'імовірність, що main змінився до її кінця', yf=lambda v: f'{v * 100:.0f} %')
+q = np.linspace(0, 60, 200)
+for l, c, n, tx, ty in ((1, GREEN, '1 злиття на годину', 41, .4), (4, BLUE, '4 злиття на годину', 31, .72), (12, OR, '12 злиттів на годину', 43.5, 1.055)): f.line(px(q), py(1 - np.exp(-l * q / 60)), c, 2.2); f.text(px(tx), py(ty), n, 9.6, True, c, ha='left')
+for m, t in ((10, '49 %'), (30, '86 %')): f.a.plot([px(m)], [py(1 - np.exp(-4 * m / 60))], 'o', ms=7, color=BLUE, zorder=5); f.text(px(m) + .15, py(1 - np.exp(-4 * m / 60)) - (.35 if m == 10 else -.3), t, 9.8, True, BLUE, ha='left' if m == 10 else 'right')
+f.save('zastarila')
+
+# Граф завдань
+f = F(17, 6.8)
+for y, T, st in ((3.6, 'Усе гаразд, гілка main', 'GGGGG'), (.2, 'Тести впали', 'OGGnn')):
+    f.text(.2, y + 2.85, T, 10.6, True, ha='left'); P = ((.3, y + 1.45, 'test'), (.3, y + .1, 'image (api)'), (3.9, y + .1, 'image (worker)'), (8.4, y + .8, 'acceptance'), (13.0, y + .8, 'publish'))
+    for (x, yy, n), c in zip(P, st): f.box(x, yy, 3.3, .95, n + {'G': ' ✓', 'O': ' ✗', 'n': ''}[c], c, 10, c != 'n', dash=c == 'n', tc=GR if c == 'n' else None); c == 'n' and f.text(x + 1.65, yy - .25, 'пропущено', 9.4, color=GR)
+    k = st[3] == 'G'; col = INK if k else GR; f.arrow((3.6, y + 1.95), (8.4, y + 1.5), col, 1.4, not k); f.arrow((7.2, y + .55), (8.4, y + 1.05), INK, 1.4); f.path([(3.6, y + .85), (3.75, y + 1.2), (7.5, y + 1.2), (8.4, y + 1.25)], INK, 1.2); f.arrow((11.7, y + 1.27), (13.0, y + 1.27), col, 1.4, not k)
+f.save('graf')
+
+# Черги
+f = F(17, 7.2)
+for r, (t, bs, nt) in enumerate((('cancel-in-progress: true', ((0, 1.6, '1 ✗', 'o'), (1.6, 3.2, '2 ✗', 'o'), (3.2, 8.0, '3 ✓', 'G')), 'дійде лише останній'), ('false, у черзі один', ((0, 4.8, '1 ✓', 'G'), (4.8, 9.6, '3 ✓', 'G')), '2 чекав, та 3 його витіснив'), ('false і queue: max', ((0, 4.8, '1 ✓', 'G'), (4.8, 9.6, '2 ✓', 'G'), (9.6, 12.4, '3 …', 'g')), 'дочекаються всі'))):
+    y = 5.2 - r * 2.0; f.text(.1, y + .4, t, 9.8, True, ha='left')
+    for a, b, n, c in bs: f.box(4.5 + a, y, b - a - .05, .8, n, c, 10, True, r=.05)
+    f.text(4.5 + bs[-1][1] - .05, y - .3, nt, 9.4, color=GR, ha='right')
+for i in range(3): x = 4.5 + i * 1.6; f.line([x, x], [.75, 6.35], BLUE, 1, True, z=1); f.text(x, 6.7, f'коміт {i + 1}', 9.4, color=BLUE)
+f.arrow((4.5, .4), (16.9, .4), GR, 1.2); f.text(4.2, .4, 'час', 9.4, color=GR, ha='right'); f.save('cherhy')
+
+# PR перевіряє злиття
+f = F(15.5, 5.6)
+def cm(x, y, t, c='b'): f.a.add_patch(Circle((x, y), .42, fc=C[c][0], ec=C[c][1], lw=1.4, zorder=4)); f.text(x, y, t, 9.8, True, 'white' if c in 'OG' else INK)
+for a, b in (((1.4, 1.5), (4.0, 1.5)), ((4.0, 1.5), (6.6, 1.5)), ((1.4, 1.5), (4.0, 3.9)), ((4.0, 3.9), (6.6, 3.9))): f.line([a[0], b[0]], [a[1], b[1]], GR, 1.6, z=1)
+for a in ((6.6, 1.5), (6.6, 3.9)): f.line([a[0], 9.6], [a[1], 2.7], OR, 1.6, True, z=1)
+for x, y, t, c in ((1.4, 1.5, 'A', 'n'), (4, 1.5, 'B', 'b'), (6.6, 1.5, 'D', 'b'), (4, 3.9, 'C1', 'g'), (6.6, 3.9, 'C2', 'g'), (9.6, 2.7, 'M', 'O')): cm(x, y, t, c)
+f.text(6.6, .75, 'main', 10, True, BLUE); f.text(6.6, 4.65, 'feature/cart', 10, True, GREEN); f.text(10.25, 3.05, 'refs/pull/17/merge', 10, True, OR, ha='left'); f.text(10.25, 2.4, 'саме це збирають\nі перевіряють', 9.8, color=GR, ha='left', va='center'); f.save('prmerge')
+
+# Черга злиття
+f = F(16.5, 6.6)
+for i, (y, t, L_) in enumerate(((4.7, 'Перевіряють\nразом', (('main', 'n'), ('+1', 'g'), ('+1+2', 'O'), ('+1+2+3', 'o'))), (2.5, '2 вилучено,\n3 перебудовано', (('main', 'n'), ('+1', 'g'), ('+1+3', 'g'))), (.3, 'Результат', (('main, 1, 3', 'G'),)))):
+    f.text(1.5, y + .6, t, 10, True)
+    for j, (n, c) in enumerate(L_): w = 2.7 if i < 2 else 8.9; f.box(3.4 + j * 3.1, y, w, 1.2, n + (' ✗' if c == 'O' else ' ✓' if c in 'gG' else ''), c, 10.4, True); j and f.arrow((3.0 + j * 3.1, y + .6), (3.4 + j * 3.1, y + .6), INK, 1.3)
+f.text(14.5, 4.4, 'скасовано', 9.4, color=OR); f.text(14.4, 3.1, 'автор 2 лагодить\nу своїй гілці', 9.6, color=GR); f.save('cherha')
+
+# Критичний шлях, запуск 2
+f = F(17, 6.4); X0 = 4.6; K = 12.0 / 145
+for t in range(0, 141, 20): f.line([X0 + t * K] * 2, [.9, 5.9], '#D5DADF', .7, z=1); f.text(X0 + t * K, .5, f'{t} с', 9.4)
+for i, (n, a, l, c, z) in enumerate((('Збірка й тести', 3, 53, 'O', 0), ('Образ shop-api', 3, 28, 'b', 25), ('Образ shop-worker', 3, 26, 'b', 27), ('Розгорнути, перевірити', 59, 81, 'O', 0))):
+    y = 4.95 - i * 1.25; f.text(.1, y + .42, n, 10, c == 'O', ha='left'); f.box(X0 + a * K, y, l * K, .85, f'{l} с', c, 10, True, r=.05)
+    if z: f.box(X0 + (a + l) * K, y, z * K, .85, f'запас {z}', 'w', 9.4, dash=True, r=.05, tc=GR)
+f.path([(X0 + 56 * K, 5.37), (X0 + 60.5 * K, 5.37), (X0 + 60.5 * K, 2.05)], OR, 1.8); f.text(X0 + 70 * K, 4.9, 'критичний шлях: 53 + 81 і черга', 10, True, OR, ha='left'); f.save('krytychnyi')
+
+# Кеш: коли окупиться
+f, px, py = plot(15, 7.2, (0, 1), (0, 120), (0, .25, .5, .75, 1), (0, 30, 60, 90, 120), 'частка запусків, у яких кеш знайдено', 'секунд на запуск', xf=lambda v: f'{v * 100:.0f} %')
+f.line([px(0), px(1)], [py(90)] * 2, BLUE, 1.6, True); f.line([px(0), px(1)], [py(115), py(15)], BLUE, 2.4); f.line([px(0), px(1)], [py(6)] * 2, OR, 1.6, True); f.line([px(0), px(1)], [py(31), py(20)], OR, 2.4)
+f.text(px(.99), py(97), 'npm без кешу: 90', 9.6, True, BLUE, ha='right'); f.text(px(.6), py(66), 'npm з кешем', 9.6, True, BLUE, ha='left'); f.text(px(.02), py(38), 'крамниця з кешем', 9.6, True, OR, ha='left'); f.text(px(.02), py(12.5), 'крамниця без кешу: 6', 9.6, True, OR, ha='left'); f.save('keshgraf')
+
+# Рівні повторного використання
+f = F(16.5, 6.4)
+for x, t, s, c in ((.2, 'Складена дія', 'кілька кроків\nу вашому завданні', 'b'), (5.7, 'Reusable workflow', 'цілі завдання\nна своїх машинах', 'g'), (11.2, 'Власна дія', 'програма: JavaScript\nабо контейнер', 'p')): f.box(x, 3.9, 5.1, 2.2, '', c); f.text(x + 2.55, 5.6, t, 10.8, True); f.text(x + 2.55, 4.7, s, 10)
+for x, a, b in ((.2, 'як функція', 'повторюється підготовка'), (5.7, 'як модуль', 'однаковий увесь конвеєр'), (11.2, 'як бібліотека', 'потрібна логіка')): f.arrow((x + 2.55, 3.9), (x + 2.55, 3.0), GR, 1.3); f.box(x + .3, 1.0, 4.5, 1.95, f'{a}\n\n{b}', 'w', 10)
+f.text(8.25, .4, 'що правіше, то більше сили й більше догляду', 10, color=GR); f.save('rivnireuse')
+
+# Атака через власного виконавця
+f = F(17, 4.6)
+for i, (t, c) in enumerate((('чужий PR:\nсвій сценарій\nу тесті', 'n'), ('ваша машина\nйого виконує', 'b'), ('програма\nлишилася\nпісля завдання', 'O'), ('наступний\nзапуск\nз main', 'b'), ('секрети\nй внутрішня\nмережа', 'O'))): x = .2 + i * 3.42; f.box(x, 1.9, 2.95, 2.1, t, c, 10, c == 'O'); i and f.arrow((x - .47, 2.95), (x, 2.95), INK, 1.6)
+f.line([6.8, 6.8], [1.2, 4.4], GREEN, 2.2, True); f.text(7.0, .75, 'хмарну машину вже знищено, ланцюг рветься тут', 10, True, GREEN, ha='left'); f.save('ataka')
 if L.BAD: print('\n'.join(L.BAD))
 print('figs ok')
