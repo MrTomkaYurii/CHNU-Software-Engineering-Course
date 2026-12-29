@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><IsPackable>false</IsPackable></PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <PackageReference Include="xunit.v3.mtp-off" Version="4.0.4" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.2" />
+    <PackageReference Include="Moq" Version="4.21.0" />
+    <PackageReference Include="NSubstitute" Version="6.2.0" />
+    <PackageReference Include="Shouldly" Version="4.3.0" />
+    <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" Version="10.*" />
+    <PackageReference Include="coverlet.collector" Version="10.1.1" />
+    <ProjectReference Include="..\..\src\Orders.Bll\Orders.Bll.csproj" />
+    <ProjectReference Include="..\..\src\Orders.Api\Orders.Api.csproj" />
+    <Using Include="Xunit" />
+  </ItemGroup>
+</Project>

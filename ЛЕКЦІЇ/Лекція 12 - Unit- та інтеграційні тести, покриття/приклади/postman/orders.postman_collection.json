@@ -1,0 +1,254 @@
+{
+  "info": {
+    "name": "Система замовлень",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Створити замовлення",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/orders",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"storeId\": 1,\n  \"phone\": \"+380501234567\",\n  \"lines\": [\n    {\n      \"sku\": \"TEA\",\n      \"quantity\": 2\n    }\n  ]\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Код 201\", () => pm.response.to.have.status(201));",
+              "const body = pm.response.json();",
+              "pm.test(\"Є номер\", () => pm.expect(body.number).to.match(/^[0-9A-F]{8}$/));",
+              "pm.collectionVariables.set(\"number\", body.number);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Прочитати",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/orders/{{number}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Код 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"Сума 400\", () => pm.expect(body.total).to.eql(400));",
+              "pm.test(\"Телефон приховано\", () => pm.expect(body.phone).to.eql(\"***67\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Змінити телефон",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/orders/{{number}}/phone",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"phone\": \"+380671112299\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Код 204\", () => pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Скасувати",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/orders/{{number}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Код 204\", () => pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Скасувати вдруге",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/orders/{{number}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Код 409\", () => pm.response.to.have.status(409));",
+              "pm.test(\"Тип помилки\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"problem+json\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Хибний телефон",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/orders",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"storeId\": 1,\n  \"phone\": \"123\",\n  \"lines\": [\n    {\n      \"sku\": \"TEA\",\n      \"quantity\": 2\n    }\n  ]\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Код 400\", () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Немає замовлення",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/orders/NOPE"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Код 404\", () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "8. Забагато товару",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/orders",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"storeId\": 1,\n  \"phone\": \"+380501234567\",\n  \"lines\": [\n    {\n      \"sku\": \"TEA\",\n      \"quantity\": 99\n    },\n    {\n      \"sku\": \"TEA\",\n      \"quantity\": 99\n    }\n  ]\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Код 409\", () => pm.response.to.have.status(409));",
+              "pm.test(\"Названо, чого бракує\", () => pm.expect(pm.response.json().shortages[0].sku).to.eql(\"TEA\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "9. Список без ключа",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/orders?storeId=1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Код 401\", () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10. Список із ключем",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Api-Key",
+            "value": "{{adminKey}}"
+          }
+        ],
+        "url": "{{baseUrl}}/orders?storeId=1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Код 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Масив\", () => pm.expect(pm.response.json()).to.be.an(\"array\"));"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "number",
+      "value": ""
+    }
+  ]
+}
