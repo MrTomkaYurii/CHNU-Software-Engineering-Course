@@ -31,6 +31,7 @@ jobs:
         with: { persist-credentials: false }
       - uses: ./.github/actions/dotnet
       - name: Відомі вразливості, зокрема в залежностях залежностей
+        shell: bash                       # цей рядок не зайвий: завдання 5 покаже, чому
         run: |
           dotnet list Shop.slnx package --vulnerable --include-transitive | tee found.txt
           ! grep -q "has the following vulnerable packages" found.txt
