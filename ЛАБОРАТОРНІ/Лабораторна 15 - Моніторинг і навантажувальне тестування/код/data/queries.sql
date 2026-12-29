@@ -1,6 +1,6 @@
 -- Які запити до бази забирають найбільше. Лічильник веде сама PostgreSQL.
 --   docker compose exec db psql -U shop -f /data/queries.sql
--- Обнулити лічильник перед дослідом:
+-- Обнулити лічильник перед дослідом (після першого запуску цього файлу, бо він створює розширення):
 --   docker compose exec db psql -U shop -c "SELECT pg_stat_statements_reset()"
 CREATE EXTENSION IF NOT EXISTS pg_stat_statements;
 SELECT calls AS "разів",
