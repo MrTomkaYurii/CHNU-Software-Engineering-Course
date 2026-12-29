@@ -60,7 +60,7 @@ api-7d6d8cd595-d7dpt  1/1    Running            0
     P5 = [(1.42, "10.10.10.5", "app: api", 1), (2.3, "10.10.10.1", "app: api", 1), (3.05, "10.10.10.2", "app: api", 1), (3.8, "10.10.10.3", "app: api", 1), (5.1, "10.10.10.4", "app: ap1", 0)]
     for y, ip, l, ok in P5: s.box(6.35, y, 1.4, .6, ip, 14.5, 'blueL', 'blue', 'navy', shape='round'); s.box(7.85, y + .06, 1.3, .48, l, 15, 'greenL' if ok else 'orangeL', 'green' if ok else 'orange', 'navy', shape='rect', m=.03); s.line(2.85, 3.25, 6.35, y + .3, 'navy' if ok else 'gray', 1.75, None if not ok else 'triangle', dash=None if ok else 'dash')
     s.cross(4.6, 4.33)
-    s.text(X0, 5.0, 5.5, .7, "Нижній Pod: описка, `ap1` замість `api`. Селектор мовчки не знайшов.", 16.5, 'orange')
+    s.text(X0, 4.85, 4.0, .95, "Нижній Pod: описка, `ap1` замість `api`. Селектор мовчки не знайшов.", 16.5, 'orange')
     s.stack(9.65, Y0, 3.13, 4.3, [C('def', "Мітка (label)", "Позначка «ключ: значення» на об'єкті."), C('def', "Селектор", "Умова вибору за мітками.")], maxpt=18)
     s.win(X0, 5.85, 8.3, """$ kubectl get pods -l app=api            # хто підходить
 $ kubectl get pods -L app,version        # мітки стовпцями""", None, pt=16)

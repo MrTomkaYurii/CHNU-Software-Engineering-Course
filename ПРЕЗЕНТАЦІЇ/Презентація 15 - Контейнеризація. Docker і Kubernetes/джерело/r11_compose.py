@@ -184,7 +184,7 @@ $ docker compose --profile tools up -d adminer               # на вимогу
 {"id":1,"status":"нове"}
 $ curl localhost:8080/orders/1   # за 2 с
 !{"id":1,…,"status":"зібрано"}""", "Замовлення крізь усю систему", pt=15.5)
-    s.chart('bar', ["worker", "api", "db", "broker"], [("МБ", [24, 30, 44, 153])], 7.5, 3.95, 5.28, 1.6, None, ['blue'], fmt='0" МБ"', points={3: 'gray'}, pt=13, ymax=230)
+    s.chart('bar', ["worker", "api", "db", "broker"], [("МБ", [24, 30, 44, 153])], 7.5, 3.95, 5.28, 1.6, "Пам'ять, МБ", ['blue'], points={3: 'gray'}, pt=13, ymax=230)
     s.win(X0, 5.3, 6.7, """$ docker compose up -d --scale api=2
 !Error: Bind for 0.0.0.0:8080 failed:
 !port is already allocated""", None, pt=16)
@@ -197,5 +197,5 @@ $ curl localhost:8080/orders/1   # за 2 с
         "Рядок version застарів і нічого не робить", '[22; 29]', "Що в старих статтях; лекція і лабораторна 12")
     s.table([["У старій статті", "Сьогодні"], ["`version: \"3.8\"`", "Вилучити: «attribute is obsolete, it will be ignored»"], ["`docker-compose up`", "`docker compose up`"], ["`links:`", "Не потрібно: назви діють у спільній мережі"], ["`…/postgresql/data` для 18", "`/var/lib/postgresql`"]], [2.5, 3.0], w=5.6, h=3.7, pt=16.5, bold1=False)
     s.stack(X0, 5.35, 5.6, 1.42, [C('rule', "", "Знайшли приклад? Спершу `docker compose config`: попередження скажуть, що застаріло.")], maxpt=17.5)
-    s.table([["", "Лекція: «Крамниця»", "ЛР 12: «Система замовлень»"], ["Служби", "api, worker, db, broker", "api, db"], ["Порт на комп'ютері", "8080", "**5080**"], ["Основа", "`noble-chiseled`: найменша", "`alpine-extra`: українська мова, `wget`"], ["Змінні бази", "ConnectionStrings__Shop", "Database__\nConnectionString"], ["Перевірка здоров'я", "лише в db і broker", "і в api: `/health/ready`"]], [1.6, 2.55, 2.65], x=6.4, w=6.38, h=3.75, pt=15.5)
+    s.table([["", "Лекція: «Крамниця»", "ЛР 12: «Система замовлень»"], ["Служби", "api, worker, db, broker", "api, db"], ["Порт на комп'ютері", "8080", "**5080**"], ["Основа", "`noble-chiseled`: найменша", "`alpine-extra`: українська мова, `wget`"], ["Змінні бази", "ConnectionStrings__\nShop", "Database__\nConnectionString"], ["Перевірка здоров'я", "лише в db і broker", "і в api: `/health/ready`"]], [1.6, 2.55, 2.65], x=6.4, w=6.38, h=3.75, pt=15.5)
     s.stack(6.4, 5.35, 6.38, 1.42, [C('sum', "Спільне", "PostgreSQL 18, `/health/live` і `/health/ready`, порт 8080 у контейнері, користувач 1654.")], maxpt=17.5)

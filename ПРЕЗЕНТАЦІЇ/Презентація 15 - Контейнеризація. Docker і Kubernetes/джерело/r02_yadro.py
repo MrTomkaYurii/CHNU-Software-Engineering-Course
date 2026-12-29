@@ -67,7 +67,7 @@ def build(d):
         for i, t in enumerate(cells):
             if t: s.box(X0 + i * 1.62, y, 1.5, .62, t, 16, f if t[0] != '✗' else 'orangeL', ln if t[0] != '✗' else 'orange', 'navy', shape='rect', dash=dash, m=.03)
     row(1.85, ["a.txt", "b.txt ′", "", "new.txt"], 'green', 'greenL')
-    s.text(X0 + .5, 2.85, 5.9, .35, "Верхній шар: запис (upper)", 17, 'orange', True); row(3.28, ["", "b.txt ′", "✗ motd", "new.txt"], 'orange', 'orangeL')
+    s.text(X0 + .5, 2.85, 5.9, .35, "Верхній (upper)", 17, 'orange', True); row(3.28, ["", "b.txt ′", "✗ motd", "new.txt"], 'orange', 'orangeL')
     s.text(X0 + .5, 4.28, 5.9, .35, "Нижній шар: лише читання (lower)", 17, 'blue', True); row(4.71, ["a.txt", "b.txt", "motd"], 'blue', 'blueL')
     for i, (y1, y2) in enumerate(((4.71, 2.47), (3.28, 2.47), (None, None), (3.28, 2.47))):
         if y1: s.line(X0 + i * 1.62 + (.75 if i else .3), y1, X0 + i * 1.62 + (.75 if i else .3), y2, 'gray', 1.25)
@@ -86,9 +86,9 @@ $ cp -a /bin /lib /etc /usr /sbin /box/lower/                    # «образ�
 $ mount -t overlay overlay -o lowerdir=/box/lower,upperdir=/box/upper,\\
     workdir=/box/work /box/merged                                # шар запису
 !$ unshare --pid --uts --mount --net --ipc --fork chroot /box/merged sh""", "Збираємо", pt=17)
-    s.win(X0, 3.75, 6.0, """# hostname myself; hostname  →  myself
-# ps                         →  PID 1  sh
-# echo hi > /new.txt; rm /etc/motd""", "Усередині", pt=16)
+    s.win(X0, 3.75, 6.0, """/ # hostname myself; hostname  →  myself
+/ # ps                         →  PID 1  sh
+/ # echo hi > /new.txt; rm /etc/motd""", "Усередині", pt=16)
     s.win(6.78, 3.75, 6.0, """$ ls -lR /box/upper
 -rw-r--r--          new.txt
 !c---------   0, 0   etc/motd     # whiteout""", "Ззовні, у верхньому шарі", pt=16)
