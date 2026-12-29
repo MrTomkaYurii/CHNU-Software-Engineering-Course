@@ -21,6 +21,7 @@ def build(d):
 !  permissions: { contents: read, packages: write }
   strategy:
     matrix: { name: [shop-api, shop-worker] }
+  env: { NAME: "${{ matrix.name }}" }
   steps:
 !    - uses: actions/download-artifact@v8
       with: { name: "${{ matrix.name }}" }
@@ -33,7 +34,7 @@ def build(d):
         target=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/$NAME:$VERSION
 !        docker load -i "$NAME.tar"
         docker tag "$NAME:$VERSION" "$target"
-        docker push "$target\"""", ".github/workflows/ci.yml", {1: 1, 2: 2, 4: 3, 8: 4, 10: 5, 17: 6}, 15.5, maxh=5.36)
+        docker push "$target\"""", ".github/workflows/ci.yml", {1: 1, 2: 2, 4: 3, 9: 4, 11: 5, 18: 6}, 15.5, maxh=5.36)
     s.stack(9.2, Y0, 3.58, H, [N("Лише з головної гілки.", "Лише після приймання.", "Право писати має **одне** завдання.", "Той самий файл, що перевіряли.", "Тимчасовий токен, без пароля.", "Завантажити, **не збирати**."), C('warn', "Зібрати вдруге", "Перевірили одне, випустили інше."), P("`${VAR,,}` робить літери малими: Docker великих не приймає.")], maxpt=17.5)
 
     s = d.slide("Анатомія назви образу",
