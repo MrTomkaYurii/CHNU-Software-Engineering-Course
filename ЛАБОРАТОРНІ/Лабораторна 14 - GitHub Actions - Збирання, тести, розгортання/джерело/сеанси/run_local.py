@@ -34,4 +34,4 @@ S = {
 > docker inspect shop-api:1.9.0 --format '{{json .Config.Labels}}'
 ''',
 }
-for n in sys.argv[1:]: session(n, S[n], C, 400 if n == 'nu1004' else 128)
+for n in sys.argv[1:]: session(n, S[n], C, 900 if n == 'nu1004' else 128)

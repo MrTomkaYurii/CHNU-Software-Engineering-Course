@@ -2,13 +2,13 @@
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 
-# Спочатку лише файли проєктів: доки вони не змінилися, пакети беруться з кешу.
+# Спочатку лише файли проєктів і переліки версій: доки вони не змінилися, пакети беруться з кешу.
 COPY Directory.Build.props ./
-COPY src/Shop.Domain/Shop.Domain.csproj src/Shop.Domain/
-COPY src/Shop.Application/Shop.Application.csproj src/Shop.Application/
-COPY src/Shop.Infrastructure/Shop.Infrastructure.csproj src/Shop.Infrastructure/
-COPY src/Shop.Api/Shop.Api.csproj src/Shop.Api/
-RUN dotnet restore src/Shop.Api
+COPY src/Shop.Domain/Shop.Domain.csproj src/Shop.Domain/packages.lock.json src/Shop.Domain/
+COPY src/Shop.Application/Shop.Application.csproj src/Shop.Application/packages.lock.json src/Shop.Application/
+COPY src/Shop.Infrastructure/Shop.Infrastructure.csproj src/Shop.Infrastructure/packages.lock.json src/Shop.Infrastructure/
+COPY src/Shop.Api/Shop.Api.csproj src/Shop.Api/packages.lock.json src/Shop.Api/
+RUN dotnet restore src/Shop.Api --locked-mode
 
 # Тепер код, який змінюється щодня.
 COPY src/ src/
