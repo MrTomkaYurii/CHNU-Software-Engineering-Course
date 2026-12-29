@@ -1,0 +1,30 @@
+[1] Humble J., Farley D. Continuous Delivery: Reliable Software Releases through Build, Test, and Deployment Automation. Boston : Addison-Wesley, 2010.
+[2] Fowler M. Continuous Integration. Редакція від 18.01.2024. URL: https://martinfowler.com/articles/continuousIntegration.html
+[3] GitHub. actions/checkout. URL: https://github.com/actions/checkout
+[4] GitHub Docs. GitHub Actions: workflow syntax, events, contexts, secure use. URL: https://docs.github.com/en/actions
+[5] U.S. Securities and Exchange Commission. In the Matter of Knight Capital Americas LLC. Release No. 34-70694, 16.10.2013. URL: https://www.sec.gov/litigation/admin/2013/34-70694.pdf
+[6] DORA. Software delivery performance metrics. URL: https://dora.dev/guides/dora-metrics/
+[7] Aqua Security. Trivy ecosystem supply chain compromise. GHSA-69fq-xp46-6x23, 2026. URL: https://github.com/advisories/GHSA-69fq-xp46-6x23
+[8] GitHub Advisory Database. tj-actions/changed-files. CVE-2025-30066, 2025. URL: https://nvd.nist.gov/vuln/detail/CVE-2025-30066
+[9] Rossi C. Rapid release at massive scale. Engineering at Meta, 31.08.2017. URL: https://engineering.fb.com/2017/08/31/web/rapid-release-at-massive-scale/
+[10] CrowdStrike. Falcon Content Update: Preliminary Post Incident Review. 2024. URL: https://www.crowdstrike.com/en-us/blog/falcon-content-update-preliminary-post-incident-report/
+[11] Forsgren N., Humble J., Kim G. Accelerate: The Science of Lean Software and DevOps. Portland : IT Revolution, 2018.
+[12] SLSA Specification. Version 1.2. URL: https://slsa.dev/spec/v1.2/
+[13] Wiggins A. The Twelve-Factor App. 2011. URL: https://12factor.net/
+[14] HashiCorp. Terraform Documentation. URL: https://developer.hashicorp.com/terraform/docs
+[15] Argo CD Documentation. URL: https://argo-cd.readthedocs.io/
+[16] DORA. State of AI-assisted Software Development 2025. URL: https://dora.dev/research/2025/dora-report/
+[17] OpenGitOps. GitOps Principles. Version 1.0.0. URL: https://opengitops.dev/
+[18] Sato D. ParallelChange. 13.05.2014. URL: https://martinfowler.com/bliki/ParallelChange.html
+[19] Лекція 16 курсу «Технологія створення програмних продуктів»: приклади «Крамниця», запуски конвеєра в гілці demo/16-pipeline; досліди з .NET 10, PostgreSQL 18 і Kubernetes 1.37 під час підготовки презентації, 29.12.2026.
+[20] Allspaw J., Hammond P. 10+ Deploys Per Day: Dev and Ops Cooperation at Flickr. Velocity, 23.06.2009. URL: https://paulhammond.org/2009/06/velocity/10deploys.pdf
+[21] Hodgson P. Feature Toggles (aka Feature Flags). 09.10.2017. URL: https://martinfowler.com/articles/feature-toggles.html
+[22] GitHub Docs. Deployments and environments. URL: https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments
+[23] GitHub Docs. Actions limits; Actions runner pricing; billing. URL: https://docs.github.com/en/actions/reference/limits ; https://docs.github.com/en/billing/reference/actions-runner-pricing
+[24] GitHub Changelog. Workflow lockfiles are generally available, 28.10.2026; Immutable subject claims for OIDC tokens, 23.04.2026. URL: https://github.blog/changelog/
+[25] Helm 3 End of Life. URL: https://helm.sh/blog/helm-v3-end-of-life
+[26] PostgreSQL 18 Documentation. ALTER TABLE; Explicit Locking. URL: https://www.postgresql.org/docs/18/
+[27] DORA. Accelerate State of DevOps Report 2024. URL: https://services.google.com/fh/files/misc/2024_final_dora_report.pdf
+[28] GitHub Docs. Managing a merge queue. URL: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue
+[29] GitLab. CI/CD YAML syntax reference. URL: https://docs.gitlab.com/ci/yaml/ ; Jenkins. Pipeline Syntax. URL: https://www.jenkins.io/doc/book/pipeline/syntax/
+[30] Лекції 10, 12, 13, 14 і 15 курсу «Технологія створення програмних продуктів».
