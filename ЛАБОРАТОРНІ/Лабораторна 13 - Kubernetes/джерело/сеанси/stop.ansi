@@ -1,0 +1,13 @@
+[1;34mPS>[0m kind get clusters
+[0mtspp[0m
+[1;34mPS>[0m kind delete cluster --name tspp
+[0mDeleting cluster "tspp" ...[0m
+[0mDeleted nodes: ["tspp-worker2" "tspp-worker" "tspp-control-plane"][0m
+[1;34mPS>[0m kind get clusters
+[0mNo kind clusters found.[0m
+[1;34mPS>[0m docker ps
+[0mCONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES[0m
+[1;34mPS>[0m docker images --format 'table {{.Repository}}:{{.Tag}}\t{{.Size}}' shop-api
+[0mREPOSITORY:TAG   SIZE[0m
+[0mshop-api:1.1     310MB[0m
+[0mshop-api:1.0     310MB[0m

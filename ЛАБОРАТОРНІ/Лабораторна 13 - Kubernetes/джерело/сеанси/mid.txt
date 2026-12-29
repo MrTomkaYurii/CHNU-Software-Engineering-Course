@@ -1,4 +1,4 @@
-PS> Get-Content /tmp/mid.txt
+PS> kubectl -n shop get pods -l app=api
 NAME                   READY   STATUS        RESTARTS   AGE
 api-665d4ffd67-4hjzr   1/1     Terminating   0          47s
 api-665d4ffd67-5nzdr   1/1     Running       0          44s

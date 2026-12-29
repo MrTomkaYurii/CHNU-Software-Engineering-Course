@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""python build.py [--figs]   збирає Word, PDF і бланк звіту лабораторної 12.
+"""python build.py [--figs]   збирає Word, PDF і бланк звіту лабораторної 13.
 
 --figs  перемальовує схеми, місця для знімків і знімки термінала
-Сеанси термінала записують сеанси/run_a.py, run_b.py, run_c.py (Linux, Docker, PowerShell).
+Сеанси термінала записують сеанси/run_a.py, run_b.py, run_c.py (Linux, Docker, kind, PowerShell).
 Розмітка лекційна (ЛЕКЦІЇ/_збірка/docgen.py) і ще два записи:
 @@file шлях               повний текст файлу з теки «код»
 ```сеанс  НАЗВА  ```      справжній вивід із сеанси/НАЗВА.txt; «НАЗВА 1-9» це рядки, «НАЗВА @текст 5» від рядка з текстом, п'ять рядків.
@@ -14,10 +14,10 @@ D = os.path.dirname(os.path.realpath(__file__)); LAB = os.path.dirname(D); CODE 
 sys.path.insert(0, os.path.join(LAB, '..', '..', 'ЛЕКЦІЇ', '_збірка'))
 import docgen as G
 G.BOX['перевірка'] = ('Перевірте себе', '2E7D4F', 'E9F5EE')
-NAME = 'Лабораторна 12 - Docker і Docker Compose'
+NAME = 'Лабораторна 13 - Kubernetes'
 
 class Lab(G.Doc):
-    HEAD = 'Лабораторна робота 12. Docker і Docker Compose'; SUB = 'Блок Г. Випуск і супровід. Лекція 15'; pages = None
+    HEAD = 'Лабораторна робота 13. Kubernetes'; SUB = 'Блок Г. Випуск і супровід. Лекція 15'; pages = None
     def cover(s, subject):
         s.head = s.HEAD; s.d.core_properties.title = s.head; s.d.sections[0].header.paragraphs[0].text = 'ТСПП · ' + s.head
         s.d.styles['Код'].font.size = G.Pt(8.5)
@@ -93,7 +93,7 @@ def make(src, out, cls=Lab, topdf=True):
     import pymupdf
     pages = None
     for _ in range(4 if '\\toc' in src else 1):
-        x = cls(12, cls.HEAD, cls.SUB, LAB + '/рисунки'); x.pages = pages; x.build(src); x.save(out + '.docx')
+        x = cls(13, cls.HEAD, cls.SUB, LAB + '/рисунки'); x.pages = pages; x.build(src); x.save(out + '.docx')
         if not topdf: return x, 0
         pdf(out + '.docx', out + '.pdf'); d = pymupdf.open(out + '.pdf'); new = [(l, t.strip(), p) for l, t, p in d.get_toc() if l <= 2]
         if new == pages or os.name == 'nt': break
@@ -107,7 +107,7 @@ if __name__ == '__main__':
     x, n = make(src, os.path.join(LAB, NAME))
     for w in x.warn: print('!', w)
     print('сторінок', n, '| рисунків', x.cnt['рис'], '| таблиць', x.cnt['табл'], '| знаків', len(src))
-    class Zvit(Lab): HEAD = 'Звіт до лабораторної роботи 12'; SUB = 'Docker і Docker Compose'
-    z, _ = make(open(D + '/text/zvit.md', encoding='utf-8').read(), LAB + '/заготовки/Звіт ЛР 12 - заготовка', Zvit, False)
+    class Zvit(Lab): HEAD = 'Звіт до лабораторної роботи 13'; SUB = 'Kubernetes'
+    z, _ = make(open(D + '/text/zvit.md', encoding='utf-8').read(), LAB + '/заготовки/Звіт ЛР 13 - заготовка', Zvit, False)
     for w in z.warn:
         if 'посилан' not in w: print('! звіт:', w)

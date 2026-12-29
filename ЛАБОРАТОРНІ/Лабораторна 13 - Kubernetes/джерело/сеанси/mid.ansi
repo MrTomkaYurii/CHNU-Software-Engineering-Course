@@ -1,4 +1,4 @@
-[1;34mPS>[0m Get-Content /tmp/mid.txt
+[1;34mPS>[0m kubectl -n shop get pods -l app=api
 [0mNAME                   READY   STATUS        RESTARTS   AGE[0m
 [0mapi-665d4ffd67-4hjzr   1/1     Terminating   0          47s[0m
 [0mapi-665d4ffd67-5nzdr   1/1     Running       0          44s[0m

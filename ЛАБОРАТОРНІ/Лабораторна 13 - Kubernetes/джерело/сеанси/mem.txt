@@ -1,0 +1,5 @@
+PS> docker stats --no-stream --format 'table {{.Name}}\t{{.MemUsage}}\t{{.CPUPerc}}'
+NAME                 MEM USAGE / LIMIT     CPU %
+tspp-worker2         468.2MiB / 15.71GiB   1.88%
+tspp-worker          502MiB / 15.71GiB     1.87%
+tspp-control-plane   652MiB / 15.71GiB     8.91%

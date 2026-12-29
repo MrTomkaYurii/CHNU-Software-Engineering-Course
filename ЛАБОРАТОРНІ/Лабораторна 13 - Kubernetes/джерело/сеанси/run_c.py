@@ -15,6 +15,9 @@ session('update', '''
 session('mid', '''
 > Get-Content /tmp/mid.txt
 ''', width=W)
+# /tmp/mid.txt є виводом «kubectl -n shop get pods -l app=api» посеред оновлення
+for e in ('txt', 'ansi'):
+    p = f'{__file__.rpartition("/")[0] or "."}/mid.{e}'; t = open(p, encoding='utf-8').read(); open(p, 'w', encoding='utf-8').write(t.replace('Get-Content /tmp/mid.txt', 'kubectl -n shop get pods -l app=api'))
 session('history', '''
 > kubectl -n shop get replicaset
 > kubectl -n shop rollout history deployment/api
