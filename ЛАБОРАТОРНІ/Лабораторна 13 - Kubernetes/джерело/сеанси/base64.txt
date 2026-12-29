@@ -1,4 +1,3 @@
-PS> $data = kubectl -n shop get secret shop-secret -o jsonpath='{.data.DB_PASSWORD}'
 PS> kubectl -n shop get secret shop-secret -o jsonpath='{.data.DB_PASSWORD}'
 S3ViM3JuZXRlcy0yMDI2
 PS> [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String((kubectl -n shop get secret shop-secret -o jsonpath='{.data.DB_PASSWORD}')))

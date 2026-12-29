@@ -4,4 +4,5 @@ kind: Namespace
 metadata:
   name: shop
   labels:
-    pod-security.kubernetes.io/enforce: restricted    # Pod від root або з зайвими правами сюди не потрапить
+    # Pod від root або із зайвими правами сюди не потрапить
+    pod-security.kubernetes.io/enforce: restricted

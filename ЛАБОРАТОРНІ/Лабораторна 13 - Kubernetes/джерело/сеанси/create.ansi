@@ -12,4 +12,4 @@
 [0m
 [0mkubectl cluster-info --context kind-tspp[0m
 [0m
-[0mThanks for using kind! 😊[0m
+[0mHave a question, bug, or feature request? Let us know! https://kind.sigs.k8s.io/#community 🙂[0m

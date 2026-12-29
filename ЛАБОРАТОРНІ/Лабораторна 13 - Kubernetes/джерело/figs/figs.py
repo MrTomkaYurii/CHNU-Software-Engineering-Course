@@ -26,21 +26,21 @@ f.save('marshrut')
 # 2 кластер і шлях запиту
 f = F(17, 10.2)
 f.box(.1, .1, 16.8, 10.0, '', 'n', r=.1); f.text(.4, 9.7, 'Ваш комп\'ютер, Docker', 10.5, True, ha='left')
-f.box(.4, 7.0, 3.2, 1.6, 'Браузер\nlocalhost:5090', 'w', 10.5, True)
-f.box(5.0, 6.5, 11.6, 2.8, '', 'b', dash=True); f.text(5.3, 8.95, 'Вузол tspp-control-plane', 10, True, BLUE, ha='left')
-f.box(5.4, 6.85, 2.7, 1.55, 'Порт 30080', 'B', 10, True); f.box(8.7, 6.85, 7.6, 1.55, 'apiserver, etcd, scheduler,\ncontroller-manager', 'w', 9.8)
-f.arrow((3.6, 7.8), (5.4, 7.65), NAVY, 2); f.text(4.35, 8.2, '5090 : 30080', 9, True, NAVY)
-for x, n in ((.4, 'Вузол tspp-worker'), (8.6, 'Вузол tspp-worker2')): f.box(x, .4, 8.0, 5.1, '', 'g', dash=True); f.text(x + .3, 5.12, n, 10, True, GREEN, ha='left')
+f.box(.4, 7.0, 3.1, 1.6, 'Браузер\nlocalhost:5090', 'w', 10.5, True)
+f.box(5.7, 6.5, 10.9, 2.8, '', 'b', dash=True); f.text(6.0, 8.95, 'Вузол tspp-control-plane', 10, True, BLUE, ha='left')
+f.box(6.0, 6.85, 2.6, 1.55, 'Порт 30080', 'B', 10, True); f.box(9.0, 6.85, 7.3, 1.55, 'apiserver, etcd, scheduler,\ncontroller-manager', 'w', 9.8)
+f.arrow((3.5, 7.65), (6.0, 7.65), NAVY, 2); f.text(4.6, 8.1, '5090 : 30080', 9, True, NAVY)
+for x, n in ((.4, 'Вузол tspp-worker'), (8.6, 'Вузол tspp-worker2')): f.box(x, .4, 8.0, 5.1, '', 'g', dash=True); f.text(x + 7.75, 5.12, n, 10, True, GREEN, ha='right')
 f.box(.7, 2.75, 3.1, 1.75, 'Traefik\n(Ingress)', 'P', 10.5, True); f.box(4.9, 2.75, 3.2, 1.75, 'api\nпорт 8080', 'B', 10.5, True); f.box(8.9, 2.75, 3.2, 1.75, 'api\nпорт 8080', 'B', 10.5, True); f.box(13.2, 2.75, 3.1, 1.75, 'db-0\nпорт 5432', 'G', 10.5, True)
 f.box(13.2, .65, 3.1, 1.1, 'Том data-db-0', 'O', 10, True); f.arrow((14.75, 2.75), (14.75, 1.75), OR, 1.8, style='<|-|>')
-f.arrow((6.6, 6.85), (2.4, 4.5), PU, 2); f.arrow((3.8, 3.6), (4.9, 3.6), NAVY, 2); f.path([(2.25, 2.75), (2.25, 1.9), (10.5, 1.9), (10.5, 2.75)], NAVY, 1.6) if hasattr(f, 'path') else None
+f.arrow((6.6, 6.85), (2.3, 4.5), PU, 2); f.arrow((3.8, 3.6), (4.9, 3.6), NAVY, 2); f.path([(2.25, 2.75), (2.25, 1.9), (10.5, 1.9), (10.5, 2.75)], NAVY, 1.6) if hasattr(f, 'path') else None
 f.arrow((12.1, 3.6), (13.2, 3.6), GREEN, 1.8); f.text(12.65, 4.0, 'db', 9.5, True, GREEN)
-f.text(6.3, 1.2, 'Service api вибирає одну з готових копій', 9.8, True, NAVY); f.save('klaster')
+f.text(4.5, 1.15, 'Адреси готових копій дає Service api', 9.8, True, NAVY); f.save('klaster')
 
 # 3 мітки
 f = F(16, 7.0)
 f.box(.2, 4.6, 4.6, 1.9, 'Service api\nселектор: app = api', 'P', 10.5, True); f.box(5.8, 4.6, 5.0, 1.9, 'Deployment api\n«має бути 2 копії»\nселектор: app = api', 'B', 10, True); f.box(11.6, 4.6, 4.2, 1.9, 'Service db\nселектор: app = db', 'P', 10.5, True)
-for x, n, l, c in ((.6, 'Pod api-…-tpw6q', 'app = api', 'b'), (5.8, 'Pod api-…-vkwmv', 'app = api', 'b'), (11.6, 'Pod db-0', 'app = db', 'g')):
+for x, n, l, c in ((.6, 'Pod api, копія 1', 'app = api', 'b'), (5.8, 'Pod api, копія 2', 'app = api', 'b'), (11.6, 'Pod db-0', 'app = db', 'g')):
     f.box(x, .4, 4.2, 1.9, '', c); f.text(x + 2.1, 1.75, n, 10, True); f.box(x + .8, .62, 2.6, .62, l, 'w', 9.5, True)
 f.arrow((2.2, 4.6), (2.2, 2.3), PU, 1.7); f.arrow((3.8, 4.6), (6.6, 2.3), PU, 1.7); f.arrow((7.2, 4.6), (4.0, 2.3), BLUE, 1.7); f.arrow((8.6, 4.6), (8.6, 2.3), BLUE, 1.7); f.arrow((13.7, 4.6), (13.7, 2.3), PU, 1.7); f.save('mitky')
 

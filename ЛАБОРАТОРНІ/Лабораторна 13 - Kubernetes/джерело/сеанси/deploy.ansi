@@ -2,19 +2,19 @@
 [0mdeployment.apps/web created[0m
 [1;34mPS>[0m kubectl get deployment,replicaset,pod
 [0mNAME                  READY   UP-TO-DATE   AVAILABLE   AGE[0m
-[0mdeployment.apps/web   2/2     2            2           1s[0m
+[0mdeployment.apps/web   2/2     2            2           3s[0m
 [0m
 [0mNAME                             DESIRED   CURRENT   READY   AGE[0m
-[0mreplicaset.apps/web-6bd469df5c   2         2         2       1s[0m
+[0mreplicaset.apps/web-6bd469df5c   2         2         2       3s[0m
 [0m
 [0mNAME                       READY   STATUS    RESTARTS   AGE[0m
-[0mpod/web-6bd469df5c-2c7dn   1/1     Running   0          1s[0m
-[0mpod/web-6bd469df5c-khvnw   1/1     Running   0          1s[0m
+[0mpod/web-6bd469df5c-9dwll   1/1     Running   0          3s[0m
+[0mpod/web-6bd469df5c-z8jc2   1/1     Running   0          3s[0m
 [1;34mPS>[0m kubectl delete (kubectl get pods -o name | Select-Object -First 1)
-[0mpod "web-6bd469df5c-2c7dn" deleted from default namespace[0m
+[0mpod "web-6bd469df5c-9dwll" deleted from default namespace[0m
 [1;34mPS>[0m kubectl get pods
 [0mNAME                   READY   STATUS    RESTARTS   AGE[0m
-[0mweb-6bd469df5c-js8cx   1/1     Running   0          1s[0m
-[0mweb-6bd469df5c-khvnw   1/1     Running   0          2s[0m
+[0mweb-6bd469df5c-b5vtz   1/1     Running   0          1s[0m
+[0mweb-6bd469df5c-z8jc2   1/1     Running   0          5s[0m
 [1;34mPS>[0m kubectl delete deployment web
 [0mdeployment.apps "web" deleted from default namespace[0m

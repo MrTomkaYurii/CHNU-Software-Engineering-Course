@@ -1,8 +1,8 @@
 [1;34mPS>[0m kubectl -n shop get replicaset
 [0mNAME             DESIRED   CURRENT   READY   AGE[0m
-[0mapi-665d4ffd67   0         0         0       71s[0m
-[0mapi-6695984f78   3         3         3       29s[0m
-[0mapi-788c7c8c88   0         0         0       2m52s[0m
+[0mapi-788c7c8c88   0         0         0       109s[0m
+[0mapi-868bcd7ff8   0         0         0       65s[0m
+[0mapi-9b868cd6c    3         3         3       30s[0m
 [1;34mPS>[0m kubectl -n shop rollout history deployment/api
 [0mdeployment.apps/api[0m
 [0mREVISION  CHANGE-CAUSE[0m

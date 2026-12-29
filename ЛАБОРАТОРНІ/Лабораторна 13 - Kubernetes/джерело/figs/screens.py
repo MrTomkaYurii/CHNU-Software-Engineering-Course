@@ -6,7 +6,7 @@ H = os.path.dirname(os.path.realpath(__file__)); S = os.path.join(H, '..', 'се
 FD = '/usr/share/fonts/truetype/dejavu/'; K = 2; SZ = 15 * K
 F0, F1 = ImageFont.truetype(FD + 'DejaVuSansMono.ttf', SZ), ImageFont.truetype(FD + 'DejaVuSansMono-Bold.ttf', SZ)
 COL = {30: '#24292F', 31: '#B42318', 32: '#1A7F37', 33: '#8A6100', 34: '#0A4FB0', 35: '#7A3E9D', 36: '#0B6E77', 37: '#57606A'}; INK = '#24292F'
-W = {'system': ('Крок 2: порожній кластер', 0, 99), 'podevents': ('Крок 3: події Pod', 0, 99), 'db': ('Крок 6: база й том', 0, 99), 'wide': ('Крок 7: копії на різних вузлах', 0, 99), 'wide3': ('Крок 10: три копії', 0, 99), 'mid': ('Крок 11: посеред оновлення', 0, 99)}
+W = {'system': ('Крок 2: порожній кластер', 0, 99), 'podevents': ('Крок 3: події Pod', 0, 99), 'pvc': ('Крок 6: вимога на том', 0, 99), 'wide': ('Крок 7: копії на різних вузлах', 0, 99), 'wide3': ('Крок 10: три копії', 0, 99), 'mid': ('Крок 11: посеред оновлення', 0, 99)}
 def draw(name, title, a, b):
     L = open(f'{S}/{name}.ansi', encoding='utf-8').read().rstrip('\n').split('\n'); L = L[a:b]
     cw = F0.getlength('M'); lh = int(SZ * 1.38); rows = []

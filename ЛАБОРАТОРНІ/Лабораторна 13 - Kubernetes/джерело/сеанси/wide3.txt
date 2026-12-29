@@ -1,6 +1,6 @@
 PS> kubectl -n shop get pods -o wide
-NAME                   READY   STATUS    RESTARTS   AGE   IP            NODE           NOMINATED NODE   READINESS GATES
-api-665d4ffd67-4hjzr   1/1     Running   0          31s   10.244.1.7    tspp-worker2   <none>           <none>
-api-665d4ffd67-5nzdr   1/1     Running   0          28s   10.244.3.11   tspp-worker    <none>           <none>
-api-665d4ffd67-hjjh4   1/1     Running   0          24s   10.244.3.12   tspp-worker    <none>           <none>
-db-0                   1/1     Running   0          62s   10.244.3.10   tspp-worker    <none>           <none>
+NAME                   READY   STATUS    RESTARTS   AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+api-868bcd7ff8-bzm72   1/1     Running   0          25s   10.244.1.6   tspp-worker2   <none>           <none>
+api-868bcd7ff8-cff8m   1/1     Running   0          11s   10.244.1.7   tspp-worker2   <none>           <none>
+api-868bcd7ff8-n29nw   1/1     Running   0          23s   10.244.2.8   tspp-worker    <none>           <none>
+db-0                   1/1     Running   0          37s   10.244.2.7   tspp-worker    <none>           <none>

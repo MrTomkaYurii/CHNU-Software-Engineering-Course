@@ -1,8 +1,8 @@
 [1;34mPS>[0m kubectl -n shop get service
-[0mNAME   TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE[0m
-[0mapi    ClusterIP   10.96.210.114   <none>        80/TCP     6s[0m
-[0mdb     ClusterIP   None            <none>        5432/TCP   38s[0m
+[0mNAME   TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)    AGE[0m
+[0mapi    ClusterIP   10.96.246.68   <none>        80/TCP     5s[0m
+[0mdb     ClusterIP   None           <none>        5432/TCP   16s[0m
 [1;34mPS>[0m kubectl -n shop get endpointslices
 [0mNAME        ADDRESSTYPE   PORTS   ENDPOINTS               AGE[0m
-[0mapi-88tpv   IPv4          8080    10.244.1.4,10.244.3.8   6s[0m
-[0mdb-ch4tx    IPv4          5432    10.244.3.5              38s[0m
+[0mapi-cphgr   IPv4          8080    10.244.2.6,10.244.1.4   5s[0m
+[0mdb-jfrmq    IPv4          5432    10.244.2.5              16s[0m

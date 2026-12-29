@@ -4,9 +4,9 @@
 [0mWaiting for 1 pods to be ready...[0m
 [0mpartitioned roll out complete: 1 new pods have been updated...[0m
 [1;34mPS>[0m kubectl -n shop get pods
-[0mNAME                   READY   STATUS    RESTARTS      AGE[0m
-[0mapi-788c7c8c88-tpw6q   1/1     Running   1 (35s ago)   75s[0m
-[0mapi-788c7c8c88-vkwmv   1/1     Running   0             75s[0m
-[0mdb-0                   1/1     Running   0             5s[0m
+[0mNAME                   READY   STATUS    RESTARTS   AGE[0m
+[0mapi-788c7c8c88-9wdrl   1/1     Running   0          38s[0m
+[0mapi-788c7c8c88-knbv8   1/1     Running   0          38s[0m
+[0mdb-0                   1/1     Running   0          6s[0m
 [1;34mPS>[0m (Invoke-RestMethod 'http://localhost:5090/api/orders/Z-0001?phone=%2B380501234567').state
 [0mIssued[0m

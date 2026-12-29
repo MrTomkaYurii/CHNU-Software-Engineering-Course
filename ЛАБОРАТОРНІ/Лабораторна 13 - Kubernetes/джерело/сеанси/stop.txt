@@ -2,7 +2,7 @@ PS> kind get clusters
 tspp
 PS> kind delete cluster --name tspp
 Deleting cluster "tspp" ...
-Deleted nodes: ["tspp-worker2" "tspp-worker" "tspp-control-plane"]
+Deleted nodes: ["tspp-control-plane" "tspp-worker2" "tspp-worker"]
 PS> kind get clusters
 No kind clusters found.
 PS> docker ps

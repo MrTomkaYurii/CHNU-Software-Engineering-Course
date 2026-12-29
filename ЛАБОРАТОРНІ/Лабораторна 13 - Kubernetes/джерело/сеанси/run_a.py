@@ -64,5 +64,8 @@ session('base64', '''
 session('db', '''
 > kubectl apply -f k8s/20-db.yaml
 > kubectl -n shop rollout status statefulset/db
-> kubectl -n shop get pod,pvc
+> kubectl -n shop get pods
+''', width=92)
+session('pvc', '''
+> kubectl -n shop get pvc
 ''', width=170)

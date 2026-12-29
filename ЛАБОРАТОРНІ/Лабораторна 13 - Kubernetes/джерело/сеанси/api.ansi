@@ -3,15 +3,15 @@
 [0mdeployment.apps/api created[0m
 [1;34mPS>[0m kubectl -n shop get pods
 [0mNAME                   READY   STATUS              RESTARTS   AGE[0m
-[0mapi-788c7c8c88-tpw6q   0/1     ContainerCreating   0          1s[0m
-[0mapi-788c7c8c88-vkwmv   0/1     ContainerCreating   0          1s[0m
-[0mdb-0                   1/1     Running             0          33s[0m
+[0mapi-788c7c8c88-9wdrl   0/1     Pending             0          0s[0m
+[0mapi-788c7c8c88-knbv8   0/1     ContainerCreating   0          0s[0m
+[0mdb-0                   1/1     Running             0          11s[0m
 [1;34mPS>[0m kubectl -n shop rollout status deployment/api
 [0mWaiting for deployment "api" rollout to finish: 0 of 2 updated replicas are available...[0m
 [0mWaiting for deployment "api" rollout to finish: 1 of 2 updated replicas are available...[0m
 [0mdeployment "api" successfully rolled out[0m
 [1;34mPS>[0m kubectl -n shop get pods
 [0mNAME                   READY   STATUS    RESTARTS   AGE[0m
-[0mapi-788c7c8c88-tpw6q   1/1     Running   0          5s[0m
-[0mapi-788c7c8c88-vkwmv   1/1     Running   0          5s[0m
-[0mdb-0                   1/1     Running   0          37s[0m
+[0mapi-788c7c8c88-9wdrl   1/1     Running   0          5s[0m
+[0mapi-788c7c8c88-knbv8   1/1     Running   0          5s[0m
+[0mdb-0                   1/1     Running   0          16s[0m

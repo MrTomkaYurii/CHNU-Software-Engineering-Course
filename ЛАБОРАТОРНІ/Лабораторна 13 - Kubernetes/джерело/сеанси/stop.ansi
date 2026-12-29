@@ -2,7 +2,7 @@
 [0mtspp[0m
 [1;34mPS>[0m kind delete cluster --name tspp
 [0mDeleting cluster "tspp" ...[0m
-[0mDeleted nodes: ["tspp-worker2" "tspp-worker" "tspp-control-plane"][0m
+[0mDeleted nodes: ["tspp-control-plane" "tspp-worker2" "tspp-worker"][0m
 [1;34mPS>[0m kind get clusters
 [0mNo kind clusters found.[0m
 [1;34mPS>[0m docker ps

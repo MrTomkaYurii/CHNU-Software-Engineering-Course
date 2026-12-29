@@ -41,7 +41,7 @@ spec:
               valueFrom: { secretKeyRef: { name: shop-secret, key: DB_PASSWORD } }
           volumeMounts:
             - name: data
-              mountPath: /var/lib/postgresql       # з версії 18 саме ця тека, без /data наприкінці
+              mountPath: /var/lib/postgresql   # з версії 18 саме так, без /data
           readinessProbe:
             exec: { command: [pg_isready, -h, 127.0.0.1, -U, shop, -d, shop] }
             periodSeconds: 3

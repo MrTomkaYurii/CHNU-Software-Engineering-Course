@@ -2,19 +2,19 @@ PS> kubectl create deployment web --image=nginx:alpine --replicas=2
 deployment.apps/web created
 PS> kubectl get deployment,replicaset,pod
 NAME                  READY   UP-TO-DATE   AVAILABLE   AGE
-deployment.apps/web   2/2     2            2           1s
+deployment.apps/web   2/2     2            2           3s
 
 NAME                             DESIRED   CURRENT   READY   AGE
-replicaset.apps/web-6bd469df5c   2         2         2       1s
+replicaset.apps/web-6bd469df5c   2         2         2       3s
 
 NAME                       READY   STATUS    RESTARTS   AGE
-pod/web-6bd469df5c-2c7dn   1/1     Running   0          1s
-pod/web-6bd469df5c-khvnw   1/1     Running   0          1s
+pod/web-6bd469df5c-9dwll   1/1     Running   0          3s
+pod/web-6bd469df5c-z8jc2   1/1     Running   0          3s
 PS> kubectl delete (kubectl get pods -o name | Select-Object -First 1)
-pod "web-6bd469df5c-2c7dn" deleted from default namespace
+pod "web-6bd469df5c-9dwll" deleted from default namespace
 PS> kubectl get pods
 NAME                   READY   STATUS    RESTARTS   AGE
-web-6bd469df5c-js8cx   1/1     Running   0          1s
-web-6bd469df5c-khvnw   1/1     Running   0          2s
+web-6bd469df5c-b5vtz   1/1     Running   0          1s
+web-6bd469df5c-z8jc2   1/1     Running   0          5s
 PS> kubectl delete deployment web
 deployment.apps "web" deleted from default namespace

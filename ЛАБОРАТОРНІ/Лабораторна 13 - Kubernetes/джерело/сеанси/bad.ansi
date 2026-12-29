@@ -2,10 +2,10 @@
 [0mdeployment.apps/api image updated[0m
 [1;34mPS>[0m kubectl -n shop get pods -l app=api
 [0mNAME                   READY   STATUS         RESTARTS   AGE[0m
-[0mapi-59f54775c8-b5fh5   0/1     ErrImagePull   0          5s[0m
-[0mapi-6695984f78-54vjw   1/1     Running        0          32s[0m
-[0mapi-6695984f78-ppcj5   1/1     Running        0          29s[0m
-[0mapi-6695984f78-rsh45   1/1     Running        0          35s[0m
+[0mapi-6dffd68bf5-rxx97   0/1     ErrImagePull   0          6s[0m
+[0mapi-9b868cd6c-bkzmp    1/1     Running        0          36s[0m
+[0mapi-9b868cd6c-msr2n    1/1     Running        0          33s[0m
+[0mapi-9b868cd6c-mx2nz    1/1     Running        0          29s[0m
 [1;34mPS>[0m kubectl -n shop rollout status deployment/api --timeout=5s
 [0mWaiting for deployment "api" rollout to finish: 1 out of 3 new replicas have been updated...[0m
 [0merror: timed out waiting for the condition[0m
@@ -20,8 +20,7 @@
 [1;34mPS>[0m kubectl -n shop rollout status deployment/api
 [0mdeployment "api" successfully rolled out[0m
 [1;34mPS>[0m kubectl -n shop get pods -l app=api
-[0mNAME                   READY   STATUS        RESTARTS   AGE[0m
-[0mapi-59f54775c8-b5fh5   0/1     Terminating   0          11s[0m
-[0mapi-6695984f78-54vjw   1/1     Running       0          38s[0m
-[0mapi-6695984f78-ppcj5   1/1     Running       0          35s[0m
-[0mapi-6695984f78-rsh45   1/1     Running       0          41s[0m
+[0mNAME                  READY   STATUS    RESTARTS   AGE[0m
+[0mapi-9b868cd6c-bkzmp   1/1     Running   0          42s[0m
+[0mapi-9b868cd6c-msr2n   1/1     Running   0          39s[0m
+[0mapi-9b868cd6c-mx2nz   1/1     Running   0          35s[0m
