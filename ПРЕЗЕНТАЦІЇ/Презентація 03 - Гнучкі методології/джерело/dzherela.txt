@@ -1,0 +1,67 @@
+[1] Beck K., Beedle M., van Bennekum A. et al. Manifesto for Agile Software Development. 2001. https://agilemanifesto.org
+[2] Highsmith J. History: The Agile Manifesto. 2001. https://agilemanifesto.org/history.html
+[3] Schwaber K., Sutherland J. The Scrum Guide. The Definitive Guide to Scrum: The Rules of the Game. November 2020. https://scrumguides.org
+[4] Takeuchi H., Nonaka I. The New New Product Development Game. Harvard Business Review. 1986. Vol. 64, No. 1. P. 137–146.
+[5] Schwaber K. SCRUM Development Process. Business Object Design and Implementation: OOPSLA '95 Workshop Proceedings. Springer, 1997.
+[6] Schwaber K., Beedle M. Agile Software Development with Scrum. Prentice Hall, 2001.
+[7] Womack J., Jones D., Roos D. The Machine That Changed the World. Rawson Associates, 1990.
+[8] Ohno T. Toyota Production System: Beyond Large-Scale Production. Productivity Press, 1988.
+[9] Poppendieck M., Poppendieck T. Lean Software Development: An Agile Toolkit. Addison-Wesley, 2003.
+[10] Anderson D. J. Kanban: Successful Evolutionary Change for Your Technology Business. Blue Hole Press, 2010.
+[11] Kanban Transforms Microsoft IT Services, Defying Geographic Challenges. Kanban University, 2023. https://kanban.university/resources/casestudies/xit/
+[12] Coleman J., Vacanti D. The Kanban Guide. Edition 2025.5. May 2025. https://kanbanguides.org
+[13] Little J. D. C. A Proof for the Queuing Formula: L = λW. Operations Research. 1961. Vol. 9, No. 3. P. 383–387.
+[14] Beck K. Extreme Programming Explained: Embrace Change. Addison-Wesley, 1999; 2nd ed. 2004.
+[15] The C3 Team. Chrysler Goes to «Extremes». Distributed Computing. October 1998. P. 24–28.
+[16] Chrysler Comprehensive Compensation System. Wikipedia; Fowler M. C3. 2004. https://martinfowler.com/bliki/C3.html
+[17] Palmer S., Felsing J. A Practical Guide to Feature-Driven Development. Prentice Hall, 2002.
+[18] Highsmith J. Adaptive Software Development: A Collaborative Approach to Managing Complex Systems. Dorset House, 2000.
+[19] Cockburn A. Crystal Clear: A Human-Powered Methodology for Small Teams. Addison-Wesley, 2004.
+[20] The DSDM Agile Project Framework. Agile Business Consortium, 2014. https://www.agilebusiness.org
+[21] Larman C., Vodde B. Large-Scale Scrum: More with LeSS. Addison-Wesley, 2016. https://less.works
+[22] SAFe Knowledge Base. Scaled Agile, Inc., 2026. https://framework.scaledagile.com
+[23] Ambler S., Lines M. Disciplined Agile Delivery. IBM Press, 2012.
+[24] Greene S., Fry C. The Year of Living Dangerously: Extraordinary Results for an Enterprise Agile Revolution. Scrum Gathering, Chicago, 2008.
+[25] Kniberg H., Ivarsson A. Scaling Agile @ Spotify with Tribes, Squads, Chapters & Guilds. October 2012.
+[26] Lee J. Spotify's Failed #SquadGoals. 2020. https://jeremiahlee.com/posts/failed-squad-goals/
+[27] Ries E. The Lean Startup. Crown Business, 2011.
+[28] Singer R. Shape Up: Stop Running in Circles and Ship Work that Matters. Basecamp, 2019. https://basecamp.com/shapeup
+[29] Kim G., Humble J., Debois P., Willis J. The DevOps Handbook. IT Revolution, 2016.
+[30] DORA's software delivery performance metrics. Оновлено 05.01.2026. https://dora.dev/guides/dora-metrics-four-keys/
+[31] Becker J. et al. Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity. METR, 2025; оновлення 24.02.2026. https://metr.org/blog/2026-02-24-uplift-update/
+[32] Peng S. et al. The Impact of AI on Developer Productivity: Evidence from GitHub Copilot. arXiv:2302.06590. 2023.
+[33] Boehm B., Turner R. Balancing Agility and Discipline: A Guide for the Perplexed. Addison-Wesley, 2003.
+[34] U.S. Department of Justice, OIG. Audit of the Status of the Federal Bureau of Investigation's Sentinel Program. Report 14-31. 2014.
+[35] Williams L., Kessler R., Cunningham W., Jeffries R. Strengthening the Case for Pair Programming. IEEE Software. 2000. Vol. 17, No. 4. P. 19–25.
+[36] Nagappan N., Maximilien E. M., Bhat T., Williams L. Realizing Quality Improvement through Test Driven Development. Empirical Software Engineering. 2008. Vol. 13. P. 289–302.
+[37] Weinberg G. Quality Software Management. Vol. 1: Systems Thinking. Dorset House, 1992.
+[38] Larman C., Basili V. R. Iterative and Incremental Development: A Brief History. IEEE Computer. 2003. Vol. 36, No. 6. P. 47–56.
+[39] Fowler M. FlaccidScrum. 2009. https://martinfowler.com/bliki/FlaccidScrum.html
+[40] Snowden D., Boone M. A Leader's Framework for Decision Making. Harvard Business Review. 2007. Vol. 85, No. 11. P. 68–76.
+[41] Cunningham W. The WyCash Portfolio Management System. OOPSLA '92 Experience Report. 1992.
+[42] Shook J. How to Change a Culture: Lessons from NUMMI. MIT Sloan Management Review. 2010. Vol. 51, No. 2. P. 63–68.
+[43] Goldratt E., Cox J. The Goal: A Process of Ongoing Improvement. North River Press, 1984.
+[44] The Official Kanban Guide. Version 2.1. Kanban University, November 2026. https://kanban.university/kanban-guide/
+[45] The Kanban Guide for Scrum Teams. Scrum.org, January 2021. https://www.scrum.org/resources/kanban-guide-scrum-teams
+[46] Jocham R., Coleman J., Sutherland J. Scrum Guide Expansion Pack. Version 2026.1. 18.01.2026. https://scrumexpansion.org
+[47] Schwaber K. The Nexus Guide. Scrum.org, January 2021. https://www.scrum.org/resources/online-nexus-guide
+[48] Vacanti D. Actionable Agile Metrics for Predictability. 10th anniversary edition. ActionableAgile Press.
+[49] Hannay J., Dybå T., Arisholm E., Sjøberg D. The Effectiveness of Pair Programming: A Meta-Analysis. Information and Software Technology. 2009. Vol. 51, No. 7. P. 1110–1122.
+[50] Shook J. How NUMMI Changed Its Culture. Lean Enterprise Institute, 2009. https://www.lean.org
+[51] State of AI-assisted Software Development. DORA, 2025. https://dora.dev
+[52] 18th State of Agile Report. Digital.ai, 2025; за оглядом Scrum.org. https://www.scrum.org
+[53] Evidence-Based Management Guide. Scrum.org. https://www.scrum.org/resources/evidence-based-management-guide
+[54] LeSS Rules. November 2024. https://less.works/less/rules
+[55] U.S. Department of Justice, OIG. Interim Report on the Federal Bureau of Investigation's Implementation of the Sentinel Project. Report 12-38. September 2012.
+[56] AI-Native SAFe: звіт із SAFe Summit 2026. Pretty Agile, 2026. https://prettyagile.com.au
+[57] Wake B. INVEST in Good Stories, and SMART Tasks. 2003. https://xp123.com
+[58] Derby E., Larsen D. Agile Retrospectives: Making Good Teams Great. Pragmatic Bookshelf, 2006.
+[59] North D. Introducing BDD. 2006. https://dannorth.net/introducing-bdd/
+[60] Ladas C. Scrumban: Essays on Kanban Systems for Lean Software Development. Modus Cooperandi Press, 2009.
+[61] Conway M. How Do Committees Invent? Datamation. 1968. Vol. 14, No. 4. P. 28–31.
+[62] Fowler M. TechnicalDebtQuadrant. 2009. https://martinfowler.com/bliki/TechnicalDebtQuadrant.html
+[63] Zuill W. Mob Programming: A Whole Team Approach. Agile 2014 Experience Report.
+[64] Brown T. Design Thinking. Harvard Business Review. 2008. Vol. 86, No. 6. P. 84–92.
+[65] Sy D. Adapting Usability Investigations for Agile User-Centered Design. Journal of Usability Studies. 2007. Vol. 2, No. 3. P. 112–132.
+[66] Jeffries R. What is Extreme Programming? https://ronjeffries.com/xprog/book/whatisxp
+[67] Wells D. Extreme Programming: A Gentle Introduction. http://www.extremeprogramming.org

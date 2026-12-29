@@ -370,6 +370,54 @@ class Slide:
         for i, (a, b, c, q, t) in enumerate(rows):
             yy = top + i * rh; s.text(x, yy, lab - .12, rh, a, pt, 'navy', True, anchor='m'); s.box(gx + b * k + .02, yy + rh * .16, (c - b) * k - .04, rh * .68, t, pt - 1, q, None if q in DARK else 'blueM', 'white' if q in DARK else 'ink', shape='rect', m=.05, minpt=12)
         for a, t in ms or []: s.box(gx + a * k - .11, bot + .02, .22, .22, '', f='orange', ln=None, shape='dia'); e = a * k > w - lab - .4; s.text(x + w - 1.7 if e else gx + a * k - .9, bot + .24, 1.8, .28, t, 14, 'orange', True, 'r' if e else 'c')
+    # ---- дошки, цикли, події (додано з презентацією 03)
+    def arc(s, cx, cy, rx, ry, a0, a1, color='navy', w=2, head='triangle', dash=None, n=40, skip=()):
+        """Дуга еліпса від кута a0 до a1 (градуси, за годинниковою стрілкою, 0 вгорі). skip - прямокутники, які дуга обходить."""
+        pts = []
+        for i in range(n * 4 + 1):
+            a = math.radians(a0 + (a1 - a0) * i / (n * 4)); q = (cx + rx * math.sin(a), cy - ry * math.cos(a))
+            if not any(x - .07 < q[0] < x + ww + .07 and y - .07 < q[1] < y + hh + .07 for x, y, ww, hh in skip): pts.append(q)
+        return s.path(pts, color, w, head, dash)
+    def cycle(s, items, cx, cy, rx, ry, bw=2.6, bh=.9, pt=16, f='blueL', hl=None, color='navy', start=0, labels=None, lpt=14):
+        """Цикл: фігури на еліпсі, з'єднані дугами за годинниковою стрілкою. hl: {номер: заливка}; labels - підписи дуг."""
+        n = len(items); r = []; bs = []
+        for i in range(n):
+            a = math.radians(start + 360 * i / n); bs.append((cx + rx * math.sin(a) - bw / 2, cy - ry * math.cos(a) - bh / 2, bw, bh))
+        for i in range(n):
+            s.arc(cx, cy, rx, ry, start + 360 * i / n, start + 360 * (i + 1) / n, 'gray', skip=(bs[i], bs[(i + 1) % n]))
+            if labels and labels[i]:
+                a = math.radians(start + 360 * (i + .5) / n); lx, ly = cx + (rx + .1) * math.sin(a), cy - (ry + .1) * math.cos(a); al = 'l' if math.sin(a) > .25 else 'r' if math.sin(a) < -.25 else 'c'
+                s.text(lx + .08 if al == 'l' else lx - 1.98 if al == 'r' else lx - .95, ly - .16, 1.9, .32, labels[i], lpt, 'gray', align=al)
+        for i, t in enumerate(items):
+            q = (hl or {}).get(i, f); dark = q in DARK; r.append(s.box(*bs[i], t, pt, q, None if dark else 'line', 'white' if dark else color))
+        return r
+    def board(s, cols, x=X0, y=Y0, w=W, h=4.0, pt=14, hpt=15, ch=.46, ws=None, group=None, rules=None, cgap=.09):
+        """Дошка: cols - [(назва, межа або None, [картки])], картка - текст або (текст, заливка).
+        group - [(перша, остання, підпис)] для спільної межі, rules - правила переходу під колонками."""
+        n = len(cols); ws = ws or [1] * n; k = w / sum(ws); ws = [v * k for v in ws]; rh = .72 if rules else 0; gh = .36 if group else 0; ht = .66; bh = h - rh - gh; cx = x; xs = []
+        for j, (a, lim, cards) in enumerate(cols):
+            cw = ws[j]; xs.append(cx); s.box(cx, y + gh, cw, bh, '', f='white', ln='gray', shape='rect')
+            s.box(cx, y + gh, cw, ht, f"**{a}**" + (f"\n{lim}" if lim else ''), hpt, 'navy', None, 'white', shape='rect', m=.04, minpt=12)
+            for i, c in enumerate(cards):
+                t, q = c if isinstance(c, tuple) else (c, 'blueL'); yy = y + gh + ht + .1 + i * (ch + cgap)
+                if yy + ch > y + gh + bh + .02: s.warn(f'дошка: картка «{t}» нижче за колонку «{a}»')
+                s.box(cx + .08, yy, cw - .16, ch, t, pt, q, {'orangeL': 'orange', 'white': 'line'}.get(q, None if q in DARK else 'blueM'), 'white' if q in DARK else 'ink', shape='rect', m=.04, minpt=11.5, dash='dash' if q == 'white' else None)
+            if rules and rules[j]: s.box(cx + .04, y + gh + bh + .06, cw - .08, rh - .06, rules[j], 13, 'grayL', None, 'ink', shape='rect', m=.04, minpt=11)
+            cx += cw
+        for a, b, t in group or []: s.box(xs[a] + .03, y, xs[b] + ws[b] - xs[a] - .06, gh - .05, t, 14, 'grayL', 'line', 'navy', True, shape='rect', minpt=12)
+        return xs, ws
+    def event(s, inp, course, out, y=Y0, h=3.6, heads=("Вхід", "Перебіг", "Результат"), ws=(3.2, 5.2, 3.2), pt=17, num=True):
+        """Картка події: що на вході, що відбувається, що на виході."""
+        gap = (W - sum(ws)) / 2; x = X0
+        for i, (hd, it, cw) in enumerate(zip(heads, (inp, course, out), ws)):
+            s.box(x, y, cw, .46, hd, 17, 'navy' if i == 1 else 'blue', None, 'white', True, shape='rect'); s.box(x, y + .46, cw, h - .46, '', f='white', shape='rect')
+            s.stack(x + .14, y + .58, cw - .28, h - .68, [(N if num and i == 1 else B)(*it)], maxpt=pt)
+            if i < 2: s.box(x + cw + .06, y + h / 2 - .16, gap - .12, .32, '', f='gray', ln=None, shape='arrow')
+            x += cw + gap
+    def person(s, x, y, name, sub='', pt=15, w=1.7, f='blue'):
+        """Людина: x - центр, y - верх. Заповнена фігурка на відміну від actor."""
+        s.box(x - .15, y, .3, .3, '', f=f, ln=None, shape='oval'); s.box(x - .27, y + .33, .54, .42, '', f=f, ln=None, r=.2); s.text(x - w / 2, y + .8, w, .3, name, pt, 'navy', True, 'c')
+        if sub: s.text(x - w / 2, y + 1.1, w, .5, sub, 13, 'gray', align='c')
     # ---- варіанти використання
     def actor(s, x, y, name, pt=15, w=1.5):
         """Дійова особа: x - центр, y - верх. Висота фігурки 0,85."""
@@ -391,7 +439,7 @@ class Slide:
         return sh
     # ---- рідні діаграми
     def chart(s, kind, cats, series, x, y, w, h, title=None, colors=None, labels=True, fmt='General', ymax=None, ymin=None, xt=None, yt=None, legend=None, log=False, gap=60, points=None, pt=12, overlap=None, smooth=False, dash=(), below=()):
-        types = {'bar': XL_CHART_TYPE.BAR_CLUSTERED, 'col': XL_CHART_TYPE.COLUMN_CLUSTERED, 'line': XL_CHART_TYPE.LINE_MARKERS, 'radar': XL_CHART_TYPE.RADAR_MARKERS, 'stack': XL_CHART_TYPE.COLUMN_STACKED, 'bstack': XL_CHART_TYPE.BAR_STACKED, 'plain': XL_CHART_TYPE.LINE, 'xy': XL_CHART_TYPE.XY_SCATTER_LINES_NO_MARKERS}
+        types = {'bar': XL_CHART_TYPE.BAR_CLUSTERED, 'col': XL_CHART_TYPE.COLUMN_CLUSTERED, 'line': XL_CHART_TYPE.LINE_MARKERS, 'radar': XL_CHART_TYPE.RADAR_MARKERS, 'stack': XL_CHART_TYPE.COLUMN_STACKED, 'bstack': XL_CHART_TYPE.BAR_STACKED, 'plain': XL_CHART_TYPE.LINE, 'area': XL_CHART_TYPE.AREA_STACKED, 'xy': XL_CHART_TYPE.XY_SCATTER_LINES_NO_MARKERS}
         if kind == 'xy':
             cd = XyChartData()
             for n, pts in series:
@@ -422,7 +470,7 @@ class Slide:
             else: se.format.fill.solid(); _color(se.format.fill.fore_color, colors[i])
             if points and i == 0:
                 for j, c in points.items(): q = se.points[j]; q.format.fill.solid(); _color(q.format.fill.fore_color, c)
-        if labels and kind not in ('radar', 'xy', 'plain'):
+        if labels and kind not in ('radar', 'xy', 'plain', 'area'):
             pl.has_data_labels = True; dl = pl.data_labels; dl.font.size = Pt(pt); dl.number_format = fmt; dl.number_format_is_linked = False; dl.show_value = True
             if kind in ('bar', 'col'): dl.position = XL_LABEL_POSITION.OUTSIDE_END
             elif kind == 'line':
