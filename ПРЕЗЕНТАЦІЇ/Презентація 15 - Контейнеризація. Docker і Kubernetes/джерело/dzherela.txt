@@ -1,0 +1,36 @@
+[1] Docker Documentation. URL: https://docs.docker.com/
+[2] Kubernetes Documentation. URL: https://kubernetes.io/docs/
+[3] Verma A., Pedrosa L., Korupolu M. et al. Large-scale Cluster Management at Google with Borg. Proc. EuroSys 2015. URL: https://research.google/pubs/pub43438/
+[4] Burns B., Grant B., Oppenheimer D., Brewer E., Wilkes J. Borg, Omega, and Kubernetes. ACM Queue. 2016. Vol. 14, no. 1. P. 70–93.
+[5] Open Container Initiative. Image Format Specification; Runtime Specification. URL: https://opencontainers.org/
+[6] Burns B., Beda J., Hightower K., Evenson L. Kubernetes: Up and Running. 3rd ed. Sebastopol : O'Reilly, 2022.
+[7] NVD. CVE-2019-5736. URL: https://nvd.nist.gov/vuln/detail/cve-2019-5736
+[8] Howard J. You Broke Reddit: The Pi-Day Outage. r/RedditEng, 21.03.2023. URL: https://www.reddit.com/r/RedditEng/comments/11xx5o0/
+[9] Tesla Cloud Servers Hacked by Cryptojackers. Tom's Hardware, 20.02.2018. URL: https://www.tomshardware.com/news/tesla-cloud-servers-hacked-cryptojackers,36543.html
+[10] CNCF Annual Cloud Native Survey 2025. 20.01.2026. URL: https://www.cncf.io/reports/the-cncf-annual-survey-2025/
+[11] Ingress NGINX Retirement: What You Need to Know. Kubernetes Blog, 11.11.2025. URL: https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/
+[12] Microsoft Learn. Containerize a .NET app. URL: https://learn.microsoft.com/dotnet/core/docker/build-container
+[13] Gateway API. URL: https://gateway-api.sigs.k8s.io/
+[14] Wiggins A. The Twelve-Factor App. 2011. URL: https://12factor.net/
+[15] Лекція 15 курсу «Технологія створення програмних продуктів»: приклади «Крамниця», досліди й вимірювання; повторні запуски під час підготовки презентації, грудень 2026.
+[16] Hykes S. The Future of Linux Containers. PyCon US, 15.03.2013. URL: https://pyvideo.org/pycon-us-2013/the-future-of-linux-containers.html
+[17] namespaces(7). Linux manual pages. URL: https://man7.org/linux/man-pages/man7/namespaces.7.html
+[18] Control Group v2. The Linux Kernel documentation. URL: https://docs.kernel.org/admin-guide/cgroup-v2.html
+[19] Overlay Filesystem. The Linux Kernel documentation. URL: https://docs.kernel.org/filesystems/overlayfs.html
+[20] Seccomp security profiles for Docker. URL: https://docs.docker.com/engine/security/seccomp/
+[21] Офіційний образ postgres; зміна PGDATA і тому у версії 18. URL: https://hub.docker.com/_/postgres ; https://github.com/docker-library/postgres/pull/1259
+[22] Compose file reference: version and name top-level elements. URL: https://docs.docker.com/reference/compose-file/version-and-name/
+[23] Kubernetes v1.36: User Namespaces are GA. URL: https://kubernetes.io/blog/2026/04/23/kubernetes-v1-36-userns-ga/ ; Sidecar Containers. URL: https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/
+[24] Dockershim Removal FAQ. Kubernetes Blog, 17.02.2022. URL: https://kubernetes.io/blog/2022/02/17/dockershim-faq/
+[25] Dockerfile reference. URL: https://docs.docker.com/reference/dockerfile/
+[26] Docker Hub usage and limits. URL: https://docs.docker.com/docker-hub/usage/
+[27] Docker. Building best practices. URL: https://docs.docker.com/build/building/best-practices/
+[28] .NET container image variants. URL: https://github.com/dotnet/dotnet-docker/blob/main/documentation/image-variants.md
+[29] Лабораторна робота 12 курсу «Технологія створення програмних продуктів»: контейнеризація «Системи замовлень».
+[30] Microsoft Learn. Garbage collector config settings. URL: https://learn.microsoft.com/en-us/dotnet/core/runtime-config/garbage-collector
+[31] etcd. Frequently Asked Questions. URL: https://etcd.io/docs/v3.5/faq/
+[32] kind. Quick Start. URL: https://kind.sigs.k8s.io/docs/user/quick-start/
+[33] Helm Documentation. URL: https://helm.sh/docs/
+[34] Horizontal Pod Autoscaling. URL: https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/
+[35] Pod Quality of Service Classes; Node-pressure Eviction. URL: https://kubernetes.io/docs/concepts/workloads/pods/pod-qos/ ; https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/
+[36] Pod Security Standards. URL: https://kubernetes.io/docs/concepts/security/pod-security-standards/
