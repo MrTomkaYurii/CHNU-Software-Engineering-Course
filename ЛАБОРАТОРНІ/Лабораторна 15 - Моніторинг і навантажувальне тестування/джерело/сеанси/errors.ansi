@@ -1,0 +1,13 @@
+[1;34mPS>[0m $log = docker compose logs api --no-log-prefix --since 15m | Where-Object { $_ -like '{*' } | ForEach-Object { $_ | ConvertFrom-Json }
+[1;34mPS>[0m $log | Group-Object LogLevel, Category | Sort-Object Count -Descending | Select-Object -First 4 Count, Name
+[0m[1m[32mCount Name[0m
+[0m[1m[32m-----[0m [0m[1m[32m----[0m
+[0m 1392 Warning, Shop.Application.Common.SlowRequestBehavior[0m
+[0m   10 Error, Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddleware[0m
+[0m   10 Error, Microsoft.EntityFrameworkCore.Query[0m
+[0m    5 Information, Microsoft.Hosting.Lifetime[0m
+[1;34mPS>[0m $log | Where-Object Exception | ForEach-Object { ($_.Exception -split "`n")[0] } | Group-Object | Select-Object Count, Name
+[0m[1m[32mCount Name[0m
+[0m[1m[32m-----[0m [0m[1m[32m----[0m
+[0m    8 System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.[0m
+[0m   13 System.OutOfMemoryException: Exception of type 'System.OutOfMemoryException' was thrown.[0m

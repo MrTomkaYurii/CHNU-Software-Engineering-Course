@@ -1,0 +1,11 @@
+[1;34mPS>[0m docker compose exec db psql -U shop -f /data/goods.sql
+[0mBEGIN[0m
+[0mINSERT 0 3994[0m
+[0mINSERT 0 7988[0m
+[0mINSERT 0 104000[0m
+[0mCOMMIT[0m
+[0mANALYZE[0m
+[0m товарів | записів історії цін[0m
+[0m---------+---------------------[0m
+[0m    4000 |              104000[0m
+[0m(1 row)[0m

@@ -1,0 +1,33 @@
+[1;34mPS>[0m docker compose run --rm -e NAME=before-1 k6 run load.js
+[0m[+] run 4/4[0m
+[0m [0m[32m✔[0m Container shop-db-1                [0m[32mHealthy[0m                                                                               [0m[34m0.0s[0m
+[0m [0m[32m✔[0m Container shop-prometheus-1        [0m[32mRunning[0m                                                                               [0m[34m0.0s[0m
+[0m [0m[32m✔[0m Container shop-api-1               [0m[32mRunning[0m                                                                               [0m[34m0.0s[0m
+[0m [0m[32m✔[0m Container shop-k6-run-9bd65736f1d5 [0m[32mCreated[0m                                                                               [0m[34m0.0s[0m
+[0m
+[0m[33m         /\      Grafana   /‾‾/[0m
+[0m[33m    /\  /  \     |\  __   /  /[0m
+[0m[33m   /  \/    \    | |/ /  /   ‾‾\[0m
+[0m[33m  /          \   |   (  |  (‾)  |[0m
+[0m[33m / __________ \  |_|\_\  \_____/[0m
+[0m
+[0m
+[0m     execution: [0m[36mlocal[0m
+[0m        script: [0m[36mload.js[0m
+[0m        output: [0m[36mopentelemetry (http/protobuf, http://prometheus:9090/api/v1/otlp/v1/metrics)[0m
+[0m
+[0m     scenarios: [0m[36m(100.00%) 1 scenario, 200 max VUs, 4m10s max duration (incl. graceful stop):[0m
+[0m              * buyers: Up to 200 looping VUs for 4m0s over 2 stages (gracefulRampDown: 10s, gracefulStop: 10s)[0m
+[0m
+[0m
+[0mПокупців 200, вимірювали 180 с після розігріву 60 с[0m
+[0m  відкрито сторінок    845 (4.7 за секунду)[0m
+[0m  середнє              25.7 с[0m
+[0m  половина, до         25.6 с[0m
+[0m  95 %, до             35.0 с[0m
+[0m  найдовше             42.3 с[0m
+[0m  не відкрилося        2.2 %[0m
+[0mНФВ-1 (95 % сторінок до 2 с): НЕ ВИКОНАНО[0m
+[0m
+[0mrunning (4m10.0s), 000/200 VUs, 1275 complete and 166 interrupted iterations[0m
+[0mbuyers [0m[32m✓[0m [======================================] 164/200 VUs  4m0s[0m

@@ -1,0 +1,16 @@
+groups:
+  - name: shop
+    rules:
+      - alert: Slow
+        expr: |
+          rate(http_server_request_duration_seconds_sum[1m])
+            / rate(http_server_request_duration_seconds_count[1m]) > 2000
+        annotations:
+          summary: "Щось повільно"
+
+      - alert: HighCpu
+        expr: rate(dotnet_process_cpu_time_seconds_total[30s]) > 0.3
+        labels:
+          severity: page
+        annotations:
+          summary: "Процесор!!!"

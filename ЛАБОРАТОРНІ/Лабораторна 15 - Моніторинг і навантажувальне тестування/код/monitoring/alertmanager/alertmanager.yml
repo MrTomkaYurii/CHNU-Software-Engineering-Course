@@ -1,0 +1,17 @@
+global:
+  smtp_smarthost: mailpit:1025
+  smtp_from: monitoring@shop.example
+  smtp_require_tls: false      # лише для навчальної пошти в тій самій мережі
+
+route:
+  receiver: duty
+  group_by: [alertname]
+  group_wait: 10s              # скільки збирати сповіщення в один лист
+  group_interval: 1m
+  repeat_interval: 1h          # як часто нагадувати, якщо не минуло
+
+receivers:
+  - name: duty
+    email_configs:
+      - to: duty@shop.example
+        send_resolved: true

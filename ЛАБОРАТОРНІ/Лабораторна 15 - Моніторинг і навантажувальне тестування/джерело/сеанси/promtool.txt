@@ -1,0 +1,3 @@
+PS> docker compose exec prometheus promtool test rules /etc/prometheus/tests.yml
+Processing test file: /etc/prometheus/tests.yml
+  SUCCESS

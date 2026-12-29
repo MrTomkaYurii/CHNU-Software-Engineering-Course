@@ -1,0 +1,24 @@
+# Перевірка правил без застосунку й без навантаження:
+#   docker compose exec prometheus promtool test rules /etc/prometheus/tests.yml
+rule_files:
+  - rules.yml
+
+evaluation_interval: 5s
+
+tests:
+  - name: застосунок зник
+    interval: 5s
+    input_series:
+      - series: 'up{job="shop-api", instance="api:9464"}'
+        values: "1x4 0x20"                 # 25 секунд працює, далі мовчить
+    alert_rule_test:
+      - eval_time: 50s                     # мовчить 25 с: ще рано
+        alertname: ShopDown
+        exp_alerts: []
+      - eval_time: 60s                     # мовчить 35 с: час кликати
+        alertname: ShopDown
+        exp_alerts:
+          - exp_labels: { severity: page, job: shop-api, instance: "api:9464" }
+            exp_annotations:
+              summary: "Застосунок не віддає метрик понад 30 с"
+              description: "Перевірте docker compose ps, потім docker compose logs api."

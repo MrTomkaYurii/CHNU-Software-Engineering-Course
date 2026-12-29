@@ -1,0 +1,9 @@
+[1;34mPS>[0m docker stats --no-stream --format "table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}"
+[0mNAME                       CPU %     MEM USAGE / LIMIT[0m
+[0mshop-k6-run-5d4d74f0f17e   1.00%     380.5MiB / 15.71GiB[0m
+[0mshop-grafana-1             0.43%     384.4MiB / 15.71GiB[0m
+[0mshop-api-1                 94.44%    720.9MiB / 1GiB[0m
+[0mshop-db-1                  241.69%   376.7MiB / 15.71GiB[0m
+[0mshop-prometheus-1          0.61%     53.93MiB / 15.71GiB[0m
+[0mshop-alertmanager-1        0.07%     12.16MiB / 15.71GiB[0m
+[0mshop-mailpit-1             0.00%     8.449MiB / 15.71GiB[0m

@@ -1,0 +1,45 @@
+[1;34mPS>[0m docker compose run --rm -e NAME=stress-before k6 run stress.js
+[0m[+] run 4/4[0m
+[0m [0m[32m✔[0m Container shop-db-1                [0m[32mHealthy[0m                                                                               [0m[34m0.0s[0m
+[0m [0m[32m✔[0m Container shop-prometheus-1        [0m[32mRunning[0m                                                                               [0m[34m0.0s[0m
+[0m [0m[32m✔[0m Container shop-api-1               [0m[32mRunning[0m                                                                               [0m[34m0.0s[0m
+[0m [0m[32m✔[0m Container shop-k6-run-4417afc685aa [0m[32mCreated[0m                                                                               [0m[34m0.0s[0m
+[0m
+[0m[33m         /\      Grafana   /‾‾/[0m
+[0m[33m    /\  /  \     |\  __   /  /[0m
+[0m[33m   /  \/    \    | |/ /  /   ‾‾\[0m
+[0m[33m  /          \   |   (  |  (‾)  |[0m
+[0m[33m / __________ \  |_|\_\  \_____/[0m
+[0m
+[0m
+[0m     execution: [0m[36mlocal[0m
+[0m        script: [0m[36mstress.js[0m
+[0m        output: [0m[36mopentelemetry (http/protobuf, http://prometheus:9090/api/v1/otlp/v1/metrics)[0m
+[0m
+[0m     scenarios: [0m[36m(100.00%) 8 scenarios, 300 max VUs, 4m0s max duration (incl. graceful stop):[0m
+[0m              * s10: 1.00 iterations/s for 30s (maxVUs: 20-300)[0m
+[0m              * s20: 2.00 iterations/s for 30s (maxVUs: 20-300, startTime: 30s)[0m
+[0m              * s40: 4.00 iterations/s for 30s (maxVUs: 20-300, startTime: 1m0s)[0m
+[0m              * s80: 8.00 iterations/s for 30s (maxVUs: 20-300, startTime: 1m30s)[0m
+[0m              * s160: 16.00 iterations/s for 30s (maxVUs: 20-300, startTime: 2m0s)[0m
+[0m              * s320: 32.00 iterations/s for 30s (maxVUs: 20-300, startTime: 2m30s)[0m
+[0m              * s640: 64.00 iterations/s for 30s (maxVUs: 20-300, startTime: 3m0s)[0m
+[0m              * s1280: 128.00 iterations/s for 30s (maxVUs: 20-300, startTime: 3m30s)[0m
+[0m
+[0m
+[0m покупців   сторінок/с   відкрито   половина до    95 % до   помилок   НФВ-1[0m
+[0m       10            1         30        0.28 с     0.36 с     0.0 %     так[0m
+[0m       20            2         60        0.27 с     0.32 с     0.0 %     так[0m
+[0m       40            4        119        0.30 с     0.36 с     0.0 %     так[0m
+[0m       80            8         84        2.79 с     5.54 с     0.0 %      НІ[0m
+[0mОстання сходинка, де вимогу виконано: 40[0m
+[0m
+[0mrunning (1m46.0s), 000/037 VUs, 293 complete and 29 interrupted iterations[0m
+[0ms10   [0m[32m✓[0m [======================================] 000/020 VUs  30s        1.00 iters/s[0m
+[0ms20   [0m[32m✓[0m [======================================] 000/020 VUs  30s        2.00 iters/s[0m
+[0ms40   [0m[32m✓[0m [======================================] 002/020 VUs  30s        4.00 iters/s[0m
+[0ms80   [0m[31m✗[0m [===================>------------------] 027/037 VUs  16.0s/30s  8.00 iters/s[0m
+[0ms160  • [--------------------------------------] waiting      0m14.0s[0m
+[0ms320  • [--------------------------------------] waiting      0m44.0s[0m
+[0ms640  • [--------------------------------------] waiting      1m14.0s[0m
+[0ms1280 • [--------------------------------------] waiting      1m44.0s[0m

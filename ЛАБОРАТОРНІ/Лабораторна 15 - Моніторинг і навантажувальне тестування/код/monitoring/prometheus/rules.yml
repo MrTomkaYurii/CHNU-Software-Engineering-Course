@@ -1,0 +1,31 @@
+groups:
+  - name: shop
+    rules:
+      # Готовий ряд: частка відповідей каталогу, довших за 2 с. НФВ-1 дозволяє 5 %.
+      - record: shop:catalog_slow:ratio
+        expr: |
+          1 - sum(rate(http_server_request_duration_seconds_bucket{
+                    http_route="api/catalog", le="2.0"}[2m]))
+            / sum(rate(http_server_request_duration_seconds_count{
+                    http_route="api/catalog"}[2m]))
+
+      - alert: CatalogSlow
+        expr: shop:catalog_slow:ratio > 0.05
+        for: 1m                    # не будимо людину через один повільний запит
+        keep_firing_for: 1m        # не кажемо «минуло», якщо метрики на мить зникли
+        labels:
+          severity: page
+        annotations:
+          summary: "{{ $value | humanizePercentage }} відповідей каталогу довші за 2 с (НФВ-1)"
+          description: >-
+            Покупці чекають. Відкрийте панель «Система замовлень», подивіться
+            на процесор і чергу, поверніть попередню версію.
+
+      - alert: ShopDown
+        expr: up{job="shop-api"} == 0
+        for: 30s
+        labels:
+          severity: page
+        annotations:
+          summary: "Застосунок не віддає метрик понад 30 с"
+          description: "Перевірте docker compose ps, потім docker compose logs api."

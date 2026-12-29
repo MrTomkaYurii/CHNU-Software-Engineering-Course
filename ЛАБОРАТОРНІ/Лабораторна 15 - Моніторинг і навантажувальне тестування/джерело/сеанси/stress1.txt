@@ -1,0 +1,45 @@
+PS> docker compose run --rm -e NAME=stress-before k6 run stress.js
+[+] run 4/4
+ ✔ Container shop-db-1                Healthy                                                                               0.0s
+ ✔ Container shop-prometheus-1        Running                                                                               0.0s
+ ✔ Container shop-api-1               Running                                                                               0.0s
+ ✔ Container shop-k6-run-4417afc685aa Created                                                                               0.0s
+
+         /\      Grafana   /‾‾/
+    /\  /  \     |\  __   /  /
+   /  \/    \    | |/ /  /   ‾‾\
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/
+
+
+     execution: local
+        script: stress.js
+        output: opentelemetry (http/protobuf, http://prometheus:9090/api/v1/otlp/v1/metrics)
+
+     scenarios: (100.00%) 8 scenarios, 300 max VUs, 4m0s max duration (incl. graceful stop):
+              * s10: 1.00 iterations/s for 30s (maxVUs: 20-300)
+              * s20: 2.00 iterations/s for 30s (maxVUs: 20-300, startTime: 30s)
+              * s40: 4.00 iterations/s for 30s (maxVUs: 20-300, startTime: 1m0s)
+              * s80: 8.00 iterations/s for 30s (maxVUs: 20-300, startTime: 1m30s)
+              * s160: 16.00 iterations/s for 30s (maxVUs: 20-300, startTime: 2m0s)
+              * s320: 32.00 iterations/s for 30s (maxVUs: 20-300, startTime: 2m30s)
+              * s640: 64.00 iterations/s for 30s (maxVUs: 20-300, startTime: 3m0s)
+              * s1280: 128.00 iterations/s for 30s (maxVUs: 20-300, startTime: 3m30s)
+
+
+ покупців   сторінок/с   відкрито   половина до    95 % до   помилок   НФВ-1
+       10            1         30        0.28 с     0.36 с     0.0 %     так
+       20            2         60        0.27 с     0.32 с     0.0 %     так
+       40            4        119        0.30 с     0.36 с     0.0 %     так
+       80            8         84        2.79 с     5.54 с     0.0 %      НІ
+Остання сходинка, де вимогу виконано: 40
+
+running (1m46.0s), 000/037 VUs, 293 complete and 29 interrupted iterations
+s10   ✓ [======================================] 000/020 VUs  30s        1.00 iters/s
+s20   ✓ [======================================] 000/020 VUs  30s        2.00 iters/s
+s40   ✓ [======================================] 002/020 VUs  30s        4.00 iters/s
+s80   ✗ [===================>------------------] 027/037 VUs  16.0s/30s  8.00 iters/s
+s160  • [--------------------------------------] waiting      0m14.0s
+s320  • [--------------------------------------] waiting      0m44.0s
+s640  • [--------------------------------------] waiting      1m14.0s
+s1280 • [--------------------------------------] waiting      1m44.0s
