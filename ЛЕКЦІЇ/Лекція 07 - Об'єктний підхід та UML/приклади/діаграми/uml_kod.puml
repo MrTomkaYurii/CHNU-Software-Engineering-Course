@@ -1,0 +1,23 @@
+@startuml uml_kod
+!include _style.inc
+hide footbox
+participant ": Поїздка" as P
+participant "с : Станція" as S
+participant "т : Тариф" as T
+participant "к : Користувач" as K
+[-> P : завершити(станція)
+activate P
+P -> S : прийняти(велосипед)
+activate S
+deactivate S
+P -> P : кінець = now
+P -> T : вартість(хвилин)
+activate T
+T --> P : сума
+deactivate T
+P -> K : списати(сума)
+activate K
+deactivate K
+[<-- P : сума
+deactivate P
+@enduml

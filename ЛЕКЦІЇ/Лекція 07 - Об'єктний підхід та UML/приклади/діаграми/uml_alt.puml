@@ -1,0 +1,25 @@
+@startuml uml_alt
+!include _style.inc
+hide footbox
+actor "Користувач" as U
+participant ": Термінал" as T
+participant ": Станція" as S
+participant ": Рахунок" as A
+U -> T : ввестиКод(код)
+activate T
+ref over T, A : Перевірити баланс
+alt баланс достатній
+  loop доки замок не відкрито, найбільше 3 рази
+    T -> S : видати()
+    activate S
+    S --> T : результат
+    deactivate S
+  end
+  opt перша поїздка
+    T -> U : показатиПоради()
+  end
+else недостатній
+  T -> U : запропонуватиПоповнення()
+end
+deactivate T
+@enduml

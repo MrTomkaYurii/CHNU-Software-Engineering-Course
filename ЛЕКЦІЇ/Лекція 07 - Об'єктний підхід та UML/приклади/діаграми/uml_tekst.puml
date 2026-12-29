@@ -1,0 +1,22 @@
+@startuml uml_tekst
+!include _style.inc
+hide circle
+skinparam nodesep 90
+class Станція {
+  +адреса : String
+  +вільніМісця() : Integer
+}
+class Замок {
+  +номер : Integer
+  +відкрити()
+}
+class Велосипед {
+  +номер : String
+}
+class Електровелосипед {
+  -заряд : Integer
+}
+Станція *-right- "1..40" Замок
+Замок "0..1" -right- "0..1" Велосипед
+Велосипед <|-- Електровелосипед
+@enduml
