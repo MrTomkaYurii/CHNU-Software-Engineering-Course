@@ -7,6 +7,7 @@
 """
 import deckkit
 from webkit import *
+from patkit import *
 
 def win(s, x, y, w, text, title=None, pt=16, k=1.19, **o):
     """Вікно термінала або файлу, висота якого точно за текстом. Рядок із «!» виділено. Повертає y нижнього краю."""
@@ -23,7 +24,9 @@ def quad(s, x, y, w, h, cells, xs, ys, pt=17, lx=1.55, ly=.42, gap=.14):
     for i, (a, b, c) in enumerate(cells):
         cx, cy = x + lx + (i % 2) * (cw + gap), y + ly + (i // 2) * (ch + gap); r.append(BX(cx, cy, cw, ch))
         s.box(cx, cy, cw, ch, '', f=c + 'L' if c != 'white' else 'white', ln=c if c != 'white' else 'gray', shape='rect', lw=1.5)
-        s.text(cx + .14, cy + .1, cw - .28, .36, a, pt + 2, c if c not in ('white', 'gray') else 'navy', True); s.fit(cx + .14, cy + .5, cw - .28, ch - .58, b, pt)
+        q = pt + 2
+        while q > 14 and tw(a, q, True) > cw - .3: q -= .5
+        s.text(cx + .14, cy + .1, cw - .28, .36, a, q, c if c not in ('white', 'gray') else 'navy', True); s.fit(cx + .14, cy + .5, cw - .28, ch - .58, b, pt)
     return r
 
 def phases(s, x, y, w, items, h=.62, pt=16):
