@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="uk">
+<head><meta charset="utf-8"><title>Навчальний банк</title><link rel="stylesheet" href="shop.css"></head>
+<body>
+<main>
+  <h2>Навчальний банк</h2>
+  <p>Замовлення <strong id="order" data-testid="bank-order"></strong>, до сплати <strong id="amount" data-testid="bank-amount"></strong></p>
+  <p class="muted">Даних картки ця сторінка не просить: гроші несправжні.</p>
+  <button id="pay" data-testid="bank-pay">Схвалити оплату</button>
+  <button id="reject" class="quiet" data-testid="bank-reject">Відхилити</button>
+  <p id="result" role="status" data-testid="bank-result"></p>
+</main>
+<script src="shop.js"></script>
+<script>
+const query = new URLSearchParams(location.search);
+const texts = { Accepted: 'Оплату прийнято', Rejected: 'Банк відмовив. Спробуйте ще раз', RefundNeeded: 'Замовлення вже не чекає на оплату, кошти повертаємо' };
+$('order').textContent = query.get('order');
+$('amount').textContent = money(Number(query.get('amount')));
+async function send(approve) {
+  const result = await api('POST', '/bank-simulator', { orderNumber: query.get('order'), amount: Number(query.get('amount')), approve });
+  $('result').textContent = result.ok ? texts[result.data.outcome] : explain(result);
+  if (result.ok) parent.postMessage('paid', location.origin);
+}
+$('pay').onclick = () => send(true);
+$('reject').onclick = () => send(false);
+</script>
+</body>
+</html>
