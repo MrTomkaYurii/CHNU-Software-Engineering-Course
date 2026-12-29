@@ -1,0 +1,33 @@
+PS> docker compose run --rm -e NAME=before-1 k6 run load.js
+[+] run 4/4
+ ✔ Container shop-db-1                Healthy                                                                               0.0s
+ ✔ Container shop-prometheus-1        Running                                                                               0.0s
+ ✔ Container shop-api-1               Running                                                                               0.0s
+ ✔ Container shop-k6-run-9bd65736f1d5 Created                                                                               0.0s
+
+         /\      Grafana   /‾‾/
+    /\  /  \     |\  __   /  /
+   /  \/    \    | |/ /  /   ‾‾\
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/
+
+
+     execution: local
+        script: load.js
+        output: opentelemetry (http/protobuf, http://prometheus:9090/api/v1/otlp/v1/metrics)
+
+     scenarios: (100.00%) 1 scenario, 200 max VUs, 4m10s max duration (incl. graceful stop):
+              * buyers: Up to 200 looping VUs for 4m0s over 2 stages (gracefulRampDown: 10s, gracefulStop: 10s)
+
+
+Покупців 200, вимірювали 180 с після розігріву 60 с
+  відкрито сторінок    845 (4.7 за секунду)
+  середнє              25.7 с
+  половина, до         25.6 с
+  95 %, до             35.0 с
+  найдовше             42.3 с
+  не відкрилося        2.2 %
+НФВ-1 (95 % сторінок до 2 с): НЕ ВИКОНАНО
+
+running (4m10.0s), 000/200 VUs, 1275 complete and 166 interrupted iterations
+buyers ✓ [======================================] 164/200 VUs  4m0s

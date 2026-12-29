@@ -1,0 +1,27 @@
+PS> $log = docker compose logs api --no-log-prefix --since 15m | ForEach-Object { $_ | ConvertFrom-Json }
+ConvertFrom-Json: Conversion from JSON failed with error: Unexpected character encountered while parsing value: C. Path '', line
+ 0, position 0.
+ConvertFrom-Json: Conversion from JSON failed with error: Unexpected character encountered while parsing value: E. Path '', line
+ 0, position 0.
+PS> $log | Group-Object LogLevel, Category | Sort-Object Count -Descending | Select-Object -First 4 Count, Name
+ConvertFrom-Json: Conversion from JSON failed with error: Unexpected character encountered while parsing value: C. Path '', line
+ 0, position 0.
+ConvertFrom-Json: Conversion from JSON failed with error: Unexpected character encountered while parsing value: E. Path '', line
+ 0, position 0.
+
+Count Name
+----- ----
+    5 Information, Microsoft.Hosting.Lifetime
+    1 Warning, Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager
+    1 Warning, Microsoft.AspNetCore.DataProtection.Repositories.FileSystemXmlRepository
+PS> $log | Where-Object LogLevel -eq Error | ForEach-Object { ($_.Exception -split "`n")[0] } | Group-Object | Select-Object Count, Name
+ConvertFrom-Json: Conversion from JSON failed with error: Unexpected character encountered while parsing value: C. Path '', line
+ 0, position 0.
+ConvertFrom-Json: Conversion from JSON failed with error: Unexpected character encountered while parsing value: E. Path '', line
+ 0, position 0.
+
+Count Name
+----- ----
+    5 Information, Microsoft.Hosting.Lifetime
+    1 Warning, Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager
+    1 Warning, Microsoft.AspNetCore.DataProtection.Repositories.FileSystemXmlRepository

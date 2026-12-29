@@ -1,0 +1,85 @@
+# Доповнення до compose.yaml із лабораторної 12: метрики, панелі, сповіщення, навантаження.
+# Обидва файли з'єднує рядок COMPOSE_FILE у .env. Усі сторінки відкрито лише для цього комп'ютера.
+services:
+  api:
+    environment:
+      ASPNETCORE_HTTP_PORTS: "8080;9464"           # 9464 лише для Prometheus, назовні його не відкрито
+      OTEL_SERVICE_NAME: shop-api
+      Logging__Console__FormatterName: json        # журнал рядками JSON
+      Logging__Console__FormatterOptions__IncludeScopes: "true"
+    cpus: ${API_CPUS:-1}                           # однаковий «сервер» на всіх комп'ютерах
+    mem_limit: ${API_MEMORY:-1g}
+
+  db:
+    command: postgres -c shared_preload_libraries=pg_stat_statements   # лічильник запитів
+    volumes:
+      - ./data:/data:ro                            # goods.sql, queries.sql
+
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.retention.time=7d
+      - --web.enable-otlp-receiver                 # сюди надсилає свої числа k6
+    ports:
+      - "127.0.0.1:9090:9090"
+    volumes:
+      - ./monitoring/prometheus:/etc/prometheus:ro
+      - prometheus-data:/prometheus
+    restart: unless-stopped
+
+  alertmanager:
+    image: prom/alertmanager:v0.35.1
+    ports:
+      - "127.0.0.1:9093:9093"
+    volumes:
+      - ./monitoring/alertmanager:/etc/alertmanager:ro
+    restart: unless-stopped
+
+  mailpit:                                         # навчальна пошта: листи нікуди не йдуть
+    image: axllent/mailpit:v1.35.1
+    ports:
+      - "127.0.0.1:8025:8025"
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:13.0.16
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:?задайте у файлі .env}
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/shop.json
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+
+  k6:                                              # не служба, а програма: docker compose run --rm k6 …
+    image: grafana/k6:2.4.0
+    profiles: ["load"]
+    user: "0:0"                                    # щоб записати звіт у теку results
+    working_dir: /k6
+    environment:
+      BASE_URL: http://api:8080
+      K6_LOG_OUTPUT: file=/results/k6.log          # сюди потрапляє причина кожного невдалого запиту
+      K6_OUT: opentelemetry                        # числа k6 видно на тій самій панелі
+      K6_OTEL_EXPORTER_PROTOCOL: http/protobuf
+      K6_OTEL_HTTP_EXPORTER_ENDPOINT: prometheus:9090
+      K6_OTEL_HTTP_EXPORTER_URL_PATH: /api/v1/otlp/v1/metrics
+      K6_OTEL_HTTP_EXPORTER_INSECURE: "true"
+      K6_OTEL_METRIC_PREFIX: k6_
+    volumes:
+      - ./k6:/k6:ro
+      - ./results:/results
+    depends_on:
+      - api
+      - prometheus
+
+volumes:
+  prometheus-data:
+  grafana-data:
