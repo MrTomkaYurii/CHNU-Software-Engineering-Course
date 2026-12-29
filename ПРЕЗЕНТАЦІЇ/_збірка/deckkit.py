@@ -38,6 +38,7 @@ for _k in ('blue', 'orange', 'green', 'purple', 'gray', 'teal', 'navy'):
     COL[_k + 'L'] = (COL[_k][0], 0.93 if _k == 'navy' else 0.9)   # ледь помітна заливка
     COL[_k + 'M'] = (COL[_k][0], 0.6)    # середній: межі, лінії
 COL['line'] = (TC.ACCENT_5, 0.6)
+DARK = ('navy', 'blue', 'green', 'orange', 'teal', 'gray')   # заливки, на яких текст білий
 
 X0, Y0, W, H = 0.55, 1.42, 12.23, 5.36      # робоче поле слайда
 MINPT = 14                                  # найменший кегль основного тексту
@@ -325,6 +326,56 @@ class Slide:
                 tc.insert(0, lnb)
         s.tab_bottom = y + sum(hs)
         return t
+    # ---- готові композиції
+    def fit(s, x, y, w, h, t, pt=17, minpt=14, **k):
+        """Текст, кегль якого зменшується до minpt, доки не вміститься."""
+        while pt > minpt and sum(nlines2(q, w, pt, k.get('bold', False)) for q in t.split('\n')) * lh(pt) > h: pt -= .5
+        return s.text(x, y, w, h, t, pt, **k)
+    def cards(s, items, n=None, x=X0, y=Y0, w=W, h=H, gap=.22, pt=20, hpt=20, num=False, fills=None):
+        """Картки сіткою: items - [(назва, текст)], n - карток у рядку. Кегль спільний для всіх. num: True або номер першої."""
+        n = n or len(items); rows = -(-len(items) // n); cw = (w - gap * (n - 1)) / n; ch = (h - gap * (rows - 1)) / rows; iw = cw - .3; o = .5 if num else 0
+        ht = max(nlines2(a, iw - o, hpt, True) for a, b in items) * lh(hpt)
+        if num: ht = max(ht, .4)
+        while pt > 14 and any(sum(nlines2(q, iw, pt, False) for q in b.split('\n')) * lh(pt) + ht + .3 > ch for a, b in items): pt -= .5
+        for i, (a, b) in enumerate(items):
+            cx, cy = x + (i % n) * (cw + gap), y + (i // n) * (ch + gap); s.box(cx, cy, cw, ch, '', f=(fills[i] if fills else 'white'))
+            if num: s.box(cx + .12, cy + .12, .4, .4, str(i + int(num)), 15, 'blue', None, 'white', True, 'oval', m=0)
+            s.text(cx + .15 + o, cy + .12, iw - o, ht, a, hpt, 'navy', True, anchor='m' if num else 't'); s.text(cx + .15, cy + .18 + ht, iw, ch - ht - .26, b, pt)
+    def flow(s, items, x=X0, y=Y0, w=W, h=.9, pt=16, gap=.32, f='blueL', ln='blueM', color='navy', bold=True, hl=None):
+        """Ланцюжок фігур зі стрілками. hl: {номер: заливка}, темна заливка дає білий текст."""
+        n = len(items); bw = (w - gap * (n - 1)) / n; r = []
+        for i, t in enumerate(items):
+            q = (hl or {}).get(i, f); dark = q in DARK
+            r.append(s.box(x + i * (bw + gap), y, bw, h, t, pt, q, None if dark else ln, 'white' if dark else color, bold))
+            if i: s.link(r[i - 1], r[i], 3, 1)
+        return r
+    def timeline(s, items, y=4.0, x=X0, w=W, pt=15, h=1.5, hl=()):
+        """Шкала часу: items - [(рік, текст)], підписи по черзі згори та знизу."""
+        n = len(items); st = w / n; bw = min(st * 1.6, 3.2); s.line(x, y, x + w, y, 'navy', 2.5)
+        for i, (a, t) in enumerate(items):
+            c = x + st * (i + .5); up = i % 2 == 0; bx = min(max(c - bw / 2, x), x + w - bw); by = y - .55 - h if up else y + .55
+            s.line(c, y, c, by + h if up else by, 'gray', 1, None); s.box(c - .08, y - .08, .16, .16, '', f='orange' if i in hl else 'navy', ln=None, shape='oval')
+            s.text(c - .7 if up else c - .7, y + .1 if up else y - .4, 1.4, .3, a, 16, 'orange' if i in hl else 'navy', True, 'c'); s.box(bx, by, bw, h, t, pt, 'orangeL' if i in hl else 'blueL', 'orangeM' if i in hl else 'blueM', minpt=13)
+    def gantt(s, rows, n, x=X0, y=Y0, w=W, h=4.4, lab=2.6, unit='Тиждень', phases=None, ms=None, pt=15, step=1):
+        """Стрічкова діаграма: rows - [(назва, початок, кінець, заливка, підпис)], n - кількість поділок,
+        phases - [(назва, початок, кінець, колір)], ms - [(поділка, підпис)] для віх."""
+        gx = x + lab; k = (w - lab) / n; top = y + .32
+        if phases:
+            for a, b, c, q in phases: s.box(gx + b * k + .02, top, (c - b) * k - .04, .42, a, 15, q, None, 'white', True, shape='rect', m=.03)
+            top += .5
+        bot = y + h - (.55 if ms else .05); rh = (bot - top) / len(rows)
+        s.text(x, y, lab - .1, .3, unit, 13, 'gray')
+        for i in range(0, n + 1): s.line(gx + i * k, top, gx + i * k, bot, 'line', .5, None)
+        for i in range(0, n, step) if unit else (): s.text(gx + i * k, y, k * step, .28, str(i + 1), 13, 'gray', align='c' if step == 1 else 'l')
+        for i, (a, b, c, q, t) in enumerate(rows):
+            yy = top + i * rh; s.text(x, yy, lab - .12, rh, a, pt, 'navy', True, anchor='m'); s.box(gx + b * k + .02, yy + rh * .16, (c - b) * k - .04, rh * .68, t, pt - 1, q, None if q in DARK else 'blueM', 'white' if q in DARK else 'ink', shape='rect', m=.05, minpt=12)
+        for a, t in ms or []: s.box(gx + a * k - .11, bot + .02, .22, .22, '', f='orange', ln=None, shape='dia'); e = a * k > w - lab - .4; s.text(x + w - 1.7 if e else gx + a * k - .9, bot + .24, 1.8, .28, t, 14, 'orange', True, 'r' if e else 'c')
+    # ---- варіанти використання
+    def actor(s, x, y, name, pt=15, w=1.5):
+        """Дійова особа: x - центр, y - верх. Висота фігурки 0,85."""
+        s.box(x - .13, y, .26, .26, '', f='white', ln='navy', lw=1.75, shape='oval'); s.line(x, y + .26, x, y + .56, w=1.75, head=None); s.line(x - .2, y + .36, x + .2, y + .36, w=1.75, head=None)
+        s.line(x, y + .56, x - .17, y + .85, w=1.75, head=None); s.line(x, y + .56, x + .17, y + .85, w=1.75, head=None); s.text(x - w / 2, y + .88, w, .5, name, pt, 'navy', True, 'c')
+    def usecase(s, x, y, w, h, t, pt=15, f='blueL'): return s.box(x, y, w, h, t, pt, f, 'blue', shape='oval')
     # ---- картинки
     def pic(s, file, x, y, w, h, cap=None, alt=None, fit='in', frame=True):
         p = s.d.img(file); iw, ih = Image.open(p).size
