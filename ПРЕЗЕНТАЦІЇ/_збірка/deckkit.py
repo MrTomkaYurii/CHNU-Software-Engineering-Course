@@ -160,7 +160,7 @@ KIND = {'def': ('Означення', 'blue'), 'rule': ('Правило', 'navy'
 class C:      # виноска: означення, правило, приклад, кейс...
     def __init__(s, kind, title, *body, num=False): s.kind, s.title, s.body, s.num = kind, title, body, num
 class CODE:   # зразок документа моноширинним шрифтом
-    def __init__(s, text, title=None): s.t, s.title = text.strip('\n'), title
+    def __init__(s, text, title=None, top=14): s.t, s.title, s.top = text.strip('\n'), title, top   # top - найбільший кегль
 class GAP:
     def __init__(s, h=0.1): s.h = h
 
@@ -254,7 +254,7 @@ class Slide:
     def _ctitle(s, b):
         k = KIND[b.kind][0]; return f'{k}. {b.title}' if b.title else k
     def _cpt(s, b, w, pt):
-        m = max(len(l) for l in b.t.split('\n')); c = min(pt - 1, 14)
+        m = max(len(l) for l in b.t.split('\n')); c = min(pt - 1, b.top)
         while c > 11.5 and tw('0' * m, c, mono=True) > w - 0.3: c -= 0.25
         if tw('0' * m, c, mono=True) > w - 0.25: s.warn(f'код задовгий: {m} знаків')
         return c
@@ -464,6 +464,75 @@ class Slide:
                 ly = y2 + gh + .18 + j * (lh_ + lgap); s.line(gx + .1, ly + lh_ / 2, gx + .24, ly + lh_ / 2, 'gray', 1.25, None)
                 q = t in hl; s.box(gx + .24, ly, gw - .24, lh_, t, pt - .5, 'orangeL' if q else 'blueL', 'orangeM' if q else 'blueM', shape='rect', m=.04, minpt=12)
                 if ly + lh_ > y + h + .05: s.warn(f'дерево: «{t}» нижче за поле')
+    # ---- моделі вимог: підписи ліній, сутності, стани, доріжки, потоки даних (додано з презентацією 05)
+    def lab(s, cx, cy, t, pt=14, color='gray', w=None, bold=False, f='white', ital=False):
+        """Підпис із білим тлом, який лягає поверх лінії: cx, cy - центр."""
+        ls = t.split('\n'); w = w or max(tw(re.sub(r'\*\*|__|`', '', q), pt, bold or '**' in q) for q in ls) + .14; n = sum(nlines2(q, w, pt, bold) for q in ls); h = n * lh(pt) + .04
+        b = s.s.shapes.add_shape(SH.RECTANGLE, Inches(cx - w / 2), Inches(cy - h / 2), Inches(w), Inches(h)); _noshadow(b); fill(b, f); line(b, None)
+        tf = _frame(b, anchor='m')
+        for i, q in enumerate(ls): _par(tf.paragraphs[0] if i == 0 else tf.add_paragraph(), q, pt, color, bold, 'c', ital=ital)
+        return b
+    def dep(s, x1, y1, x2, y2, t='', color='navy', pt=14, at=.5, dy=0):
+        """Залежність UML: штрихова лінія з відкритою стрілкою та підписом, як у «include» та «extend»."""
+        c = s.line(x1, y1, x2, y2, color, 1.5, 'arrow', dash='dash')
+        if t: s.lab(x1 + (x2 - x1) * at, y1 + (y2 - y1) * at + dy, t, pt, color if color != 'navy' else 'gray')
+        return c
+    def gen(s, x1, y1, x2, y2, color='navy', r=.2, via=None):
+        """Узагальнення UML: суцільна лінія з порожнистим трикутником біля предка (x2, y2). via - проміжні точки ламаної."""
+        pts = [(x1, y1)] + list(via or []) + [(x2, y2)]; (a, b) = pts[-2]; L = math.hypot(x2 - a, y2 - b); ux, uy = (x2 - a) / L, (y2 - b) / L; bx, by = x2 - ux * r, y2 - uy * r
+        s.path(pts[:-1] + [(bx, by)], color, 1.5, None); return s.path([(x2, y2), (bx - uy * r * .55, by + ux * r * .55), (bx + uy * r * .55, by - ux * r * .55)], color, 1.5, None, closed=True, f='white')
+    def entity(s, x, y, w, name, attrs, pt=14, hpt=16, rh=.3, hh=.42, f='blue', keys=1, body='white', mark=''):
+        """Сутність, об'єкт або клас: назва і перелік атрибутів; перші keys рядків виділено як ідентифікатор. Повертає висоту."""
+        s.box(x, y, w, hh, name, hpt, f, None, 'white', True, 'rect', m=.05, minpt=12); h = rh * len(attrs) + .1; s.box(x, y + hh, w, h, '', f=body, ln=f if f in DARK else 'line', shape='rect')
+        for i, a in enumerate(attrs):
+            if tw(re.sub(r'\*\*|__|`', '', mark + a), pt, i < keys) > w - .2: s.warn(f'сутність «{name}»: рядок «{a}» задовгий')
+            s.text(x + .1, y + hh + .05 + i * rh, w - .16, rh, (mark if i < keys else '') + a, pt, 'navy' if i < keys else 'ink', i < keys, anchor='m')
+        return hh + h
+    def crow(s, x, y, d, kind, color='navy', k=.2):
+        """Кінець зв'язку «пташина лапка» біля сутності. (x, y) - точка на межі, d - напрям від сутності: 'l', 'r', 'u', 'd'.
+        kind: '1' рівно один, '01' нуль або один, 'm' один або багато, '0m' нуль або багато."""
+        ux, uy = {'r': (1, 0), 'l': (-1, 0), 'u': (0, -1), 'd': (0, 1)}[d]; vx, vy = -uy, ux
+        P_ = lambda a, b: (x + ux * a + vx * b, y + uy * a + vy * b); bar = lambda a: s.line(*P_(a, -k * .55), *P_(a, k * .55), color, 1.75, None)
+        ring = lambda a: s.box(P_(a, 0)[0] - k * .38, P_(a, 0)[1] - k * .38, k * .76, k * .76, '', f='white', ln=color, lw=1.75, shape='oval')
+        if kind in ('m', '0m'):
+            for q in (-1, 1): s.line(*P_(k, 0), *P_(0, q * k * .6), color, 1.75, None)
+            bar(k * 1.35) if kind == 'm' else ring(k * 1.4)
+        else:
+            bar(k * .6); bar(k * 1.1) if kind == '1' else ring(k * 1.45)
+    def rel(s, pts, a, b, t='', at=None, color='navy', pt=14):
+        """Зв'язок між сутностями: pts - точки ламаної, a і b - вид кінців (див. crow), t - підпис, at - його центр."""
+        s.path(pts, color, 1.75, None); g = lambda p, q: ('r' if q[0] > p[0] else 'l') if abs(q[0] - p[0]) > abs(q[1] - p[1]) else ('d' if q[1] > p[1] else 'u')
+        if a: s.crow(*pts[0], g(pts[0], pts[1]), a, color)
+        if b: s.crow(*pts[-1], g(pts[-1], pts[-2]), b, color)
+        if t: i = (len(pts) - 1) // 2; at = at or ((pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2); s.lab(*at, t, pt)
+    def state(s, x, y, w, h, name, acts=None, pt=16, f='blueL', ln='blue', color='navy'):
+        """Стан: заокруглений прямокутник; acts - рядки внутрішніх дій під рискою."""
+        if not acts: return s.box(x, y, w, h, name, pt, f, None if f in DARK else ln, 'white' if f in DARK else color, True, r=.18, m=.04, minpt=12)
+        b = s.box(x, y, w, h, '', f=f, ln=ln, r=.18); s.text(x + .05, y + .05, w - .1, .34, name, pt, color, True, 'c', 'm'); s.line(x, y + .42, x + w, y + .42, ln, 1, None)
+        s.text(x + .1, y + .47, w - .16, h - .5, '\n'.join(acts), pt - 2); return b
+    def trans(s, pts, t='', at=None, color='navy', pt=14, w=None, dash=None):
+        """Перехід або потік: ламана зі стрілкою та підписом на білому тлі."""
+        q = s.path(pts, color, 1.75, 'triangle', dash)
+        if t: i = (len(pts) - 1) // 2; at = at or ((pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2); s.lab(*at, t, pt, 'gray' if color == 'navy' else color, w)
+        return q
+    def lanes(s, names, x=X0, y=Y0, w=W, h=H, hh=.42, vert=True, pt=16, ws=None, f='grayL'):
+        """Доріжки діаграми діяльності. Повертає межі доріжок: vert - стовпці, інакше рядки."""
+        n = len(names); ws = ws or [1] * n; k = (w if vert else h) / sum(ws); r = []; c = x if vert else y
+        for i, a in enumerate(names):
+            z = ws[i] * k
+            if vert: s.box(c, y, z, h, '', f='white', shape='rect'); s.box(c, y, z, hh, a, pt, f, 'line', 'navy', True, 'rect', minpt=12)
+            else: s.box(x, c, w, z, '', f='white', shape='rect'); s.box(x, c, 1.55, z, a, pt, f, 'line', 'navy', True, 'rect', minpt=12, m=.05)
+            r.append((c, z)); c += z
+        return r
+    def store(s, x, y, w, h, t, pt=15, no='', f='white'):
+        """Сховище даних на діаграмі потоків: прямокутник без правої межі."""
+        s.box(x, y, w, h, '', f=f, ln=None, shape='rect'); s.path([(x + w, y), (x, y), (x, y + h), (x + w, y + h)], 'navy', 1.5, None)
+        if no: s.line(x + .45, y, x + .45, y + h, 'navy', 1.5, None); s.text(x, y, .45, h, no, pt - 1, 'navy', True, 'c', 'm')
+        s.text(x + (.52 if no else .1), y, w - (.55 if no else .15), h, t, pt, 'ink', anchor='m')
+    def verdict(s, x, y, w, h, ok, title, pt=16):
+        """Рамка для пари «неправильно / правильно» з назвою в заголовку."""
+        c = 'green' if ok else 'orange'; s.box(x, y, w, h, '', f='white', ln=c + 'M', shape='rect'); s.box(x, y, w, .42, ('✓  ' if ok else '✗  ') + title, pt, c + 'L', None, c, True, 'rect', 'l', m=.12, minpt=13)
+    def sticky(s, x, y, w, h, t, f='orangeL', pt=14, ln='line', color='ink', bold=False): return s.box(x, y, w, h, t, pt, f, ln, color, bold, 'rect', m=.05, minpt=11.5)
     # ---- варіанти використання
     def actor(s, x, y, name, pt=15, w=1.5):
         """Дійова особа: x - центр, y - верх. Висота фігурки 0,85."""

@@ -1,0 +1,64 @@
+[1] Boehm B. Software Engineering Economics. Prentice Hall, 1981.
+[2] Boehm B., Basili V. Software Defect Reduction Top 10 List. Computer. 2001. Vol. 34, No. 1. P. 135–137.
+[3] Chesterman R. Queensland Health Payroll System Commission of Inquiry: Report. Brisbane, 31 July 2013.
+[4] Wiegers K., Beatty J. Software Requirements. 3rd ed. Microsoft Press, 2013.
+[5] Braude E. Software Engineering: An Object-Oriented Perspective. Wiley, 2001.
+[6] ISO/IEC/IEEE 29148:2018. Systems and software engineering. Life cycle processes. Requirements engineering. 2nd ed.
+[7] Mavin A., Wilkinson P., Harwood A., Novak M. Easy Approach to Requirements Syntax (EARS). 17th IEEE International Requirements Engineering Conference. 2009. P. 317–322; офіційний опис шаблонів: https://alistairmavin.com/ears
+[8] Mars Climate Orbiter Mishap Investigation Board: Phase I Report. NASA, 10 November 1999.
+[9] Shlaer S., Mellor S. Object Lifecycles: Modeling the World in States. Yourdon Press, 1992.
+[10] Jacobson I., Christerson M., Jonsson P., Övergaard G. Object-Oriented Software Engineering: A Use Case Driven Approach. Addison-Wesley, 1992.
+[11] Cockburn A. Writing Effective Use Cases. Addison-Wesley, 2000.
+[12] Cohn M. User Stories Applied: For Agile Software Development. Addison-Wesley, 2004.
+[13] Patton J. User Story Mapping. O'Reilly, 2014.
+[14] Heninger K. Specifying Software Requirements for Complex Systems: New Techniques and Their Application. IEEE Transactions on Software Engineering. 1980. Vol. SE-6, No. 1. P. 2–13.
+[15] Robertson S., Robertson J. Mastering the Requirements Process: Getting Requirements Right. 3rd ed. Addison-Wesley, 2012.
+[16] Newcombe C. et al. How Amazon Web Services Uses Formal Methods. Communications of the ACM. 2015. Vol. 58, No. 4. P. 66–73.
+[17] U.S. GAO. Healthcare.gov: Ineffective Planning and Oversight Practices Underscore the Need for Improved Contract Management. GAO-14-694. 2014.
+[18] Zave P., Jackson M. Four Dark Corners of Requirements Engineering. ACM Transactions on Software Engineering and Methodology. 1997. Vol. 6, No. 1. P. 1–30.
+[19] Main Commission Aircraft Accident Investigation. Report on the Accident to Airbus A320-211 Aircraft in Warsaw on 14 September 1993. Warsaw, 1994.
+[20] Report of the Inquiry into the London Ambulance Service. South West Thames Regional Health Authority, February 1993.
+[21] U.S. Department of Justice, OIG. The FBI's Management of the Trilogy Information Technology Modernization Project. Audit Report 05-07. February 2005.
+[22] Méndez Fernández D. et al. Naming the Pain in Requirements Engineering: Contemporary Problems, Causes, and Effects in Practice. Empirical Software Engineering. 2017. Vol. 22. arXiv:1611.10288.
+[23] Bell T., Thayer T. Software Requirements: Are They Really a Problem? Proceedings of the 2nd International Conference on Software Engineering. 1976.
+[24] Glinz M. On Non-Functional Requirements. 15th IEEE International Requirements Engineering Conference. 2007.
+[25] ISO/IEC 25010:2023. Systems and software engineering. SQuaRE. Product quality model.
+[26] Bass L., Clements P., Kazman R. Software Architecture in Practice. 4th ed. Addison-Wesley, 2021.
+[27] Gilb T. Competitive Engineering. Elsevier Butterworth-Heinemann, 2005.
+[28] Beyer B., Jones C., Petoff J., Murphy N. Site Reliability Engineering. O'Reilly, 2016. https://sre.google/books
+[29] W3C. Web Content Accessibility Guidelines (WCAG) 2.2. 2023. https://www.w3.org/TR/WCAG22
+[30] Sindre G., Opdahl A. Eliciting Security Requirements with Misuse Cases. Requirements Engineering. 2005. Vol. 10, No. 1. P. 34–44.
+[31] Mendelow A. Environmental Scanning: The Impact of the Stakeholder Concept. ICIS Proceedings. 1981. https://aisel.aisnet.org/icis1981/20
+[32] Cooper A. The Inmates Are Running the Asylum. Sams, 1999.
+[33] Brandolini A. Introducing EventStorming. Leanpub, 2021.
+[34] Beyer H., Holtzblatt K. Contextual Design: Defining Customer-Centered Systems. Morgan Kaufmann, 1998.
+[35] Christensen C., Hall T., Dillon K., Duncan D. Know Your Customers' "Jobs to Be Done". Harvard Business Review. September 2016.
+[36] Gause D., Weinberg G. Exploring Requirements: Quality Before Design. Dorset House, 1989.
+[37] Gruber T. A Translation Approach to Portable Ontology Specifications. Knowledge Acquisition. 1993. Vol. 5, No. 2. P. 199–220.
+[38] Evans E. Domain-Driven Design: Tackling Complexity in the Heart of Software. Addison-Wesley, 2003.
+[39] Chen P. The Entity-Relationship Model: Toward a Unified View of Data. ACM Transactions on Database Systems. 1976. Vol. 1, No. 1. P. 9–36.
+[40] OMG. Unified Modeling Language. Version 2.5.1. 2017. https://www.omg.org/spec/UML; довідник: https://www.uml-diagrams.org
+[41] DeMarco T. Structured Analysis and System Specification. Yourdon Press, 1979.
+[42] Mellor S., Balcer M. Executable UML: A Foundation for Model-Driven Architecture. Addison-Wesley, 2002.
+[43] Fisher R., Ury W. Getting to Yes: Negotiating Agreement Without Giving In. Houghton Mifflin, 1981.
+[44] Boehm B., Ross R. Theory-W Software Project Management: Principles and Examples. IEEE Transactions on Software Engineering. 1989. Vol. 15, No. 7. P. 902–916.
+[45] Saaty T. The Analytic Hierarchy Process. McGraw-Hill, 1980.
+[46] McMenamin S., Palmer J. Essential Systems Analysis. Yourdon Press, 1984.
+[47] Jacobson I., Spence I., Kerr B. Use-Case 2.0. ACM Queue. 2016. Vol. 14, No. 1; Jacobson I., Cockburn A. Use-Case Foundation. Version 1.1. https://alistaircockburn.com
+[48] Jeffries R. Essential XP: Card, Conversation, Confirmation. 2001; Wake B. INVEST in Good Stories, and SMART Tasks. 2003. https://xp123.com
+[49] Wynne M. Introducing Example Mapping. Cucumber, 2015. https://cucumber.io/blog/bdd/example-mapping-introduction
+[50] Cucumber. Gherkin Reference. https://cucumber.io/docs/gherkin/reference
+[51] Fagan M. Design and Code Inspections to Reduce Errors in Program Development. IBM Systems Journal. 1976. Vol. 15, No. 3. P. 182–211.
+[52] Mueller R. FBI's Virtual Case File System: свідчення в Сенаті США, 3 лютого 2005. https://archives.fbi.gov/archives/news/testimony/fbis-virtual-case-file-system
+[53] ISO. ISO/IEC/IEEE DIS 29148, редакція 3: стадія 40.60, 08.12.2026. https://www.iso.org/standard/94091.html
+[54] OMG. Decision Model and Notation (DMN). https://www.omg.org/dmn
+[55] Закони України «Про захист прав споживачів» № 1023-XII; «Про захист персональних даних» № 2297-VI. https://zakon.rada.gov.ua
+[56] Regulation (EU) 2016/679 (GDPR), стаття 5.
+[57] Bossavit L. The Leprechauns of Software Engineering. Leanpub, 2015.
+[58] Large Language Models (LLMs) for Requirements Engineering: A Systematic Literature Review. 2025. arXiv:2509.11446; Human-AI Collaboration in Requirements Engineering: Evidence of the Negative Effect of LLMs on Requirements Inspection. 2026. arXiv:2608.21298.
+[59] Alexander I. A Taxonomy of Stakeholders: Human Roles in System Development. International Journal of Technology and Human Interaction. 2005. Vol. 1, No. 1. P. 23–59.
+[60] RTCA DO-178C. Software Considerations in Airborne Systems and Equipment Certification. 2011.
+[61] Eddy W. (ed.) Transmission Control Protocol (TCP). RFC 9293. IETF, 2022.
+[62] Washizaki H. (ed.) Guide to the Software Engineering Body of Knowledge (SWEBOK Guide). Version 4.0. IEEE Computer Society, 2024.
+[63] Diehl M., Stroebe W. Productivity Loss in Brainstorming Groups: Toward the Solution of a Riddle. Journal of Personality and Social Psychology. 1987. Vol. 53, No. 3. P. 497–509.
+[64] Polanyi M. The Tacit Dimension. Doubleday, 1966.
