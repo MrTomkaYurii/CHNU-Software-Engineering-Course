@@ -165,6 +165,7 @@ class GAP:
     def __init__(s, h=0.1): s.h = h
 
 class Slide:
+    SAME = False   # True: cols() бере один кегль для всіх стовпців (вмикає slides.py презентації)
     def __init__(s, deck, sl, info): s.d, s.s, s.info = deck, sl, info
     # ---- текст і фігури
     def text(s, x, y, w, h, t, pt=14, color='ink', bold=False, align=None, anchor='t', ital=False, name=None):
@@ -288,6 +289,10 @@ class Slide:
     def cols(s, *parts, y=Y0, h=H, gap=0.35, ws=None, maxpt=18, spread=True):
         """Кілька стосів поруч."""
         ws = ws or [1] * len(parts); tot = W - gap * (len(parts) - 1); x = X0
+        if s.SAME and len(parts) > 1:   # спільний кегль для сусідніх стовпців
+            nw = len(WARN)
+            while maxpt > MINPT and any(p and sum(s._bh(b, tot * k / sum(ws), maxpt) for b in p) + .14 * (len(p) - 1) > h for p, k in zip(parts, ws)): maxpt -= .5
+            del WARN[nw:]
         for p, k in zip(parts, ws):
             w = tot * k / sum(ws)
             if p: s.stack(x, y, w, h, p, maxpt=maxpt, spread=spread)
@@ -418,6 +423,47 @@ class Slide:
         """Людина: x - центр, y - верх. Заповнена фігурка на відміну від actor."""
         s.box(x - .15, y, .3, .3, '', f=f, ln=None, shape='oval'); s.box(x - .27, y + .33, .54, .42, '', f=f, ln=None, r=.2); s.text(x - w / 2, y + .8, w, .3, name, pt, 'navy', True, 'c')
         if sub: s.text(x - w / 2, y + 1.1, w, .5, sub, 13, 'gray', align='c')
+    # ---- осі, мережевий графік, дерево робіт (додано з презентацією 04)
+    def axes(s, x, y, w, h, xs, ys, xt='', yt='', pt=14, fx=None, fy=None, grid=True, xlab=None, ylab=None):
+        """Осі довільного графіка: xs, ys - (від, до, крок). Повертає перерахунок даних у дюйми px, py.
+        xlab, ylab - власні позначки [(значення, підпис)] замість чисел; fx, fy - функції підпису."""
+        fmt = lambda v: f'{v:g}'.replace('.', ',')
+        px = lambda v: x + (v - xs[0]) * w / (xs[1] - xs[0]); py = lambda v: y + h - (v - ys[0]) * h / (ys[1] - ys[0])
+        rng = lambda t: [t[0] + i * t[2] for i in range(int((t[1] - t[0]) / t[2] + 1.001))]
+        for v, t in ylab if ylab is not None else [(v, (fy or fmt)(v)) for v in rng(ys)]:
+            if grid: s.line(x, py(v), x + w, py(v), 'line', .75, None)
+            if t: s.text(x - .95, py(v) - .15, .88, .3, t, pt, 'gray', align='r')
+        for v, t in xlab if xlab is not None else [(v, (fx or fmt)(v)) for v in rng(xs)]:
+            if t: s.text(px(v) - .8, y + h + .05, 1.6, .3 * (1 + t.count('\n')), t, pt, 'gray', align='c')
+        s.line(x, y + h, x + w, y + h, 'gray', 1.25, None); s.line(x, y, x, y + h, 'gray', 1.25, None)
+        if xt: s.text(x, y + h + .34, w, .3, xt, pt, 'gray', align='c')
+        if yt: s.text(x - .1, y - .4, w, .3, yt, pt, 'gray')
+        return px, py
+    def node(s, x, y, name, dur='', es='', ef='', ls='', lf='', tf='', crit=False, w=1.72, h=1.2, pt=15, sub='', hl=()):
+        """Робота мережевого графіка: згори ранній початок, тривалість, раннє закінчення; знизу пізній початок, резерв, пізнє закінчення.
+        hl - які клітинки виділити: 'es', 'ef', 'ls', 'lf', 'tf'. Порожнє значення лишає клітинку для заповнення."""
+        c = 'orange' if crit else 'navy'; k = w / 3; r = h * .3
+        for i, (t, key) in enumerate(((es, 'es'), (dur, 'dur'), (ef, 'ef'))): s.box(x + i * k, y, k, r, str(t), pt, 'orangeL' if key in hl else 'white', c, 'ink' if key != 'dur' else c, key == 'dur' or key in hl, 'rect', m=0, minpt=12)
+        s.box(x, y + r, w, h - 2 * r, f'**{name}**' + (f' {sub}' if sub else ''), pt + 1, c, c, 'white', shape='rect', m=.04, minpt=12)
+        for i, (t, key) in enumerate(((ls, 'ls'), (tf, 'tf'), (lf, 'lf'))): s.box(x + i * k, y + h - r, k, r, str(t), pt, 'orangeL' if key in hl else 'white', c, 'ink' if key != 'tf' else c, key == 'tf' or key in hl, 'rect', m=0, minpt=12)
+    def net(s, pos, edges, data, crit=(), w=1.72, h=1.2, pt=15, subs=None, hl=None):
+        """Мережевий графік: pos - {код: (x, y)}, edges - [(звідки, куди)], data - {код: dict(dur, es, ef, ls, lf, tf)}, crit - критичні роботи."""
+        for a, b in edges:
+            q = a in crit and b in crit; s.line(pos[a][0] + w, pos[a][1] + h / 2, pos[b][0], pos[b][1] + h / 2, 'orange' if q else 'gray', 3 if q else 1.5)
+        for k, (x, y) in pos.items(): s.node(x, y, k, crit=k in crit, w=w, h=h, pt=pt, sub=(subs or {}).get(k, ''), hl=(hl or {}).get(k, ()), **data.get(k, {}))
+    def tree(s, root, groups, x=X0, y=Y0, w=W, h=H, pt=15, gap=.16, rh=.6, gh=.8, lh_=.55, lgap=.14, rw=3.6, hl=()):
+        """Дерево розбиття: root - назва, groups - [(назва, [листки])]. hl - назви, які виділити."""
+        n = len(groups); gw = (w - gap * (n - 1)) / n; cx = x + w / 2; y2 = y + rh + .5
+        s.box(cx - rw / 2, y, rw, rh, root, pt + 2, 'navy', None, 'white', True, 'rect'); s.line(cx, y + rh, cx, y + rh + .25, 'gray', 1.5, None)
+        s.line(x + gw / 2, y + rh + .25, x + w - gw / 2, y + rh + .25, 'gray', 1.5, None)
+        for i, (g, leaves) in enumerate(groups):
+            gx = x + i * (gw + gap); s.line(gx + gw / 2, y + rh + .25, gx + gw / 2, y2, 'gray', 1.5, None); q = g in hl
+            s.box(gx, y2, gw, gh, g, pt, 'orange' if q else 'blue', None, 'white', True, 'rect', m=.05, minpt=12.5)
+            if leaves: s.line(gx + .1, y2 + gh, gx + .1, y2 + gh + .18 + (len(leaves) - 1) * (lh_ + lgap) + lh_ / 2, 'gray', 1.25, None)
+            for j, t in enumerate(leaves):
+                ly = y2 + gh + .18 + j * (lh_ + lgap); s.line(gx + .1, ly + lh_ / 2, gx + .24, ly + lh_ / 2, 'gray', 1.25, None)
+                q = t in hl; s.box(gx + .24, ly, gw - .24, lh_, t, pt - .5, 'orangeL' if q else 'blueL', 'orangeM' if q else 'blueM', shape='rect', m=.04, minpt=12)
+                if ly + lh_ > y + h + .05: s.warn(f'дерево: «{t}» нижче за поле')
     # ---- варіанти використання
     def actor(s, x, y, name, pt=15, w=1.5):
         """Дійова особа: x - центр, y - верх. Висота фігурки 0,85."""
