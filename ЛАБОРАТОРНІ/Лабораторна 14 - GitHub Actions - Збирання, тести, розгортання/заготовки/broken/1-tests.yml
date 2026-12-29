@@ -1,0 +1,20 @@
+# Поламаний конвеєр 1. Один тест зіпсовано навмисно (крок «Зіпсувати»), а запуск зелений.
+name: Поломка 1
+on:
+  push:
+    branches: ["broken/**"]
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Зіпсувати правило в копії на машині GitHub
+        run: |
+          sed -i 's/FromMinutes(30)/FromMinutes(20)/' src/Shop.Domain/Orders/Order.cs
+          if git diff --quiet; then exit 1; fi                    # зміна справді є
+      - name: Тести
+        run: dotnet test tests/Shop.Domain.Tests | tee test.log
+      - uses: actions/upload-artifact@v7
+        with: { name: broken-1, path: test.log, retention-days: 1 }

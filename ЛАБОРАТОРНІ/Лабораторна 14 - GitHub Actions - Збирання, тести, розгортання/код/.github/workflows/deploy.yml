@@ -1,0 +1,43 @@
+# Робоче середовище. Викликає ci.yml після публікації або людина:
+# Actions, «Розгортання», Run workflow, версія. Стара версія на цьому місці і є відкатом.
+name: Розгортання
+on:
+  workflow_call:
+    inputs:
+      version: { type: string, required: true }
+  workflow_dispatch:
+    inputs:
+      version: { type: string, required: true, description: Наприклад 1.7.0 }
+
+permissions: {}
+
+jobs:
+  production:
+    name: Робоче середовище
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: production               # тут конвеєр чекає на дозвіл людини
+    concurrency:                          # двоє розгортань водночас не буває
+      group: production
+      cancel-in-progress: false
+    permissions: { contents: write, packages: read }       # запис у гілку production
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { fetch-depth: 0 }          # уся історія: потрібні маніфести старих версій
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - name: Записати версію в гілку production
+        shell: pwsh
+        env:
+          VERSION: ${{ inputs.version }}  # введене людиною: лише через змінну
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: |
+          $image = "ghcr.io/$env:GITHUB_REPOSITORY_OWNER/shop-api".ToLower()
+          ./scripts/release.ps1 -Image $image -Version $env:VERSION
+          "Гілка ``production`` веде до версії **$env:VERSION**" >> $env:GITHUB_STEP_SUMMARY

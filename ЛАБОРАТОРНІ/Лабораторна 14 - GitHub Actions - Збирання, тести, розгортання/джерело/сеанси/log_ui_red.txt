@@ -1,0 +1,11 @@
+  Failed Shop.UiTests.RefusalTests.Order_Refused_ExplanationIsShown(refusal: "Товару менше, ніж треба") [12 s]
+  Failed Shop.UiTests.RefusalTests.Order_Refused_ExplanationIsShown(refusal: "Порожній кошик") [11 s]
+  Failed Shop.UiTests.RefusalTests.Order_Refused_ExplanationIsShown(refusal: "Телефон без коду країни") [11 s]
+  Failed Shop.UiTests.RefusalTests.Order_Refused_ExplanationIsShown(refusal: "Порожнє ім'я") [11 s]
+  Failed Shop.UiTests.RefusalTests.Order_Refused_ExplanationIsShown(refusal: "Пошта без @") [11 s]
+  Failed Shop.UiTests.OrderTests.Order_PaidInBank_ShowsPickupCode [11 s]
+  Failed Shop.UiTests.OrderTests.Order_CancelledByBuyer_ShowsCancelledAndNoPayment [11 s]
+  Failed Shop.UiTests.OrderTests.Payment_RejectedThenApproved_OrderIsPaid [11 s]
+Failed!  - Failed:     8, Passed:     5, Skipped:     0, Total:    13, Duration: 1 m 36 s - Shop.UiTests.dll (net10.0)
+Звіт: TestResults/ui/report.html
+Є невдачі: chrome

@@ -1,0 +1,47 @@
+PS> dotnet test tests/Shop.Domain.Tests --nologo
+Restore complete (0.7s)
+  Shop.Domain net10.0 succeeded (4.8s) → src/Shop.Domain/bin/Debug/net10.0/Shop.Domain.dll
+  Shop.Domain.Tests net10.0 succeeded (0.9s) → tests/Shop.Domain.Tests/bin/Debug/net10.0/Shop.Domain.Tests.dll
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v4.0.2+d799250f0b (64-bit .NET 10.0.16)
+[xUnit.net 00:00:00.26]   Discovering: Shop.Domain.Tests
+[xUnit.net 00:00:00.60]   Discovered:  Shop.Domain.Tests
+[xUnit.net 00:00:00.86]   Starting:    Shop.Domain.Tests
+[xUnit.net 00:00:01.24]     Shop.Domain.Tests.OrderPlaceTests.Place_ValidItems_CreatesPlacedOrderWithReserve [FAIL]
+[xUnit.net 00:00:01.24]       Expected order.ReservedUntil to represent the same point in time as <2026-10-12 12:30:00 +3h>, but
+ <2026-10-12 12:20:00 +3h> does not.
+[xUnit.net 00:00:01.24]       Stack Trace:
+[xUnit.net 00:00:01.24]            at AwesomeAssertions.Execution.LateBoundTestFramework.Throw(String message)
+[xUnit.net 00:00:01.24]            at AwesomeAssertions.Primitives.DateTimeOffsetAssertions`1.<>c__DisplayClass7_0.<Be>b__0(Asse
+rtionChain chain)
+[xUnit.net 00:00:01.24]            at AwesomeAssertions.Execution.AssertionChain.WithExpectation(String message, Action`1 chain,
+ Object[] args)
+[xUnit.net 00:00:01.24]            at AwesomeAssertions.Execution.AssertionChain.WithExpectation(String message, Object arg1, Ac
+tion`1 chain)
+[xUnit.net 00:00:01.24]            at AwesomeAssertions.Primitives.DateTimeOffsetAssertions`1.Be(DateTimeOffset expected, String
+ because, Object[] becauseArgs)
+[xUnit.net 00:00:01.24]         /tmp/try14/tests/Shop.Domain.Tests/OrderPlaceTests.cs(22,0): at Shop.Domain.Tests.OrderPlaceTest
+s.Place_ValidItems_CreatesPlacedOrderWithReserve()
+[xUnit.net 00:00:01.24]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:01.24]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:01.26]   Finished:    Shop.Domain.Tests (ID = 'a5fe5cdcb81e26320bcd1bbd2476a0f8377367fa2fa679b609218d00c347ff41
+')
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most
+likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
+  Shop.Domain.Tests test net10.0 failed with 1 error(s) (2.0s)
+    /tmp/try14/tests/Shop.Domain.Tests/OrderPlaceTests.cs(22): error TESTERROR:
+      Shop.Domain.Tests.OrderPlaceTests.Place_ValidItems_CreatesPlacedOrderWithReserve (59ms): Error Message: Expected order.Res
+      ervedUntil to represent the same point in time as <2026-10-12 12:30:00 +3h>, but <2026-10-12 12:20:00 +3h> does not.
+      Stack Trace:
+         at AwesomeAssertions.Execution.LateBoundTestFramework.Throw(String message)
+         at AwesomeAssertions.Primitives.DateTimeOffsetAssertions`1.<>c__DisplayClass7_0.<Be>b__0(AssertionChain chain)
+         at AwesomeAssertions.Execution.AssertionChain.WithExpectation(String message, Action`1 chain, Object[] args)
+         at AwesomeAssertions.Execution.AssertionChain.WithExpectation(String message, Object arg1, Action`1 chain)
+         at AwesomeAssertions.Primitives.DateTimeOffsetAssertions`1.Be(DateTimeOffset expected, String because, Object[] because
+      Args)
+         at Shop.Domain.Tests.OrderPlaceTests.Place_ValidItems_CreatesPlacedOrderWithReserve() in /tmp/try14/tests/Shop.Domain.T
+      ests/OrderPlaceTests.cs:line 22
+         at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+         at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+
+Test summary: total: 65, failed: 1, succeeded: 64, skipped: 0, duration: 2.0s
+Build failed with 1 error(s) in 9.1s

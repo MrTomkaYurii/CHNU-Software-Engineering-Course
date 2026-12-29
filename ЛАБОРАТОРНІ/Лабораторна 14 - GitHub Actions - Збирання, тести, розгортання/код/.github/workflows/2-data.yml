@@ -1,0 +1,44 @@
+# Як кроки й завдання обмінюються даними. Запускають руками: Actions, «2. Дані», Run workflow.
+name: 2. Дані
+on:
+  workflow_dispatch:
+    inputs:
+      name: { description: Кого привітати, default: світ }
+permissions: { contents: read }
+env:
+  LEVEL: увесь файл
+jobs:
+  first:
+    runs-on: ubuntu-24.04
+    outputs:
+      number: ${{ steps.count.outputs.number }}          # віддаємо назовні
+    steps:
+      - name: Введене значення, безпечно
+        env: { NAME: "${{ inputs.name }}" }              # через змінну, а не просто в команду
+        run: echo "Привіт, $NAME, від $GITHUB_ACTOR"
+      - name: Змінні трьох рівнів
+        env: { LEVEL: крок }
+        run: echo "LEVEL=$LEVEL"
+      - name: Вихід кроку
+        id: count
+        run: echo "number=$(( GITHUB_RUN_NUMBER * 10 ))" >> "$GITHUB_OUTPUT"
+      - run: echo "створено в завданні first" > note.txt
+      - uses: actions/upload-artifact@v7
+        with: { name: note, path: note.txt, retention-days: 1 }
+      - name: Рядок на сторінці запуску
+        run: echo "### Усе гаразд, $GITHUB_ACTOR" >> "$GITHUB_STEP_SUMMARY"
+  second:
+    needs: first                                         # без цього рядка стартували б разом
+    runs-on: ubuntu-24.04
+    steps:
+      - run: echo "Число з першого завдання ${{ needs.first.outputs.number }}"
+      - run: ls note.txt || echo "файлу немає, це інша машина"
+      - uses: actions/download-artifact@v8
+        with: { name: note }
+      - run: cat note.txt
+      - name: Секрет замінюють зірочками
+        env: { TRAINING: "${{ secrets.TRAINING_SECRET }}" }
+        run: |
+          echo "довжина секрету: ${#TRAINING}"
+          echo "навмисно друкую: $TRAINING"
+          echo "а тепер навпаки: $(echo "$TRAINING" | rev)"

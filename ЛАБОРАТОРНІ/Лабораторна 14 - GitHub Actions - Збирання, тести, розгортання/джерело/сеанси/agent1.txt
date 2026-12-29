@@ -1,0 +1,18 @@
+PS> ./scripts/agent.ps1 -Once
+08:00:22 Стежу за гілкою production, кластер kind-tspp
+08:00:23 Нове розгортання: production: 1.7.0
+namespace/shop unchanged
+configmap/shop-config created
+service/db created
+statefulset.apps/db created
+service/api created
+deployment.apps/api created
+ingress.networking.k8s.io/shop created
+Waiting for 1 pods to be ready...
+partitioned roll out complete: 1 new pods have been updated...
+Waiting for deployment "api" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "api" rollout to finish: 1 of 2 updated replicas are available...
+deployment "api" successfully rolled out
+Працює ghcr.io/olena/shop-api:1.7.0@sha256:82f9199bdc2b2776ff1a2c87aef6c06fa8d3f17c4083062bedad2e9141b9bc0b, адреса http://local
+host:5090
+08:00:43 Готово

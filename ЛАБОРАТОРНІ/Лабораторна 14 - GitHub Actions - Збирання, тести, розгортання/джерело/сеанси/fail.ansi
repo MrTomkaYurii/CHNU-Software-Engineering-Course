@@ -1,0 +1,30 @@
+[1;34mPS>[0m ./scripts/agent.ps1 -Once
+[0m07:42:27 Стежу за гілкою production, кластер kind-tspp[0m
+[0m[36m07:42:27 Нове розгортання: production: 1.8.0[0m
+[0mnamespace/shop unchanged[0m
+[0mconfigmap/shop-config unchanged[0m
+[0mservice/db unchanged[0m
+[0mstatefulset.apps/db configured[0m
+[0mservice/api unchanged[0m
+[0mdeployment.apps/api configured[0m
+[0mingress.networking.k8s.io/shop unchanged[0m
+[0mpartitioned roll out complete: 1 new pods have been updated...[0m
+[0mWaiting for deployment "api" rollout to finish: 1 out of 2 new replicas have been updated...[0m
+[0merror: timed out waiting for the condition[0m
+[0m[31mНова версія не стала готовою. Ось чому:[0m
+[0mNAME                   READY   STATUS                       RESTARTS   AGE[0m
+[0mapi-57bdbc5cbc-sg79q   0/1     CreateContainerConfigError   0          2m[0m
+[0mapi-5cdd5dffd7-skjb8   1/1     Running                      0          17m[0m
+[0mapi-5cdd5dffd7-wthst   1/1     Running                      0          17m[0m
+[0mdb-0                   1/1     Running                      0          19m[0m
+[0mLAST SEEN          TYPE      REASON   OBJECT                     MESSAGE[0m
+[0m2s (x11 over 2m)   Warning   Failed   Pod/api-57bdbc5cbc-sg79q   Error: couldn't find key MAIL_PASSWORD in Secret shop/shop-secr[0m
+[0met[0m
+[0mError from server (BadRequest): container "api" in pod "api-57bdbc5cbc-sg79q" is waiting to start: CreateContainerConfigError[0m
+[0mWarning: resource deployments/api was previously managed with 'kubectl apply'. Rolling back will not update the kubectl.kubernet[0m
+[0mes.io/last-applied-configuration annotation, which may cause unexpected behavior on future 'kubectl apply' operations. Consider[0m
+[0musing 'kubectl apply' with your previous configuration file instead.[0m
+[0mdeployment.apps/api rolled back[0m
+[0mdeployment "api" successfully rolled out[0m
+[0m[33mПовернуто попередню версію.[0m
+[0m[31m07:44:29 Не вдалося. Працює те, що було[0m

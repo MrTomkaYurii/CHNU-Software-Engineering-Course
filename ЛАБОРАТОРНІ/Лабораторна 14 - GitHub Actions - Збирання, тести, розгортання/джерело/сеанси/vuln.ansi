@@ -1,0 +1,18 @@
+[1;34mPS>[0m dotnet list package --vulnerable --include-transitive
+[0mRestore complete (2.1s)[0m
+[0m
+[0mBuild [0m[1m[32msucceeded[0m in 2.3s[0m
+[0m
+[0mThe following sources were used:[0m
+[0m   https://api.nuget.org/v3/index.json[0m
+[0m
+[0mThe given project `Shop.Api` has no vulnerable packages given the current sources.[0m
+[0mThe given project `Shop.Application` has no vulnerable packages given the current sources.[0m
+[0mThe given project `Shop.Domain` has no vulnerable packages given the current sources.[0m
+[0mThe given project `Shop.Infrastructure` has no vulnerable packages given the current sources.[0m
+[0mThe given project `Shop.Api.Tests` has no vulnerable packages given the current sources.[0m
+[0mThe given project `Shop.Application.Tests` has no vulnerable packages given the current sources.[0m
+[0mThe given project `Shop.ArchitectureTests` has no vulnerable packages given the current sources.[0m
+[0mThe given project `Shop.Domain.Tests` has no vulnerable packages given the current sources.[0m
+[0mThe given project `Shop.IntegrationTests` has no vulnerable packages given the current sources.[0m
+[0mThe given project `Shop.UiTests` has no vulnerable packages given the current sources.[0m

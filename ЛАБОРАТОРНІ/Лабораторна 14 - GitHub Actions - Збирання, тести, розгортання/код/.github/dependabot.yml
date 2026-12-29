@@ -1,0 +1,16 @@
+# Раз на тиждень Dependabot відкриває запити з новими версіями. Їх перевіряє той самий CI.
+version: 2
+updates:
+  - package-ecosystem: github-actions     # оновлює і відбиток, і коментар із версією
+    directories: ["/", "/.github/actions/dotnet"]
+    schedule: { interval: weekly }
+    groups: { actions: { patterns: ["*"] } }
+  - package-ecosystem: nuget
+    directory: /
+    schedule: { interval: weekly }
+    groups: { nuget: { patterns: ["*"] } }
+    ignore:
+      - { dependency-name: MediatR, versions: [">=13"] }                   # інша ліцензія
+  - package-ecosystem: docker
+    directory: /
+    schedule: { interval: weekly }

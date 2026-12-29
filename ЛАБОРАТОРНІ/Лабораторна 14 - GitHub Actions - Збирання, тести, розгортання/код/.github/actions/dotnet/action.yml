@@ -1,0 +1,13 @@
+# Складена дія: кілька кроків під однією назвою. Викликають її  uses: ./.github/actions/dotnet
+name: Підготувати .NET
+description: Встановити SDK і відновити пакети точно за файлами packages.lock.json
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+      with:
+        dotnet-version: 10.0.x
+        cache: true                                      # пакети NuGet між запусками
+        cache-dependency-path: "**/packages.lock.json"   # змінився хоч один: кеш новий
+    - run: dotnet restore Shop.slnx --locked-mode        # розбіжність із файлами є помилкою
+      shell: pwsh

@@ -1,0 +1,30 @@
+name: Build and deploy
+on: [push, pull_request]
+permissions: write-all
+env:
+  DB_PASSWORD: Shop-2026!
+  REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: some-team/setup-everything@main
+      - run: echo "Checking ${{ github.event.pull_request.title }}"
+      - run: dotnet test Shop.slnx
+        continue-on-error: true
+      - run: docker build -t ghcr.io/nasha-komanda/shop-api:latest .
+      - run: |
+          echo "$REGISTRY_TOKEN" | base64
+          echo "$REGISTRY_TOKEN" | docker login ghcr.io -u nasha-komanda --password-stdin
+          docker push ghcr.io/nasha-komanda/shop-api:latest
+      - uses: actions/upload-artifact@v7
+        with: { name: reports, path: "**/TestResults" }
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t ghcr.io/nasha-komanda/shop-api:latest .
+      - run: |
+          kubectl apply -f k8s/ --validate=false || true
+          echo "Deployed!"

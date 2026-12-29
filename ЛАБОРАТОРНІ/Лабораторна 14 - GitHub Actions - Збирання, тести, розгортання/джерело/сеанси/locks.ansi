@@ -1,0 +1,19 @@
+[1;34mPS>[0m dotnet restore
+[0mRestore complete (2.4s)[0m
+[0m
+[0mBuild [0m[1m[32msucceeded[0m in 2.6s[0m
+[1;34mPS>[0m git status --short
+[0m[31m??[0m src/Shop.Api/packages.lock.json[0m
+[0m[31m??[0m src/Shop.Application/packages.lock.json[0m
+[0m[31m??[0m src/Shop.Domain/packages.lock.json[0m
+[0m[31m??[0m src/Shop.Infrastructure/packages.lock.json[0m
+[0m[31m??[0m tests/Shop.Api.Tests/packages.lock.json[0m
+[0m[31m??[0m tests/Shop.Application.Tests/packages.lock.json[0m
+[0m[31m??[0m tests/Shop.ArchitectureTests/packages.lock.json[0m
+[0m[31m??[0m tests/Shop.Domain.Tests/packages.lock.json[0m
+[0m[31m??[0m tests/Shop.IntegrationTests/packages.lock.json[0m
+[0m[31m??[0m tests/Shop.UiTests/packages.lock.json[0m
+[1;34mPS>[0m dotnet restore --locked-mode
+[0mRestore complete (2.4s)[0m
+[0m
+[0mBuild [0m[1m[32msucceeded[0m in 2.6s[0m

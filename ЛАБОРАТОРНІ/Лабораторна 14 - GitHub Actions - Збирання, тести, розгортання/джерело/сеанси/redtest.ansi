@@ -1,0 +1,47 @@
+[1;34mPS>[0m dotnet test tests/Shop.Domain.Tests --nologo
+[0mRestore complete (0.7s)[0m
+[0m  Shop.Domain [0m[1m[36mnet10.0[0m [0m[1m[32msucceeded[0m (4.8s) → src/Shop.Domain/bin/Debug/net10.0/Shop.Domain.dll[0m
+[0m  Shop.Domain.Tests [0m[1m[36mnet10.0[0m [0m[1m[32msucceeded[0m (0.9s) → tests/Shop.Domain.Tests/bin/Debug/net10.0/Shop.Domain.Tests.dll[0m
+[0m[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v4.0.2+d799250f0b (64-bit .NET 10.0.16)[0m
+[0m[xUnit.net 00:00:00.26]   Discovering: Shop.Domain.Tests[0m
+[0m[xUnit.net 00:00:00.60]   Discovered:  Shop.Domain.Tests[0m
+[0m[xUnit.net 00:00:00.86]   Starting:    Shop.Domain.Tests[0m
+[0m[xUnit.net 00:00:01.24]     Shop.Domain.Tests.OrderPlaceTests.Place_ValidItems_CreatesPlacedOrderWithReserve [FAIL][0m
+[0m[xUnit.net 00:00:01.24]       Expected order.ReservedUntil to represent the same point in time as <2026-10-12 12:30:00 +3h>, but[0m
+[0m <2026-10-12 12:20:00 +3h> does not.[0m
+[0m[xUnit.net 00:00:01.24]       Stack Trace:[0m
+[0m[xUnit.net 00:00:01.24]            at AwesomeAssertions.Execution.LateBoundTestFramework.Throw(String message)[0m
+[0m[xUnit.net 00:00:01.24]            at AwesomeAssertions.Primitives.DateTimeOffsetAssertions`1.<>c__DisplayClass7_0.<Be>b__0(Asse[0m
+[0mrtionChain chain)[0m
+[0m[xUnit.net 00:00:01.24]            at AwesomeAssertions.Execution.AssertionChain.WithExpectation(String message, Action`1 chain,[0m
+[0m Object[] args)[0m
+[0m[xUnit.net 00:00:01.24]            at AwesomeAssertions.Execution.AssertionChain.WithExpectation(String message, Object arg1, Ac[0m
+[0mtion`1 chain)[0m
+[0m[xUnit.net 00:00:01.24]            at AwesomeAssertions.Primitives.DateTimeOffsetAssertions`1.Be(DateTimeOffset expected, String[0m
+[0m because, Object[] becauseArgs)[0m
+[0m[xUnit.net 00:00:01.24]         /tmp/try14/tests/Shop.Domain.Tests/OrderPlaceTests.cs(22,0): at Shop.Domain.Tests.OrderPlaceTest[0m
+[0ms.Place_ValidItems_CreatesPlacedOrderWithReserve()[0m
+[0m[xUnit.net 00:00:01.24]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)[0m
+[0m[xUnit.net 00:00:01.24]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)[0m
+[0m[xUnit.net 00:00:01.26]   Finished:    Shop.Domain.Tests (ID = 'a5fe5cdcb81e26320bcd1bbd2476a0f8377367fa2fa679b609218d00c347ff41[0m
+[0m')[0m
+[0mVSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most[0m
+[0mlikely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.[0m
+[0m  Shop.Domain.Tests test [0m[1m[36mnet10.0[0m [0m[1m[31mfailed with 1 error(s)[0m (2.0s)[0m
+[0m    /tmp/try14/tests/Shop.Domain.Tests/[0m[1mOrderPlaceTests.cs[0m(22): [0m[1m[31merror[0m [0m[1m[31mTESTERROR[0m:[0m
+[0m      Shop.Domain.Tests.OrderPlaceTests.Place_ValidItems_CreatesPlacedOrderWithReserve (59ms): Error Message: Expected order.Res[0m
+[0m      ervedUntil to represent the same point in time as <2026-10-12 12:30:00 +3h>, but <2026-10-12 12:20:00 +3h> does not.[0m
+[0m      Stack Trace:[0m
+[0m         at AwesomeAssertions.Execution.LateBoundTestFramework.Throw(String message)[0m
+[0m         at AwesomeAssertions.Primitives.DateTimeOffsetAssertions`1.<>c__DisplayClass7_0.<Be>b__0(AssertionChain chain)[0m
+[0m         at AwesomeAssertions.Execution.AssertionChain.WithExpectation(String message, Action`1 chain, Object[] args)[0m
+[0m         at AwesomeAssertions.Execution.AssertionChain.WithExpectation(String message, Object arg1, Action`1 chain)[0m
+[0m         at AwesomeAssertions.Primitives.DateTimeOffsetAssertions`1.Be(DateTimeOffset expected, String because, Object[] because[0m
+[0m      Args)[0m
+[0m         at Shop.Domain.Tests.OrderPlaceTests.Place_ValidItems_CreatesPlacedOrderWithReserve() in /tmp/try14/tests/Shop.Domain.T[0m
+[0m      ests/OrderPlaceTests.cs:line 22[0m
+[0m         at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)[0m
+[0m         at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)[0m
+[0m
+[0mTest summary: total: 65, [0m[1m[31mfailed: 1[0m, succeeded: 64, skipped: 0, duration: 2.0s[0m
+[0mBuild [0m[1m[31mfailed with 1 error(s)[0m in 9.1s[0m

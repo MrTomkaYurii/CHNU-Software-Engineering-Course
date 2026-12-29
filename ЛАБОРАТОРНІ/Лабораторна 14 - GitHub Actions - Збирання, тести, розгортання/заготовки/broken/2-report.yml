@@ -1,0 +1,23 @@
+# Поламаний конвеєр 2. Перше завдання зелене, друге падає.
+name: Поломка 2
+on:
+  push:
+    branches: ["broken/**"]
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: dotnet test tests/Shop.Domain.Tests --logger trx --results-directory TestResults
+      - uses: actions/upload-artifact@v7
+        with: { name: results, path: testresults, retention-days: 1 }
+  report:
+    needs: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v8
+        with: { name: results }
+      - run: ls ./*.trx

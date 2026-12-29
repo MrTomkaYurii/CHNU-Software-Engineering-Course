@@ -1,0 +1,16 @@
+# Поламаний конвеєр 3. Доки працює одна людина, усе добре.
+name: Поломка 3
+on:
+  push:
+    branches: ["broken/**"]
+permissions: { contents: read }
+concurrency:
+  group: tests
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: dotnet test Shop.slnx

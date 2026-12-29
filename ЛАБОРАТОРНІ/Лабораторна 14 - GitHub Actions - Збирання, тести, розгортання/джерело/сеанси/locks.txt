@@ -1,0 +1,19 @@
+PS> dotnet restore
+Restore complete (2.4s)
+
+Build succeeded in 2.6s
+PS> git status --short
+?? src/Shop.Api/packages.lock.json
+?? src/Shop.Application/packages.lock.json
+?? src/Shop.Domain/packages.lock.json
+?? src/Shop.Infrastructure/packages.lock.json
+?? tests/Shop.Api.Tests/packages.lock.json
+?? tests/Shop.Application.Tests/packages.lock.json
+?? tests/Shop.ArchitectureTests/packages.lock.json
+?? tests/Shop.Domain.Tests/packages.lock.json
+?? tests/Shop.IntegrationTests/packages.lock.json
+?? tests/Shop.UiTests/packages.lock.json
+PS> dotnet restore --locked-mode
+Restore complete (2.4s)
+
+Build succeeded in 2.6s
