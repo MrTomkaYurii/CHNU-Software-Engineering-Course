@@ -1,0 +1,19 @@
+[1;34m$[0m cd ~/tspp07
+[1;34m$[0m bash trainer/start.sh conflict
+Готово: conflict-lab. Гілка main і п'ять гілок для злиття.
+[1;34m$[0m cd conflict-lab
+[1;34m$[0m git lg
+* [33m1d3995d[m feat: extend reserve to 45 minutes (SZ-20)
+[31m|[m * [33mcc2f40f[m feat: add payment reminder (SZ-28)
+[31m|[m[31m/[m  
+[31m|[m * [33m33b0f18[m refactor: rename reserve_minutes to reserve_min (SZ-27)
+[31m|[m[31m/[m  
+[31m|[m * [33mb1823ad[m feat: show opening hours in ready message (SZ-25)
+[31m|[m[31m/[m  
+[31m|[m * [33m99adb60[m feat: show shop address in ready message (SZ-24)
+[31m|[m[31m/[m  
+[31m|[m * [33mfac722b[m feat: extend reserve to 60 minutes (SZ-21)
+[31m|[m[31m/[m  
+* [33m6615d43[m feat: add shop settings and messages
+[1;34m$[0m sh check.sh
+Перевірку пройдено

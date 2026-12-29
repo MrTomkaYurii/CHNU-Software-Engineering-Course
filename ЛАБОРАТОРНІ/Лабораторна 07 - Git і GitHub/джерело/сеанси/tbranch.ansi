@@ -1,0 +1,27 @@
+[1;34m$[0m git switch main && git pull
+Already on 'main'
+Your branch is up to date with 'origin/main'.
+Already up to date.
+[1;34m$[0m git switch -c feat/SZ-11-cancel-rules
+Switched to a new branch 'feat/SZ-11-cancel-rules'
+[2m# створено docs/use-cases/cancel.md: опис ВВ-7[0m
+[1;34m$[0m git add docs/use-cases/cancel.md
+[1;34m$[0m git commit -m "feat: describe order cancellation (SZ-11)"
+[feat/SZ-11-cancel-rules be42983] feat: describe order cancellation (SZ-11)
+ 1 file changed, 8 insertions(+)
+ create mode 100644 docs/use-cases/cancel.md
+[2m# у docs/glossary.md уточнено рядок «Скасоване»[0m
+[1;34m$[0m git commit -am "docs: refund is part of cancellation (SZ-11)"
+[feat/SZ-11-cancel-rules 51be55c] docs: refund is part of cancellation (SZ-11)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[1;34m$[0m git log --oneline origin/main..HEAD
+[33m51be55c[m docs: refund is part of cancellation (SZ-11)
+[33mbe42983[m feat: describe order cancellation (SZ-11)
+[1;34m$[0m git diff --stat origin/main...HEAD
+ docs/glossary.md         | 2 [32m+[m[31m-[m
+ docs/use-cases/cancel.md | 8 [32m++++++++[m
+ 2 files changed, 9 insertions(+), 1 deletion(-)
+[1;34m$[0m git push -u origin feat/SZ-11-cancel-rules
+To /srv/git/shop-team.git
+ * [new branch]      feat/SZ-11-cancel-rules -> feat/SZ-11-cancel-rules
+branch 'feat/SZ-11-cancel-rules' set up to track 'origin/feat/SZ-11-cancel-rules'.

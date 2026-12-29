@@ -1,0 +1,10 @@
+# В історії текст завжди з LF, на диску так, як звично системі
+* text=auto
+*.sh   text eol=lf
+*.cmd  text eol=crlf
+
+# Двійкові файли: не зводити й не показувати різницю
+*.png  binary
+*.jpg  binary
+*.pdf  binary
+*.docx binary

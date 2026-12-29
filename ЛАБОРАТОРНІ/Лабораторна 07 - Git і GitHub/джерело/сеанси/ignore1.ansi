@@ -1,0 +1,21 @@
+[2m# програма створила журнал, а ви файл із паролем до бази[0m
+[1;34m$[0m git status --short
+[31m??[m logs/
+[31m??[m shop.local.conf
+[2m# у редакторі створено .gitignore[0m
+[1;34m$[0m cat .gitignore
+# журнали
+*.log
+
+# місцеві налаштування з паролями
+*.local.conf
+[1;34m$[0m git status --short
+[31m??[m .gitignore
+[1;34m$[0m git check-ignore -v shop.local.conf logs/app.log
+.gitignore:5:*.local.conf	shop.local.conf
+.gitignore:2:*.log	logs/app.log
+[1;34m$[0m git add .gitignore
+[1;34m$[0m git commit -m "chore: ignore logs and local settings"
+[main 8ecc39f] chore: ignore logs and local settings
+ 1 file changed, 5 insertions(+)
+ create mode 100644 .gitignore

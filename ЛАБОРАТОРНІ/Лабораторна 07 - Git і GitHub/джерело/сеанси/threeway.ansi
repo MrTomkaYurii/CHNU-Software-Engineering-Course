@@ -1,0 +1,31 @@
+[1;34m$[0m git switch -c feat/return-message
+Switched to a new branch 'feat/return-message'
+[2m# створено messages/return.txt[0m
+[1;34m$[0m git add messages/return.txt
+[1;34m$[0m git commit -m "feat: add return message"
+[feat/return-message 5d8320b] feat: add return message
+ 1 file changed, 1 insertion(+)
+ create mode 100644 messages/return.txt
+[1;34m$[0m git switch main
+Switched to branch 'main'
+[2m# тим часом у main до shop.conf додано коментар[0m
+[1;34m$[0m git commit -am "docs: explain return period"
+[main c908514] docs: explain return period
+ 1 file changed, 1 insertion(+)
+[1;34m$[0m git merge feat/return-message -m "Merge branch 'feat/return-message'"
+Merge made by the 'ort' strategy.
+ messages/return.txt | 1 [32m+[m
+ 1 file changed, 1 insertion(+)
+ create mode 100644 messages/return.txt
+[1;34m$[0m git lg -5
+*   [33m463c661[m Merge branch 'feat/return-message'
+[31m|[m[32m\[m  
+[31m|[m * [33m5d8320b[m feat: add return message
+* [32m|[m [33mc908514[m docs: explain return period
+[32m|[m[32m/[m  
+* [33m1d3064c[m feat: add ready message
+* [33m60a2379[m chore: stop tracking notes
+[1;34m$[0m git log -1 --format="батьки: %p"
+батьки: c908514 5d8320b
+[1;34m$[0m git branch -d feat/return-message
+Deleted branch feat/return-message (was 5d8320b).

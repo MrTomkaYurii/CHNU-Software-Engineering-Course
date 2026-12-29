@@ -1,0 +1,23 @@
+$ git switch -c feat/ready-message
+Switched to a new branch 'feat/ready-message'
+# створено messages/ready.txt
+$ git add messages/ready.txt
+$ git commit -m "feat: add ready message"
+[feat/ready-message 1d3064c] feat: add ready message
+ 1 file changed, 1 insertion(+)
+ create mode 100644 messages/ready.txt
+$ git switch main
+Switched to branch 'main'
+$ ls messages
+placed.txt
+$ git merge feat/ready-message
+Updating 60a2379..1d3064c
+Fast-forward
+ messages/ready.txt | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 messages/ready.txt
+$ ls messages
+placed.txt
+ready.txt
+$ git branch -d feat/ready-message
+Deleted branch feat/ready-message (was 1d3064c).

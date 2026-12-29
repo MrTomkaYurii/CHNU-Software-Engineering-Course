@@ -1,0 +1,22 @@
+[2m# зроблено ще два коміти; перший із них виявився помилкою[0m
+[1;34m$[0m git log --oneline -3
+[33md1c7c2b[m feat: add refunded message
+[33m03de887[m feat: use six digits in pickup code
+[33m5312415[m feat: add cancelled message
+[1;34m$[0m git revert --no-edit HEAD~1
+[main 229fce7] Revert "feat: use six digits in pickup code"
+ Date: Mon Nov 2 15:52:00 2026 +0200
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[1;34m$[0m git log --oneline -4
+[33m229fce7[m Revert "feat: use six digits in pickup code"
+[33md1c7c2b[m feat: add refunded message
+[33m03de887[m feat: use six digits in pickup code
+[33m5312415[m feat: add cancelled message
+[1;34m$[0m grep digits shop.conf
+pickup_code_digits=4
+[1;34m$[0m ls messages
+cancelled.txt
+placed.txt
+ready.txt
+refunded.txt
+return.txt

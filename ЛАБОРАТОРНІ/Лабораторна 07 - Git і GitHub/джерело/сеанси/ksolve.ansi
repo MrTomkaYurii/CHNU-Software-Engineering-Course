@@ -1,0 +1,21 @@
+[2m# у редакторі лишили один рядок reserve_minutes=60, маркери прибрано[0m
+[1;34m$[0m git diff
+[1mdiff --cc shop.conf[m
+[1mindex 67ead74,4c22fb5..0000000[m
+[1m--- a/shop.conf[m
+[1m+++ b/shop.conf[m
+[1;34m$[0m sh check.sh
+Перевірку пройдено
+[1;34m$[0m git add shop.conf
+[1;34m$[0m git status --short
+[32mM[m  shop.conf
+[1;34m$[0m git commit -m "Merge branch 'feat/SZ-21-longer-reserve'" -m "Погоджено 60 хвилин: строк назвав власник мережі, 45 було нашою оцінкою."
+[main 55ab456] Merge branch 'feat/SZ-21-longer-reserve'
+[1;34m$[0m git lg -4
+*   [33m55ab456[m Merge branch 'feat/SZ-21-longer-reserve'
+[31m|[m[32m\[m  
+[31m|[m * [33mfac722b[m feat: extend reserve to 60 minutes (SZ-21)
+* [32m|[m [33m1d3995d[m feat: extend reserve to 45 minutes (SZ-20)
+[32m|[m[32m/[m  
+[32m|[m * [33mcc2f40f[m feat: add payment reminder (SZ-28)
+[32m|[m[32m/[m  

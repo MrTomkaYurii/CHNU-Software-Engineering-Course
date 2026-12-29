@@ -1,0 +1,40 @@
+$ git reset --hard HEAD~2
+HEAD is now at 03de887 feat: use six digits in pickup code
+$ git log --oneline -2
+03de887 feat: use six digits in pickup code
+5312415 feat: add cancelled message
+$ ls messages
+cancelled.txt
+placed.txt
+ready.txt
+return.txt
+# refunded.txt зник, обидва коміти теж
+$ git reflog -5
+03de887 HEAD@{0}: reset: moving to HEAD~2
+100da39 HEAD@{1}: commit: revert: go back to four digits, cash desks accept no more
+d1c7c2b HEAD@{2}: reset: moving to HEAD~1
+5e408dd HEAD@{3}: commit: revert: go back to four digits, cash desks accept no more
+d1c7c2b HEAD@{4}: reset: moving to HEAD~1
+$ git switch -c rescue "HEAD@{1}"
+Switched to a new branch 'rescue'
+$ git log --oneline -3
+100da39 revert: go back to four digits, cash desks accept no more
+d1c7c2b feat: add refunded message
+03de887 feat: use six digits in pickup code
+$ ls messages
+cancelled.txt
+placed.txt
+ready.txt
+refunded.txt
+return.txt
+$ git switch main
+Switched to branch 'main'
+$ git merge rescue
+Updating 03de887..100da39
+Fast-forward
+ messages/refunded.txt | 1 +
+ shop.conf             | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+ create mode 100644 messages/refunded.txt
+$ git branch -d rescue
+Deleted branch rescue (was 100da39).

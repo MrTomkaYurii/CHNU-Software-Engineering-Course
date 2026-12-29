@@ -1,0 +1,25 @@
+# Збирання .NET
+bin/
+obj/
+TestResults/
+coverage/
+StrykerOutput/
+
+# Особисті налаштування середовищ
+.vs/
+.idea/
+*.user
+
+# Місцеві дані та секрети: у сховище не потрапляють ніколи
+*.db
+*.db-shm
+*.db-wal
+*.log
+.env
+*.local.json
+*.local.conf
+
+# Тимчасові файли Office та системи
+~$*
+.DS_Store
+Thumbs.db

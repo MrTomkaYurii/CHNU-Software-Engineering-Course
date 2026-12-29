@@ -1,0 +1,9 @@
+$ git reset --soft HEAD~1
+$ git status --short
+M  shop.conf
+$ git log --oneline -2
+d1c7c2b feat: add refunded message
+03de887 feat: use six digits in pickup code
+$ git commit -m "revert: go back to four digits, cash desks accept no more"
+[main 5e408dd] revert: go back to four digits, cash desks accept no more
+ 1 file changed, 1 insertion(+), 1 deletion(-)

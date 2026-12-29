@@ -1,0 +1,14 @@
+# створено messages/cancelled.txt, а поруч лишилася копія налаштувань backup.txt
+$ git add .
+$ git status --short
+A  backup.txt
+A  messages/cancelled.txt
+$ git restore --staged backup.txt
+$ git status --short
+A  messages/cancelled.txt
+?? backup.txt
+# зайву копію backup.txt видалено
+$ git commit -m "feat: add canceled mesage"
+[main d0aa7ba] feat: add canceled mesage
+ 1 file changed, 1 insertion(+)
+ create mode 100644 messages/cancelled.txt

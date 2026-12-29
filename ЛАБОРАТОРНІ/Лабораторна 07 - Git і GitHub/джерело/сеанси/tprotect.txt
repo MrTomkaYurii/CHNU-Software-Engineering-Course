@@ -1,0 +1,11 @@
+$ git commit --allow-empty -m "test: push straight to main"
+[main 99a0333] test: push straight to main
+$ git push
+remote: У main лише через pull request.        
+To /srv/git/shop-team.git
+ ! [remote rejected] main -> main (pre-receive hook declined)
+error: failed to push some refs to '/srv/git/shop-team.git'
+$ git status -sb
+## main...origin/main [ahead 1]
+$ git reset --hard origin/main
+HEAD is now at 3b14a9a chore: add project skeleton

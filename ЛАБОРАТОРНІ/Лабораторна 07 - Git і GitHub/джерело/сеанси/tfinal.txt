@@ -1,0 +1,16 @@
+$ git pull
+From /srv/git/shop-team
+   716f8ff..c5cee11  main       -> origin/main
+Updating 716f8ff..c5cee11
+Fast-forward
+ docs/glossary.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ git log --oneline
+c5cee11 docs: system cancels unpaid orders (SZ-17) (#2)
+716f8ff feat: describe order cancellation (SZ-11) (#1)
+3b14a9a chore: add project skeleton
+b7dcdfd Initial commit
+$ git log --oneline --grep=SZ-11
+716f8ff feat: describe order cancellation (SZ-11) (#1)
+$ git blame -s -L "/Скасоване/,+1" docs/glossary.md
+c5cee112 4) - **Скасоване**: замовлення, яке до видачі припинив покупець або система (30 хвилин без оплати); сплачене повертають.

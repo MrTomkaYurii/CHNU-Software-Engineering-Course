@@ -1,0 +1,24 @@
+# створено особисті нотатки notes.txt, і їх випадково зафіксовано
+$ git add notes.txt
+$ git commit -m "docs: add notes"
+[main 1fc1276] docs: add notes
+ 1 file changed, 1 insertion(+)
+ create mode 100644 notes.txt
+# notes.txt дописано в .gitignore, а в самі нотатки додано рядок
+$ git status --short
+ M .gitignore
+ M notes.txt
+$ git rm --cached notes.txt
+rm 'notes.txt'
+$ git add .gitignore
+$ git commit -m "chore: stop tracking notes"
+[main 60a2379] chore: stop tracking notes
+ 2 files changed, 1 insertion(+), 1 deletion(-)
+ delete mode 100644 notes.txt
+$ git status --short
+$ ls
+logs
+messages
+notes.txt
+shop.conf
+shop.local.conf

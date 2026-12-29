@@ -1,0 +1,24 @@
+[2m# у редакторі об'єднано обидва уточнення, маркери прибрано[0m
+[1;34m$[0m git add docs/glossary.md
+[1;34m$[0m git rebase --continue
+[detached HEAD ec98a6b] docs: system cancels unpaid orders (SZ-17)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Successfully rebased and updated refs/heads/feat/SZ-17-expired-orders.
+[1;34m$[0m git lg
+* [33mec98a6b[m docs: system cancels unpaid orders (SZ-17)
+* [33m716f8ff[m feat: describe order cancellation (SZ-11) (#1)
+[31m|[m * [33m4657519[m docs: system cancels unpaid orders (SZ-17)
+[31m|[m[31m/[m  
+* [33m3b14a9a[m chore: add project skeleton
+* [33mb7dcdfd[m Initial commit
+[1;34m$[0m git push
+To /srv/git/shop-team.git
+ ! [rejected]        feat/SZ-17-expired-orders -> feat/SZ-17-expired-orders (non-fast-forward)
+error: failed to push some refs to '/srv/git/shop-team.git'
+hint: Updates were rejected because the tip of your current branch is behind
+hint: its remote counterpart. If you want to integrate the remote changes,
+hint: use 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+[1;34m$[0m git push --force-with-lease
+To /srv/git/shop-team.git
+ + 4657519...ec98a6b feat/SZ-17-expired-orders -> feat/SZ-17-expired-orders (forced update)
