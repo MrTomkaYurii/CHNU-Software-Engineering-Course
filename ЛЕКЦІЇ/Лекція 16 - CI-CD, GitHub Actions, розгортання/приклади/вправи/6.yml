@@ -1,0 +1,14 @@
+name: Вправа 6
+on: pull_request
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: dotnet test Shop.slnx
+  gate:
+    name: Усе перевірено                 # обов'язкова перевірка для злиття
+    needs: test
+    runs-on: ubuntu-24.04
+    steps:
+      - run: echo "Можна зливати"

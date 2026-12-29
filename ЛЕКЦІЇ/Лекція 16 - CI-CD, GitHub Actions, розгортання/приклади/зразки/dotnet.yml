@@ -1,0 +1,35 @@
+# Спільний workflow команди: його викликають інші репозиторії.
+name: .NET, спільний
+on:
+  workflow_call:
+    inputs:
+      solution: { required: true, type: string }
+      coverage: { default: 80, type: number }
+    secrets:
+      nuget-key: { required: false }
+    outputs:
+      version:
+        description: Версія, яку перевірено
+        value: ${{ jobs.test.outputs.version }}
+
+permissions: { contents: read }
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-dotnet@v6
+        with: { dotnet-version: 10.0.x }
+      - id: v
+        run: echo "version=1.$GITHUB_RUN_NUMBER.0" >> "$GITHUB_OUTPUT"
+      - env:
+          SOLUTION: ${{ inputs.solution }}
+          COVERAGE: ${{ inputs.coverage }}
+        run: |
+          echo "Перевіряємо $SOLUTION, поріг $COVERAGE %"
+          dotnet test "$SOLUTION" -c Release

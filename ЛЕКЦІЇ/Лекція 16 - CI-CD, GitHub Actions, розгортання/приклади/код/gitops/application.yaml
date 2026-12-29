@@ -1,0 +1,15 @@
+# Argo CD: тримай простір імен shop-gitops таким, як описано в Git.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata: { name: shop, namespace: argocd }
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/MrTomkaYurii/CHNU-Software-Engineering-Course.git
+    targetRevision: demo/16-pipeline
+    path: chart
+    helm: { parameters: [{ name: registry, value: kramnytsia/ }] }     # навчальні образи з локального кластера
+  destination: { server: https://kubernetes.default.svc, namespace: shop-gitops }
+  syncPolicy:
+    automated: { prune: true, selfHeal: true }     # прибирати зайве, виправляти ручні зміни
+    syncOptions: [CreateNamespace=true]

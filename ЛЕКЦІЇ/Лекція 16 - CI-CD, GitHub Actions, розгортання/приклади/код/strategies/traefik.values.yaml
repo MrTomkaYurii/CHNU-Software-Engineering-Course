@@ -1,0 +1,5 @@
+# Відмінності від типових значень чарта Traefik 43.4.0
+providers: { kubernetesGateway: { enabled: true } }
+gateway: { enabled: false }          # свій Gateway описано в canary.yaml
+service: { spec: { type: NodePort } }
+ports: { web: { nodePort: 30080 } }

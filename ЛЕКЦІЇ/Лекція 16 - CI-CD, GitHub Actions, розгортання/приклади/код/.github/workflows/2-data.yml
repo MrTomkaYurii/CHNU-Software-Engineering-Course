@@ -1,0 +1,38 @@
+# Як кроки й завдання обмінюються даними.
+name: 2. Дані
+on: push
+permissions: { contents: read }
+env:
+  LEVEL: увесь файл
+jobs:
+  first:
+    runs-on: ubuntu-24.04
+    outputs:
+      number: ${{ steps.count.outputs.number }}          # віддаємо назовні
+    steps:
+      - name: Змінні трьох рівнів
+        env: { LEVEL: крок }
+        run: echo "LEVEL=$LEVEL"
+      - name: Вихід кроку
+        id: count
+        run: echo "number=$(( GITHUB_RUN_NUMBER * 10 ))" >> "$GITHUB_OUTPUT"
+      - name: Файл зникає між завданнями, артефакт ні
+        run: echo "привіт із $HOSTNAME" > note.txt
+      - uses: actions/upload-artifact@v7
+        with: { name: note, path: note.txt, retention-days: 1 }
+      - name: Звіт на сторінці запуску
+        run: echo "### Усе гаразд, $GITHUB_ACTOR" >> "$GITHUB_STEP_SUMMARY"
+  second:
+    needs: first                                         # без цього рядка стартували б разом
+    runs-on: ubuntu-24.04
+    steps:
+      - run: echo "Число з першого завдання ${{ needs.first.outputs.number }}, машина $HOSTNAME"
+      - run: ls note.txt || echo "файлу немає, це інша машина"
+      - uses: actions/download-artifact@v8
+        with: { name: note }
+      - run: cat note.txt
+      - name: Приховування секрету легко обійти
+        run: |
+          echo "::add-mask::navchalnyi-parol"
+          echo "навмисно друкую: navchalnyi-parol"
+          echo "а тепер навпаки: $(echo navchalnyi-parol | rev)"

@@ -1,0 +1,43 @@
+# Збирати лише змінене: матрицю складає перше завдання.
+name: Лише змінене
+on:
+  pull_request:
+    branches: [main]
+
+permissions: { contents: read }
+
+jobs:
+  changes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      list: ${{ steps.diff.outputs.list }}
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 2, persist-credentials: false }
+      - id: diff
+        run: echo "list=$(./changes.sh HEAD^1 HEAD)" >> "$GITHUB_OUTPUT"
+
+  image:
+    needs: changes
+    if: needs.changes.outputs.list != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        project: ${{ fromJSON(needs.changes.outputs.list) }}
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - run: docker build --build-arg PROJECT=${{ matrix.project }} .
+
+  gate:
+    name: Усе перевірено              # єдина обов'язкова перевірка в правилі гілки
+    needs: [changes, image]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - env: { NEEDS: "${{ toJSON(needs) }}" }
+        run: >
+          jq -e 'all(.[]; .result == "success" or .result == "skipped")' <<< "$NEEDS"

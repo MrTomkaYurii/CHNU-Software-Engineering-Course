@@ -1,0 +1,15 @@
+# Складена дія: кілька кроків під однією назвою. Викликають її  uses: ./.github/actions/dotnet
+name: Підготувати .NET
+description: Встановити SDK, відновити пакети за файлами packages.lock.json, зберегти їх у кеші
+inputs:
+  cache: { description: Чи користуватися кешем пакетів, default: "true" }
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+      with:
+        dotnet-version: 10.0.x
+        cache: ${{ inputs.cache }}
+        cache-dependency-path: "**/packages.lock.json"
+    - run: dotnet restore Shop.slnx --locked-mode
+      shell: bash

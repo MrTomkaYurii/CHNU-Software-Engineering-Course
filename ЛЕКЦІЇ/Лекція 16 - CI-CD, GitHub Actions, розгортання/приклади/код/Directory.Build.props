@@ -1,0 +1,16 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <TreatWarningsAsErrors Condition="'$(CI)' == 'true'">true</TreatWarningsAsErrors>       <!-- у конвеєрі попередження є помилкою -->
+    <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>                      <!-- точні версії всіх пакетів у packages.lock.json -->
+  </PropertyGroup>
+  <!-- На комп'ютері проміжні файли йдуть у тимчасову теку. -->
+  <PropertyGroup Condition="'$(OS)' == 'Windows_NT' And '$(CI)' != 'true'">
+    <BaseIntermediateOutputPath>$([System.IO.Path]::GetTempPath())tspp-lecture16\obj\$(MSBuildProjectName)\</BaseIntermediateOutputPath>
+    <BaseOutputPath>$([System.IO.Path]::GetTempPath())tspp-lecture16\bin\$(MSBuildProjectName)\</BaseOutputPath>
+  </PropertyGroup>
+</Project>

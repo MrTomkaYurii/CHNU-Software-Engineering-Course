@@ -1,0 +1,45 @@
+# Інфраструктура: план у pull request, застосування після злиття, дрейф щоночі.
+name: Інфраструктура
+on:
+  pull_request: { paths: ["infra/**"] }
+  push: { branches: [main], paths: ["infra/**"] }
+  schedule: [{ cron: "23 3 * * *" }]
+
+permissions: { contents: read }
+
+concurrency: { group: infra, cancel-in-progress: false }      # стан один на всіх
+
+defaults: { run: { shell: bash, working-directory: infra } }
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: hashicorp/setup-terraform@v4
+        with: { terraform_wrapper: false }                   # коди виходу без обгортки
+      - run: terraform init -input=false
+      - run: terraform fmt -check && terraform validate
+      - if: github.event_name != 'schedule'
+        run: terraform plan -input=false -no-color -out=tfplan | tee -a "$GITHUB_STEP_SUMMARY"
+      - if: github.event_name == 'schedule'
+        run: terraform plan -input=false -detailed-exitcode     # код 2: хтось змінив руками
+      - uses: actions/upload-artifact@v7
+        if: github.event_name == 'push'                        # план може містити паролі: лише приватний репозиторій
+        with: { name: tfplan, path: infra/tfplan, retention-days: 1 }
+
+  apply:
+    needs: plan
+    if: github.event_name == 'push'
+    environment: production                                    # дозвіл і ключі на запис
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: hashicorp/setup-terraform@v4
+      - uses: actions/download-artifact@v8
+        with: { name: tfplan, path: infra }
+      - run: terraform init -input=false && terraform apply -input=false tfplan

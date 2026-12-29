@@ -1,0 +1,57 @@
+# Розгортання опублікованої версії. Нічого не збирає: бере образ із реєстру за номером.
+# Середовища test і production створюють у налаштуваннях репозиторію (Settings, Environments).
+name: Розгортання
+on:
+  workflow_dispatch:
+    inputs:
+      version: { description: "Версія, наприклад 1.42.0", required: true, type: string }
+      environment: { description: Куди, required: true, type: environment, default: test }
+
+permissions:
+  contents: read
+
+defaults:
+  run: { shell: bash }                         # із pipefail: помилка в каналі a | b не загубиться
+
+concurrency:
+  group: deploy-${{ inputs.environment }}      # у те саме середовище по одному
+  cancel-in-progress: false                    # розпочате розгортання не обривають
+
+jobs:
+  deploy:
+    name: ${{ inputs.version }} до ${{ inputs.environment }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: ${{ inputs.environment }}     # тут чекають на дозвіл і звідси беруть секрети
+    env:
+      VERSION: ${{ inputs.version }}
+      NAMESPACE: shop-${{ inputs.environment }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: { persist-credentials: false }
+      - name: Доступ до кластера
+        env: { KUBECONFIG_DATA: "${{ secrets.KUBECONFIG_DATA }}" }
+        run: |
+          install -m 600 /dev/null "$RUNNER_TEMP/kubeconfig"
+          printf '%s' "$KUBECONFIG_DATA" > "$RUNNER_TEMP/kubeconfig"
+          echo "KUBECONFIG=$RUNNER_TEMP/kubeconfig" >> "$GITHUB_ENV"
+      - name: Розгорнути, невдале відкотити
+        env:
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          BROKER_PASSWORD: ${{ secrets.BROKER_PASSWORD }}
+        run: |
+          helm upgrade --install shop chart --namespace "$NAMESPACE" --create-namespace \
+            --set version="$VERSION" --set registry="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/" \
+            --set-literal passwords.db="$DB_PASSWORD" --set-literal passwords.broker="$BROKER_PASSWORD" \
+            --atomic --timeout 4m
+      - name: Димовий тест
+        id: smoke
+        run: ./smoke.sh "$NAMESPACE" "$VERSION"
+      - name: Тест не пройшов, повертаємо попередню версію
+        if: failure() && steps.smoke.outcome == 'failure'     # якщо впав сам helm, --atomic уже все повернув
+        run: |
+          previous=$(helm history shop -n "$NAMESPACE" -o json | jq '[.[] | select(.status == "superseded")] | last | .revision // empty')
+          if [ -n "$previous" ]; then helm rollback shop "$previous" -n "$NAMESPACE" --wait --timeout 3m; fi
+      - name: Запис у журнал
+        if: ${{ !cancelled() }}
+        run: helm history shop -n "$NAMESPACE" --max 5 >> "$GITHUB_STEP_SUMMARY"

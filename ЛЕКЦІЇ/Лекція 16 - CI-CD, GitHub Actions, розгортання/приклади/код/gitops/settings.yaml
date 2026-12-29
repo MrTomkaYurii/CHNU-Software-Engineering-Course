@@ -1,0 +1,20 @@
+# Проєкт Argo CD обмежує, звідки й куди можна розгортати. У встановленні «лише ядро» його створюють самі.
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata: { name: default, namespace: argocd }
+spec:
+  sourceRepos: ["https://github.com/MrTomkaYurii/CHNU-Software-Engineering-Course.git"]
+  destinations: [{ server: https://kubernetes.default.svc, namespace: shop-gitops }]
+  clusterResourceWhitelist: [{ group: "", kind: Namespace }]
+---
+# Сховище курсу займає сотні мегабайтів. depth: завантажити лише останній коміт потрібної гілки.
+apiVersion: v1
+kind: Secret
+metadata:
+  name: course-repository
+  namespace: argocd
+  labels: { argocd.argoproj.io/secret-type: repository }
+stringData:
+  type: git
+  url: https://github.com/MrTomkaYurii/CHNU-Software-Engineering-Course.git
+  depth: "1"

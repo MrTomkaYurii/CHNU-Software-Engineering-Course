@@ -1,0 +1,20 @@
+// Jenkins
+pipeline {
+  agent none
+  stages {
+    stage('Test') {
+      agent { docker { image 'mcr.microsoft.com/dotnet/sdk:10.0' } }
+      environment { HOME = '/tmp' }
+      steps {
+        sh 'dotnet test tests/Shop.UnitTests --logger trx --results-directory out'
+      }
+      post { always { archiveArtifacts artifacts: 'out/**' } }
+    }
+    stage('Deploy') {
+      agent any
+      when { branch 'main' }
+      environment { DEPLOY_KEY = credentials('deploy-key') }
+      steps { sh './deploy.sh' }
+    }
+  }
+}

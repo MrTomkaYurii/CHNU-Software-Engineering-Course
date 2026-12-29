@@ -1,0 +1,14 @@
+# Типові значення: середовище розробки.
+registry: ""             # наприклад ghcr.io/назва/
+version: "1.0"
+greeting: Вітаємо в крамниці
+api:
+  replicas: 1
+  memory: 192Mi
+worker:
+  replicas: 1
+db:
+  storage: 1Gi
+passwords:              # у справжньому середовищі передають через --set або зовнішнє сховище
+  db: dev-only-1
+  broker: dev-only-2
