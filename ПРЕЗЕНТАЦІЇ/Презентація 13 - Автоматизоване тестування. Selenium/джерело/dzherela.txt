@@ -1,0 +1,36 @@
+[1] Wacker M. Just Say No to More End-to-End Tests. Google Testing Blog, 22.04.2015. testing.googleblog.com/2015/04/just-say-no-to-more-end-to-end-tests.html
+[2] Selenium History. Selenium. selenium.dev/history
+[3] Stewart S. Selenium WebDriver. The Architecture of Open Source Applications. Vol. 1. 2011. aosabook.org/en/v1/selenium.html
+[4] WebDriver. W3C Recommendation, 05.06.2018. w3.org/TR/webdriver1
+[5] Introducing Selenium Manager. Selenium Blog, 04.11.2022. selenium.dev/blog/2022/introducing-selenium-manager
+[6] WebDriver BiDi. W3C Working Draft. w3.org/TR/webdriver-bidi
+[7] Leotta M., Clerissi D., Ricca F., Spadaro C. Comparing the Maintainability of Selenium WebDriver Test Suites Employing Different Locators: A Case Study. Proc. JAMAICA 2013. New York : ACM, 2013.
+[8] Waiting Strategies. Selenium Documentation. selenium.dev/documentation/webdriver/waits
+[9] Leotta M., Clerissi D., Ricca F., Spadaro C. Improving Test Suites Maintainability with the Page Object Pattern: An Industrial Case Study. IEEE ICST Workshops, 2013. DOI: 10.1109/ICSTW.2013.19.
+[10] Leotta M., Biagiola M., Ricca F., Ceccato M., Tonella P. A Family of Experiments to Assess the Impact of Page Object Pattern in Web Test Suite Development. IEEE ICST, 2020.
+[11] Luo Q., Hariri F., Eloussi L., Marinov D. An Empirical Analysis of Flaky Tests. Proc. 22nd ACM SIGSOFT FSE. New York : ACM, 2014. P. 643–653.
+[12] Playwright for .NET. Documentation. playwright.dev/dotnet/docs/intro
+[13] Reqnroll Documentation. docs.reqnroll.net
+[14] Grafana k6 Documentation. grafana.com/docs/k6/latest
+[15] Selenium Grid. Selenium Documentation. selenium.dev/documentation/grid
+[16] Raine J. Reducing Flaky Builds by 18x. GitHub Blog, 16.12.2020. github.blog/engineering/infrastructure/reducing-flaky-builds-by-18x
+[17] Patel A. Handling Flaky Tests at Scale: Auto Detection & Suppression. Slack Engineering, 05.04.2022. slack.engineering/handling-flaky-tests-at-scale-auto-detection-suppression
+[18] The Success of Interop 2024. WebKit Blog. webkit.org/blog/16413/the-success-of-interop-2024
+[19] WebDriver Level 2. W3C Working Draft. w3.org/TR/webdriver2
+[20] Locator Strategies. Selenium Documentation. selenium.dev/documentation/webdriver/elements/locators
+[21] Document Object Model (DOM). MDN Web Docs. developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model
+[22] XML Path Language (XPath) Version 1.0. W3C Recommendation, 16.11.1999. w3.org/TR/xpath-10
+[23] Selectors Level 4. W3C Working Draft. w3.org/TR/selectors-4
+[24] Web Content Accessibility Guidelines (WCAG) 2.2. W3C Recommendation, 2023. w3.org/TR/WCAG22
+[25] Guiding Principles; About Queries. Testing Library Documentation. testing-library.com/docs/queries/about
+[26] Fowler M. PageObject. 10.09.2013. martinfowler.com/bliki/PageObject.html
+[27] Auto-waiting: Actionability. Playwright Documentation. playwright.dev/dotnet/docs/actionability
+[28] Running Tests in Parallel. xUnit.net Documentation. xunit.net/docs/running-tests-in-parallel
+[29] Barr E. T., Harman M., McMinn P., Shahbaz M., Yoo S. The Oracle Problem in Software Testing: A Survey. IEEE Transactions on Software Engineering. 2015. Vol. 41, no. 5. P. 507–525.
+[30] Little J. D. C. A Proof for the Queuing Formula: L = λW. Operations Research. 1961. Vol. 9, no. 3. P. 383–387.
+[31] Postman Learning Center: Scripts, Variables. learning.postman.com
+[32] axe-core. Deque Systems. github.com/dequelabs/axe-core
+[33] Лекція 13 «Автоматизоване тестування. Selenium» і проєкт Shop. Курс «Технологія створення програмних продуктів», ЧНУ, 2026.
+[34] Лабораторні роботи 10 і 11 курсу «Технологія створення програмних продуктів», ЧНУ, 2026.
+[35] Same-origin policy. MDN Web Docs. developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy
+[36] Appium Documentation. appium.io/docs/en/latest
