@@ -1,0 +1,43 @@
+[1] Dijkstra E. W. Go To Statement Considered Harmful. Communications of the ACM. 1968. Vol. 11, No. 3. P. 147–148.
+[2] Böhm C., Jacopini G. Flow Diagrams, Turing Machines and Languages with Only Two Formation Rules. Communications of the ACM. 1966. Vol. 9, No. 5. P. 366–371.
+[3] Parnas D. L. On the Criteria To Be Used in Decomposing Systems into Modules. Communications of the ACM. 1972. Vol. 15, No. 12. P. 1053–1058.
+[4] Stevens W. P., Myers G. J., Constantine L. L. Structured Design. IBM Systems Journal. 1974. Vol. 13, No. 2. P. 115–139.
+[5] Yourdon E., Constantine L. L. Structured Design: Fundamentals of a Discipline of Computer Program and Systems Design. Englewood Cliffs : Prentice-Hall, 1979. 473 p.
+[6] DeMarco T. Structured Analysis and System Specification. Englewood Cliffs : Prentice-Hall, 1979. 352 p.
+[7] Gane C., Sarson T. Structured Systems Analysis: Tools and Techniques. Englewood Cliffs : Prentice-Hall, 1979. 241 p.
+[8] Ross D. T. Structured Analysis (SA): A Language for Communicating Ideas. IEEE Transactions on Software Engineering. 1977. Vol. SE-3, No. 1. P. 16–34.
+[9] Integration Definition for Function Modeling (IDEF0) : FIPS PUB 183. Gaithersburg : NIST, 21 December 1993.
+[10] Integration Definition for Information Modeling (IDEF1X) : FIPS PUB 184. Gaithersburg : NIST, 21 December 1993.
+[11] Mayer R. J. et al. Information Integration for Concurrent Engineering (IICE) IDEF3 Process Description Capture Method Report. College Station : Knowledge Based Systems, 1995.
+[12] Chen P. P. The Entity-Relationship Model: Toward a Unified View of Data. ACM Transactions on Database Systems. 1976. Vol. 1, No. 1. P. 9–36.
+[13] Codd E. F. A Relational Model of Data for Large Shared Data Banks. Communications of the ACM. 1970. Vol. 13, No. 6. P. 377–387.
+[14] Kohnfelder L., Garg P. The Threats to Our Products. Microsoft Interface. 1 April 1999.
+[15] Shostack A. Threat Modeling: Designing for Security. Indianapolis : Wiley, 2014. 624 p.
+[16] Mendling J., Moser M., Neumann G., Verbeek H. M. W., van Dongen B. F., van der Aalst W. M. P. Faulty EPCs in the SAP Reference Model. Business Process Management. LNCS 4102. Berlin : Springer, 2006. P. 451–457.
+[17] Business Process Model and Notation (BPMN), Version 2.0.2 : formal/2013-12-09. Object Management Group, 2014.
+[18] Scheer A.-W. ARIS – Business Process Modeling. 3rd ed. Berlin : Springer, 2000. 219 p.
+[19] Iivari J. Why Are CASE Tools Not Used? Communications of the ACM. 1996. Vol. 39, No. 10. P. 94–103.
+[20] McCabe T. J. A Complexity Measure. IEEE Transactions on Software Engineering. 1976. Vol. SE-2, No. 4. P. 308–320.
+[21] Kemerer C. F. How the Learning Curve Affects CASE Tool Adoption. IEEE Software. 1992. Vol. 9, No. 3. P. 23–28.
+[22] McClure C. L. A Model for Program Complexity Analysis. Proceedings of the 3rd International Conference on Software Engineering. 1978. P. 149–157.
+[23] Marca D. A., McGowan C. L. SADT: Structured Analysis and Design Technique. New York : McGraw-Hill, 1988. 392 p.
+[24] ISO/IEC/IEEE 31320-1:2012. Information technology. Modeling Languages. Part 1: Syntax and Semantics for IDEF0.
+[25] Linux Kernel Coding Style : section 7, Centralized exiting of functions. The Linux Kernel documentation.
+[26] Yourdon E. Modern Structured Analysis. Englewood Cliffs : Yourdon Press, 1989. 672 p.
+[27] McMenamin S. M., Palmer J. F. Essential Systems Analysis. New York : Yourdon Press, 1984. 392 p.
+[28] Томка Ю. Я. Технологія створення програмних продуктів. Лекція 5. Вимоги до програмного забезпечення : матеріали курсу. Чернівці : ЧНУ, 2026.
+[29] Nassi I., Shneiderman B. Flowchart Techniques for Structured Programming. ACM SIGPLAN Notices. 1973. Vol. 8, No. 8. P. 12–26.
+[30] Myers G. J. Reliable Software through Composite Design. New York : Petrocelli/Charter, 1975.
+[31] Mayer R. J., Menzel C. P., Mayer P. S. D. IDEF3 Technical Report, Version 1.0. Knowledge Based Systems, 1991. NASA-CR-190279.
+[32] Withdrawal of Ten Federal Information Processing Standards. Federal Register. 2 September 2008. Vol. 73, No. 170.
+[33] zur Muehlen M., Recker J. How Much Language Is Enough? Theoretical and Practical Use of the Business Process Modeling Notation. CAiSE 2008. LNCS 5074. P. 465–479.
+[34] Mendling J., Neumann G., Nüttgens M. Yet Another Event-Driven Process Chain. Business Process Management. LNCS 3649. Berlin : Springer, 2005. P. 428–433.
+[35] Mendling J., Verbeek H. M. W., van Dongen B. F., van der Aalst W. M. P., Neumann G. Detection and Prediction of Errors in EPCs of the SAP Reference Model. Data & Knowledge Engineering. 2008. Vol. 64, No. 1. P. 312–329.
+[36] Keller G., Nüttgens M., Scheer A.-W. Semantische Prozeßmodellierung auf der Grundlage „Ereignisgesteuerter Prozeßketten (EPK)“. Saarbrücken : Institut für Wirtschaftsinformatik, 1992. Heft 89.
+[37] ISO/IEC 19510:2013. Information technology. Object Management Group Business Process Model and Notation.
+[38] OWASP Threat Dragon : засіб моделювання загроз. OWASP Foundation.
+[39] Kent W. A Simple Guide to Five Normal Forms in Relational Database Theory. Communications of the ACM. 1983. Vol. 26, No. 2. P. 120–125.
+[40] Codd E. F. Further Normalization of the Data Base Relational Model. Data Base Systems / ed. R. Rustin. Englewood Cliffs : Prentice-Hall, 1972. P. 33–64.
+[41] BPMN 2.0 : Business Process Model and Notation : плакат. BPM Offensive Berlin.
+[42] ISO/IEC/IEEE 31320-2:2012. Information technology. Modeling Languages. Part 2: Syntax and Semantics for IDEF1X97 (IDEFobject).
+[43] Entity Relationship Diagrams. Mermaid documentation.

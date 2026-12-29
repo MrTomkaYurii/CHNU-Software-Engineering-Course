@@ -112,7 +112,7 @@ def line(sh, spec, w=1.0, dash=None):
     if spec is None: sh.line.fill.background()
     else:
         sh.line.fill.solid(); _color(sh.line.color, spec); sh.line.width = Pt(w)
-        if dash: sh.line.dash_style = {'dash': MSO_LINE.DASH, 'dot': MSO_LINE.ROUND_DOT}[dash]
+        if dash: sh.line.dash_style = {'dash': MSO_LINE.DASH, 'dot': MSO_LINE.ROUND_DOT, 'dashdot': MSO_LINE.DASH_DOT}[dash]
 def _noshadow(sh):
     st = sh._element.find(qn('p:style'))
     if st is not None: sh._element.remove(st)
@@ -533,6 +533,155 @@ class Slide:
         """Рамка для пари «неправильно / правильно» з назвою в заголовку."""
         c = 'green' if ok else 'orange'; s.box(x, y, w, h, '', f='white', ln=c + 'M', shape='rect'); s.box(x, y, w, .42, ('✓  ' if ok else '✗  ') + title, pt, c + 'L', None, c, True, 'rect', 'l', m=.12, minpt=13)
     def sticky(s, x, y, w, h, t, f='orangeL', pt=14, ln='line', color='ink', bold=False): return s.box(x, y, w, h, t, pt, f, ln, color, bold, 'rect', m=.05, minpt=11.5)
+    # ---- нотації структурного проєктування: IDEF0, DFD, IDEF3, BPMN, IDEF1X, EPC, структурна карта (додано з презентацією 06)
+    def arr(s, pts, t='', at=None, color='navy', pt=15, w=1.75, head='triangle', r=.1, dash=None, f='white', tc=None, lw=None, bold=False):
+        """Ламана з заокругленими під 90° кутами та підписом: стрілка IDEF0, потік, зв'язок. at - центр підпису."""
+        q = [pts[0]]
+        for i in range(1, len(pts) - 1):
+            a, b, c = pts[i - 1], pts[i], pts[i + 1]; la, lc = math.dist(a, b), math.dist(b, c); k = min(r, la / 2, lc / 2)
+            if k < .01: q.append(b); continue
+            p1 = (b[0] + (a[0] - b[0]) * k / la, b[1] + (a[1] - b[1]) * k / la); p2 = (b[0] + (c[0] - b[0]) * k / lc, b[1] + (c[1] - b[1]) * k / lc)
+            for j in range(6): u = j / 5; q.append(((1 - u) ** 2 * p1[0] + 2 * u * (1 - u) * b[0] + u * u * p2[0], (1 - u) ** 2 * p1[1] + 2 * u * (1 - u) * b[1] + u * u * p2[1]))
+        q.append(pts[-1]); sh = s.path(q, color, w, head, dash)
+        if t:
+            i = (len(pts) - 1) // 2; at = at or ((pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2); s.lab(*at, t, pt, tc or ('ink' if color == 'navy' else color), lw, bold, f)
+        return sh
+    def tunnel(s, x, y, d='h', color='navy', k=.13):
+        """Дужки тунелю навколо кінця стрілки: d - напрям стрілки, 'h' або 'v'."""
+        for q in (-1, 1):
+            pts = [(k * .55 * math.cos(math.radians(a)), q * (k * .45 + k * .5 * math.sin(math.radians(a)))) for a in range(0, 181, 20)]
+            s.path([(x + a, y + b) if d == 'h' else (x + b, y + a) for a, b in pts], color, 1.75, None)
+    def fbox(s, x, y, w, h, name, no='', dre='', pt=16, f='blueL', ln='blue', color='navy'):
+        """Функціональний блок IDEF0: назва, номер у правому нижньому куті, під блоком посилання на дочірню діаграму."""
+        b = s.box(x, y, w, h, '', f=f, ln=ln, lw=1.5, shape='rect'); s.fit(x + .06, y + .03, w - .12, h - (.24 if no else .06), name, pt, minpt=12, color=color, bold=True, align='c', anchor='m')
+        if no: s.text(x + w - .5, y + h - .28, .44, .26, no, 14, color, True, 'r')
+        if dre: s.text(x + w - .75, y + h + .02, .75, .26, dre, 14, 'orange', True, 'r')
+        return b
+    def form(s, node, title, num, x=X0, y=Y0, w=W, h=H, nw=1.6, cw=1.3):
+        """Рамка діаграми IDEF0 з полями «вузол», «назва», «номер»."""
+        s.box(x, y, w, h, '', f='white', ln='gray', lw=1.25, shape='rect'); yy = y + h - .38
+        for a, b, t, k in ((x, nw, 'Вузол: **' + node + '**', 14), (x + nw, w - nw - cw, '**' + title + '**', 15), (x + w - cw, cw, num, 14)): s.box(a, yy, b, .38, t, k, 'grayL', 'gray', shape='rect', m=.05)
+    def proc(s, x, y, w, h, no, name, pt=16, f='blueL', ln='blue'):
+        """Процес DFD за Гейном і Сарсон: заокруглений прямокутник зі смугою номера."""
+        b = s.box(x, y, w, h, '', f=f, ln=ln, lw=1.5, r=.14); s.text(x, y + .03, w, .28, no, 14, 'navy', True, 'c', 'm'); s.line(x, y + .33, x + w, y + .33, ln, 1.25, None); s.fit(x + .06, y + .35, w - .12, h - .38, name, pt, minpt=12, color='ink', align='c', anchor='m'); return b
+    def ext(s, x, y, w, h, name, pt=16):
+        """Зовнішня сутність DFD: прямокутник із тінню."""
+        s.box(x + .07, y + .07, w, h, '', f='grayM', ln=None, shape='rect'); return s.box(x, y, w, h, name, pt, 'grayL', 'gray', 'navy', True, 'rect', lw=1.25, m=.05, minpt=12)
+    def uob(s, x, y, w, h, name, no='', ref='', pt=16, f='blueL', ln='blue'):
+        """Одиниця роботи IDEF3: назва, унизу номер і посилання на функцію."""
+        b = s.box(x, y, w, h, '', f=f, ln=ln, lw=1.5, shape='rect'); yy = y + h - .3; s.fit(x + .05, y + .02, w - .1, h - .34, name, pt, minpt=12, color='navy', bold=True, align='c', anchor='m')
+        s.line(x, yy, x + w, yy, ln, 1.25, None); s.line(x + w / 2, yy, x + w / 2, y + h, ln, 1.25, None); s.text(x, yy, w / 2, .3, no, 14, 'ink', align='c', anchor='m'); s.text(x + w / 2, yy, w / 2, .3, ref, 14, 'orange', True, 'c', 'm'); return b
+    def junc(s, x, y, kind, name='', sync=False, w=.46, h=.72, f='white', ln='navy', below=True):
+        """Перехрестя IDEF3: x - ліва межа, y - середина. Одна риска - асинхронне, дві - синхронне."""
+        b = s.box(x, y - h / 2, w, h, '', f=f, ln=ln, lw=1.5, shape='rect'); s.line(x + .08, y - h / 2, x + .08, y + h / 2, ln, 1.25, None)
+        if sync: s.line(x + w - .08, y - h / 2, x + w - .08, y + h / 2, ln, 1.25, None)
+        s.text(x + (.08 if not sync else 0), y - .2, w - (.08 if not sync else 0), .4, kind, 19, ln, True, 'c', 'm')
+        if name: s.text(x - .3, y + h / 2 + .02 if below else y - h / 2 - .3, w + .6, .28, name, 14, 'gray', align='c')
+        return b
+    # BPMN
+    def icon(s, kind, cx, cy, k=.2, color='navy', full=False):
+        """Дрібні значки BPMN: msg, clock, error, term, link, signal, cond, person, gear, script, rule, hand."""
+        L = lambda *q: s.path([(cx + a * k, cy + b * k) for a, b in q], color, 1.25, None)
+        F = lambda *q: s.path([(cx + a * k, cy + b * k) for a, b in q], color, 1.25, None, closed=True, f=color if full else 'white')
+        if kind == 'msg': F((-.8, -.55), (.8, -.55), (.8, .55), (-.8, .55)); s.path([(cx - .8 * k, cy - .55 * k), (cx, cy + .1 * k), (cx + .8 * k, cy - .55 * k)], 'white' if full else color, 1.25, None)
+        elif kind == 'clock':
+            s.box(cx - .8 * k, cy - .8 * k, 1.6 * k, 1.6 * k, '', f='white', ln=color, lw=1.25, shape='oval'); L((0, -.5), (0, 0), (.4, .1))
+        elif kind == 'error': F((-.75, .7), (-.2, -.6), (.2, .1), (.75, -.7), (.25, .65), (-.2, 0))
+        elif kind == 'term': s.box(cx - .62 * k, cy - .62 * k, 1.24 * k, 1.24 * k, '', f=color, ln=None, shape='oval')
+        elif kind == 'signal': F((0, -.75), (.75, .55), (-.75, .55))
+        elif kind == 'cond': F((-.6, -.7), (.6, -.7), (.6, .7), (-.6, .7)); [L((-.4, b), (.4, b)) for b in (-.4, -.1, .2, .5)]
+        elif kind == 'person': s.box(cx - .35 * k, cy - .9 * k, .7 * k, .7 * k, '', f='white', ln=color, lw=1.25, shape='oval'); F((-.75, .8), (-.75, .25), (-.4, -.12), (.4, -.12), (.75, .25), (.75, .8))
+        elif kind == 'gear':
+            sh = s.s.shapes.add_shape(SH.GEAR_6, Inches(cx - .95 * k), Inches(cy - .95 * k), Inches(1.9 * k), Inches(1.9 * k)); _noshadow(sh); fill(sh, 'white'); line(sh, color, 1.25)
+        elif kind == 'script': F((-.5, -.8), (.8, -.8), (.45, -.2), (.7, .8), (-.7, .8), (-.4, .2)); [L((-.15, b), (.35, b)) for b in (-.4, 0, .4)]
+        elif kind == 'rule': F((-.8, -.65), (.8, -.65), (.8, .65), (-.8, .65)); L((-.8, -.25), (.8, -.25)); L((-.8, .2), (.8, .2)); L((-.35, -.25), (-.35, .65))
+        elif kind == 'hand': F((-.8, -.2), (-.35, -.7), (.05, -.6), (-.1, -.3), (.8, -.3), (.8, -.1), (.8, .1), (.75, .3), (.65, .55), (-.4, .6), (-.8, .4)); L((.1, -.08), (.8, -.08)); L((.1, .14), (.78, .14)); L((.1, .36), (.7, .36))
+    def task(s, x, y, w, h, t, pt=16, typ=None, f='blueL', ln='blue', sub=False, call=False):
+        """Завдання BPMN; typ - значок виду (icon), sub - згорнутий підпроцес, call - виклик."""
+        b = s.box(x, y, w, h, '' if sub or typ else t, pt, f, ln, 'navy', shape='round', lw=3 if call else 1.5, r=.13, m=.06, minpt=12)
+        if sub or typ: s.fit(x + (.08 if not typ else .1), y + (.24 if typ else .03), w - .18, h - (.27 if typ else .06) - (.24 if sub else 0), t, pt, minpt=12, color='navy', align='c', anchor='m')
+        if typ: s.icon(typ.lstrip('!'), x + .22, y + .19, .13, full=typ.startswith('!'))
+        if sub: s.box(x + w / 2 - .1, y + h - .23, .2, .2, '', f='white', ln=ln, shape='rect'); s.line(x + w / 2 - .06, y + h - .13, x + w / 2 + .06, y + h - .13, ln, 1.25, None); s.line(x + w / 2, y + h - .19, x + w / 2, y + h - .07, ln, 1.25, None)
+        return b
+    def gw(s, cx, cy, kind='x', r=.32, t='', ty=None, f='white', ln='navy', pt=14, tw_=2.2):
+        """Шлюз BPMN: x винятковий, + паралельний, o включний, e за подією, * складний, порожньо - без значка."""
+        b = s.box(cx - r, cy - r, 2 * r, 2 * r, '', f=f, ln=ln, lw=1.5, shape='dia'); k = r * .36
+        if kind in ('x', '*'): s.line(cx - k, cy - k, cx + k, cy + k, ln, 3, None); s.line(cx - k, cy + k, cx + k, cy - k, ln, 3, None)
+        if kind in ('+', '*'): k *= 1.25; s.line(cx - k, cy, cx + k, cy, ln, 3, None); s.line(cx, cy - k, cx, cy + k, ln, 3, None)
+        if kind == 'o': s.box(cx - k * 1.15, cy - k * 1.15, k * 2.3, k * 2.3, '', f=f, ln=ln, lw=3, shape='oval')
+        if kind == 'e':
+            for q in (.56, .45): s.box(cx - r * q, cy - r * q, 2 * r * q, 2 * r * q, '', f=f, ln=ln, lw=1, shape='oval')
+            s.path([(cx + r * .28 * math.sin(math.radians(72 * i)), cy - r * .28 * math.cos(math.radians(72 * i))) for i in range(5)], ln, 1, None, closed=True)
+        if t: s.text(cx - tw_ / 2, cy + (r + .02 if ty is None else ty), tw_, .28 * (1 + t.count('\n')), t, pt, 'gray', align='c')
+        return b
+    def ev(s, cx, cy, kind='start', ic='', r=.23, t='', dash=False, full=False, ty=None, pt=14, tw_=1.6, ln='navy'):
+        """Подія BPMN: start тонке коло, mid подвійне, end товсте. dash - без переривання, ic - значок."""
+        s.box(cx - r, cy - r, 2 * r, 2 * r, '', f='white', ln=ln, lw=3.5 if kind == 'end' else 1.5, shape='oval', dash='dash' if dash else None)
+        if kind == 'mid': q = r * .8; s.box(cx - q, cy - q, 2 * q, 2 * q, '', f='white', ln=ln, lw=1.25, shape='oval', dash='dash' if dash else None)
+        if ic: s.icon(ic, cx, cy, r * .62, ln, full or kind == 'end')
+        if t: s.text(cx - tw_ / 2, cy + (r + .03 if ty is None else ty), tw_, .27 * (1 + t.count('\n')), t, pt, 'gray', align='c')
+    def vtext(s, x, y, w, h, t, pt=15, f='grayL', ln='gray', color='navy', bold=True):
+        """Прямокутник із текстом, повернутим на 90° проти годинникової стрілки."""
+        b = s.box(x, y, w, h, '', f=f, ln=ln, shape='rect', m=.02); tf = b.text_frame; tf._txBody.find(qn('a:bodyPr')).set('vert', 'vert270')
+        while pt > 12 and tw(t, pt, bold) > h - .08: pt -= .5
+        if tw(t, pt, bold) > h - .04: s.warn(f'вертикальний підпис «{t}» задовгий')
+        _par(tf.paragraphs[0], t, pt, color, bold, 'c'); return b
+    def pool(s, name, lanes, x=X0, y=Y0, w=W, h=H, nw=.42, pt=15, ws=None):
+        """Пул BPMN з доріжками-рядками. Повертає [(верх, висота)] доріжок; без доріжок lanes=[]."""
+        s.box(x, y, w, h, '', f='white', ln='gray', lw=1.25, shape='rect')
+        if name: s.vtext(x, y, nw, h, name, pt + 1)
+        if not lanes: return [(y, h)]
+        n = len(lanes); ws = ws or [1] * n; c = y; r = []; lx = x + (nw if name else 0)
+        for a, k in zip(lanes, ws):
+            z = h * k / sum(ws); s.box(lx, c, x + w - lx, z, '', f='white', ln='gray', shape='rect'); s.vtext(lx, c, nw, z, a, pt, 'white'); r.append((c, z)); c += z
+        return r
+    def note_(s, x, y, w, h, t, pt=14):
+        """Текстова анотація BPMN: ліва дужка і текст."""
+        s.path([(x + .12, y), (x, y), (x, y + h), (x + .12, y + h)], 'gray', 1.25, None); s.text(x + .1, y, w - .1, h, t, pt, 'gray', anchor='m')
+    # IDEF1X
+    def e1(s, x, y, w, name, key, attrs=(), dep=False, pt=15, rh=.31, hl=(), f=None, no=''):
+        """Сутність IDEF1X: назва над рамкою, ключ над рискою; dep - залежна, із заокругленими кутами. y - верх назви. Повертає (верх рамки, висота)."""
+        s.text(x, y, w + .3, .32, name + (f'/{no}' if no else ''), pt + 1, 'navy', True); yy = y + .33; hk = rh * len(key) + .08; ha = rh * len(attrs) + .08 if attrs else .16; h = hk + ha
+        s.box(x, yy, w, h, '', f=f or ('orangeL' if dep else 'blueL'), ln='orange' if dep else 'blue', lw=1.5, shape='round' if dep else 'rect', r=.16); s.line(x, yy + hk, x + w, yy + hk, 'orange' if dep else 'blue', 1.25, None)
+        for i, a in enumerate(list(key) + list(attrs)):
+            k = i < len(key); q = yy + .04 + i * rh + (0 if k else .08)
+            if tw(a, pt, k or a in hl) > w - .18: s.warn(f'сутність «{name}»: рядок «{a}» задовгий')
+            s.text(x + .1, q, w - .12, rh, a, pt, 'orange' if a in hl else 'navy' if k else 'ink', k or a in hl, anchor='m')
+        return yy, h
+    def r1(s, pts, ident=True, card='', opt=False, t='', at=None, both=False, pt=14, ca=None, color='navy'):
+        """Зв'язок IDEF1X від батька (pts[0]) до дитини (pts[-1]): суцільний ідентифікуючий, штриховий ні; крапка біля дитини, card - літера кратності, opt - ромб біля батька."""
+        s.path(pts, color, 1.75, None, None if ident else 'dash'); k = .085
+        def end(p, q): L = math.dist(p, q); return p[0] + (q[0] - p[0]) * k / L, p[1] + (q[1] - p[1]) * k / L
+        for p, q in [(pts[-1], pts[-2])] + ([(pts[0], pts[1])] if both else []): cx, cy = end(p, q); s.box(cx - k, cy - k, 2 * k, 2 * k, '', f=color, ln=None, shape='oval')
+        if opt: L = math.dist(pts[0], pts[1]); q = .12; cx, cy = pts[0][0] + (pts[1][0] - pts[0][0]) * q / L, pts[0][1] + (pts[1][1] - pts[0][1]) * q / L; s.box(cx - q, cy - q, 2 * q, 2 * q, '', f='white', ln=color, lw=1.5, shape='dia')
+        if card: cx, cy = ca or (pts[-1][0] + (.22 if pts[-1][0] >= pts[-2][0] else -.22) * -1, pts[-1][1] - .2); s.lab(cx, cy, card, pt, 'orange', bold=True, f=None)
+        if t: i = (len(pts) - 1) // 2; at = at or ((pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2); s.lab(*at, t, pt, 'gray')
+    def cat(s, cx, cy, full=True, disc='', r=.13, w=.5):
+        """Знак категоризації IDEF1X: коло з однією (неповний набір) або двома (повний) рисками. Повертає y нижньої риски."""
+        s.box(cx - r, cy - r, 2 * r, 2 * r, '', f='white', ln='navy', lw=1.75, shape='oval'); s.line(cx - w / 2, cy + r + .03, cx + w / 2, cy + r + .03, 'navy', 1.75, None)
+        if full: s.line(cx - w / 2, cy + r + .1, cx + w / 2, cy + r + .1, 'navy', 1.75, None)
+        if disc: s.text(cx + r + .12, cy - .17, 2.4, .3, disc, 14, 'orange', True)
+        return cy + r + (.1 if full else .03)
+    # EPC
+    def evt(s, x, y, w, h, t, pt=15, f='orangeL', ln='orangeM'):
+        b = s.box(x, y, w, h, '', f=f, ln=ln, lw=1.5, shape='hex'); b.adjustments[0] = min(.5, .22 / min(w, h)); s.fit(x + .2, y + .02, w - .4, h - .04, t, pt, minpt=12, color='ink', align='c', anchor='m'); return b
+    def conn(s, cx, cy, kind, r=.25):
+        """Сполучник EPC: 'and', 'or', 'xor'."""
+        b = s.box(cx - r, cy - r, 2 * r, 2 * r, '', f='white', ln='navy', lw=1.5, shape='oval')
+        if kind == 'xor': s.text(cx - r, cy - .15, 2 * r, .3, 'XOR', 13, 'navy', True, 'c', 'm')
+        else: q = -1 if kind == 'and' else 1; k = r * .45; s.path([(cx - k, cy - q * k), (cx, cy + q * k), (cx + k, cy - q * k)], 'navy', 2.25, None)
+        return b
+    def org(s, x, y, w, h, t, pt=14):
+        b = s.box(x, y, w, h, t, pt, 'grayL', 'gray', shape='oval', minpt=12); s.line(x + w * .14, y + h * .16, x + w * .14, y + h * .84, 'gray', 1, None); return b
+    # структурна карта
+    def mod(s, x, y, w, h, t, lib=False, pt=16, f='blueL', ln='blue'):
+        b = s.box(x, y, w, h, t, pt, f, ln, 'navy', True, 'rect', lw=1.5, m=.14 if lib else .08, minpt=12)
+        if lib: [s.line(x + q, y, x + q, y + h, ln, 1.5, None) for q in (.09, w - .09)]
+        return b
+    def couple(s, x1, y1, x2, y2, t='', ctrl=False, side='r', pt=14):
+        """Передавання на структурній карті: кружок у відправника, стрілка до отримувача; ctrl - керувальна ознака (зафарбований)."""
+        c = 'orange' if ctrl else 'green'; s.line(x1, y1, x2, y2, c, 1.75); s.box(x1 - .08, y1 - .08, .16, .16, '', f=c if ctrl else 'white', ln=c, lw=1.75, shape='oval'); mx, my = (x1 + x2) / 2, (y1 + y2) / 2
+        if t: ww = tw(t, pt) + .1; s.text(mx + .14 if side == 'r' else mx - .14 - ww, my - .15, ww, .3, t, pt, c, align='l' if side == 'r' else 'r')
     # ---- варіанти використання
     def actor(s, x, y, name, pt=15, w=1.5):
         """Дійова особа: x - центр, y - верх. Висота фігурки 0,85."""
