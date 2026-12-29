@@ -38,7 +38,8 @@ public static class Browser
         ChromiumOptions options = edge ? new EdgeOptions() : new ChromeOptions();
         if (Environment.GetEnvironmentVariable("HEADED") is null) options.AddArgument("--headless=new");
         options.AddArgument($"--window-size={width},{height}");
-        if (Environment.GetEnvironmentVariable("GRID") is { } grid) return new RemoteWebDriver(new Uri(grid), options);
+        if (Environment.GetEnvironmentVariable("GRID") is { } grid)
+            return new RemoteWebDriver(new Uri(grid), options) { FileDetector = new LocalFileDetector() };   // файл поїде на вузол
         return edge ? new EdgeDriver((EdgeOptions)options) : new ChromeDriver((ChromeOptions)options);
     }
 }

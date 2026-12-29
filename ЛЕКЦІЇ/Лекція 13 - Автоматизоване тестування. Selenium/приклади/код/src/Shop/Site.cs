@@ -56,6 +56,8 @@ public static class Site
         app.MapGet("/site.css", () => Results.Text(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "site", "site.css")), "text/css"));
         app.MapGet("/site.js", () => Results.Text(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "site", "site.js")), "text/javascript"));
 
+        app.MapGet("/favicon.ico", () => Results.NoContent());                     // інакше в консолі кожного браузера буде 404
+
         // delay=300 затримує відповідь рівно на стільки, delay=100-1500 випадково в цих межах
         app.MapGet("/api/products", async (string? delay) =>
         {

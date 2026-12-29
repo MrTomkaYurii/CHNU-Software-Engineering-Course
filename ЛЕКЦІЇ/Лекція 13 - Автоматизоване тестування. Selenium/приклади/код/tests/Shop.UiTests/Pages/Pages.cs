@@ -8,8 +8,12 @@ public abstract class PageBase(IWebDriver driver)
     protected readonly IWebDriver Driver = driver;
     protected static By Test(string id) => By.CssSelector($"[data-testid='{id}']");
 
-    protected T Wait<T>(Func<IWebDriver, T> condition, string what, int seconds = 5) =>
-        new WebDriverWait(Driver, TimeSpan.FromSeconds(seconds)) { Message = "Не дочекалися: " + what }.Until(condition);
+    protected T Wait<T>(Func<IWebDriver, T> condition, string what, int seconds = 5)
+    {
+        var wait = new WebDriverWait(Driver, TimeSpan.FromSeconds(seconds)) { Message = "Не дочекалися: " + what };
+        wait.IgnoreExceptionTypes(typeof(StaleElementReferenceException));         // таблицю перемалювали, поки умова її читала
+        return wait.Until(condition);
+    }
 
     protected IWebElement Visible(By by) => Wait(d => d.FindElements(by).FirstOrDefault(e => e.Displayed), by.ToString())!;
 
