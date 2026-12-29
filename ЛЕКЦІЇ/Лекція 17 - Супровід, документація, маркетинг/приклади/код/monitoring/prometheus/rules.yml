@@ -1,0 +1,19 @@
+groups:
+  - name: shop
+    rules:
+      - alert: OrdersSlow
+        expr: |
+          1 - sum(rate(http_server_request_duration_seconds_bucket{http_route="/api/v2/orders", le="2.0"}[30s]))
+            / sum(rate(http_server_request_duration_seconds_count{http_route="/api/v2/orders"}[30s])) > 0.05
+        for: 20s                       # у навчальному досліді час стиснуто; у житті 5–10 хвилин
+        labels: { severity: page }
+        annotations:
+          summary: "{{ $value | humanizePercentage }} замовлень оформлюються довше за 2 с"
+          description: "Покупці не можуть замовити. Перевірте службу чеків; якщо вона винна, перемкніть чеки в чергу."
+      - alert: ReceiptsPending
+        expr: shop_receipts_pending > 100
+        for: 30s
+        labels: { severity: ticket }
+        annotations:
+          summary: "У черзі {{ $value }} чеків"
+          description: "Покупці замовляють, але чеки запізнюються. Розібратися протягом дня."
